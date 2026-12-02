@@ -2296,6 +2296,100 @@
     .book-body { display: flex; flex-direction: column; gap: 6px; padding: 6px; }
     .book-body .pet-roster-card { margin: 0; }
     #btnCatch.catch-blocked { filter: grayscale(0.7); opacity: 0.75; }
+    #saveOverlay, #dailyOverlay { z-index: 430; }
+    .sv-start-btn { align-self: stretch; margin-bottom: 4px; background: #FDE68A; }
+    .sv-now { background: #ECFDF5; border: 2px solid #059669; border-radius: 12px; padding: 6px 9px; font-size: 12px; margin-bottom: 6px; }
+    .sv-msg { background: #FEF3C7; border: 2px solid #D97706; border-radius: 10px; padding: 5px 9px; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .sv-sec { font: 700 13px var(--font-display); color: #92400E; margin: 8px 0 4px; }
+    .sv-file { position: relative; overflow: hidden; cursor: pointer; }
+    .sv-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .sv-code { width: 100%; box-sizing: border-box; border: 2px solid #8A6A48; border-radius: 10px; padding: 6px; font: 11px ui-monospace, monospace; margin: 6px 0 2px; resize: vertical; }
+    .sv-bak { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #FFF; border: 2px solid #E5D3B8; border-radius: 10px; padding: 5px 8px; margin-bottom: 4px; font-size: 12px; }
+    .sv-bak small { color: #6E5039; }
+    .sv-empty { font-size: 12px; color: #8A6A48; }
+    .dl-streak { text-align: center; font: 700 20px var(--font-display); color: #EA580C; }
+    .dl-week { display: flex; justify-content: center; gap: 5px; margin: 6px 0; }
+    .dl-day { width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid var(--outline); background: #FFF; display: flex; align-items: center; justify-content: center; font: 700 14px var(--font-num); }
+    .dl-day.got { background: #FDE047; }
+    .dl-day.now { box-shadow: 0 0 0 3px #F97316; }
+    .dl-txt { text-align: center; font-size: 13px; margin: 6px 0; }
+    .dl-prog { text-align: center; font-size: 12px; color: #6E5039; font-weight: 700; }
+    .dl-q { text-align: center; font-size: 38px; font-weight: 700; margin: 10px 0; color: #1E293B; }
+    .dl-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .dl-opt { font-size: 26px; padding: 12px 0; border: 3px solid var(--outline); border-radius: 16px; background: #FFF; box-shadow: 0 4px 0 var(--outline); cursor: pointer; }
+    .dl-opt.right { background: #86EFAC; }
+    .dl-opt.wrong { background: #FCA5A5; }
+    .dl-score { text-align: center; display: block; width: 100%; }
+    .dl-reward { text-align: center; font: 700 16px var(--font-display); margin: 6px 0; }
+    .book-tier { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 99px; background: var(--tc); border: 1.5px solid var(--outline); font-size: 10.5px; }
+    .book-forms { font-size: 10.5px; color: #92400E; }
+    .book-shelf-item.tier-gold { border-color: #B45309; box-shadow: 0 3px 0 #B45309, 0 0 0 2px #FACC15 inset; }
+    .book-shelf-item.tier-silver { box-shadow: 0 3px 0 var(--outline), 0 0 0 2px #CBD5E1 inset; }
+    #charmOverlay, #candyOverlay { z-index: 432; }
+    .shiny-mon svg { filter: hue-rotate(150deg) saturate(1.3) brightness(1.05); }
+    .shiny-mon { position: relative; }
+    .shiny-mon::after { content: '✨'; position: absolute; right: 6%; top: 4%; font-size: 18px; animation: shinyTw 1.6s ease-in-out infinite; pointer-events: none; }
+    #bossSvgContainer.shiny-mon::after { font-size: 26px; }
+    @keyframes shinyTw { 0%, 100% { opacity: 0.2; transform: scale(0.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
+    html.fx-lite .shiny-mon::after { animation: none; opacity: 0.9; }
+    .pet-roster-card.shiny-page { background: linear-gradient(135deg, #FFFBEB, #FEF3C7); border-color: #D97706; }
+    .btn-charm { background: #E0E7FF; }
+    .ch-who { font-size: 12px; margin-bottom: 6px; }
+    .ch-row { display: flex; align-items: center; gap: 8px; background: #FFF; border: 2px solid #E5D3B8; border-radius: 12px; padding: 6px 8px; margin-bottom: 5px; }
+    .ch-row.on { border-color: #059669; background: #ECFDF5; }
+    .ch-ico { font-size: 24px; }
+    .ch-txt { flex: 1; font-size: 12.5px; }
+    .ch-txt small { color: #6E5039; }
+    .ch-how { font-size: 11px; color: #8A6A48; text-align: center; margin-top: 4px; }
+    .cd-hero { text-align: center; font-size: 46px; }
+    .cd-cust { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px 0; }
+    .cd-who { font-size: 44px; }
+    .cd-basket { display: flex; align-items: center; gap: 4px; background: #FFF; border: 2.5px solid var(--outline); border-radius: 14px; padding: 4px 8px; }
+    .cd-basket i { font-style: normal; font-weight: 700; color: #92400E; }
+    .cd-item { display: flex; flex-direction: column; align-items: center; font-size: 26px; line-height: 1.1; }
+    .cd-item b { font-size: 15px; color: #B45309; }
+    .cd-pay, .cd-give { text-align: center; font-size: 15px; margin: 3px 0; }
+    .cd-pay b, .cd-give b { font-size: 20px; }
+    .cd-given { display: inline-flex; flex-wrap: wrap; gap: 3px; vertical-align: middle; }
+    .cd-given i { font-style: normal; font-size: 11px; background: #FDE68A; border: 1.5px solid #92400E; border-radius: 99px; padding: 0 5px; }
+    .cd-coins { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 8px 0; }
+    .cd-coin { width: 52px; height: 52px; border-radius: 50%; border: 3px solid #92400E; background: radial-gradient(circle at 35% 30%, #FEF3C7, #F59E0B); font-size: 19px; font-weight: 700; box-shadow: 0 3px 0 #78350F; cursor: pointer; }
+    .cd-coin.bill { border-radius: 10px; width: 64px; background: linear-gradient(180deg, #BBF7D0, #22C55E); border-color: #166534; box-shadow: 0 3px 0 #14532D; }
+    .cd-coin:active { transform: translateY(3px); box-shadow: none; }
+    .team-pips { display: inline-flex; gap: 2px; margin-left: 3px; vertical-align: middle; }
+    .team-pips .tp { width: 7px; height: 12px; border-radius: 3px; border: 1.5px solid #1F130A; background: linear-gradient(0deg, #4ADE80 calc(var(--p) * 100%), #3F2A1A calc(var(--p) * 100%)); }
+    .team-pips .tp.front { width: 9px; }
+    .team-pips .tp.ko { background: #6B7280; }
+    .mon-hpbar { position: relative; height: 13px; border-radius: 99px; background: #3F2A1A; border: 1.5px solid #1F130A; margin: 3px 0 1px; overflow: hidden; max-width: 170px; }
+    .mon-hpbar i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #22C55E, #86EFAC); }
+    .mon-hpbar span { position: relative; display: block; text-align: center; font: 700 9.5px/12px var(--font-num); color: #FFF; text-shadow: 0 1px 0 #000; }
+    #elemHintPill { position: absolute; left: 50%; top: 92px; transform: translate(-50%, -8px); z-index: 30; pointer-events: none; opacity: 0;
+      background: rgba(30,20,10,0.78); color: #FEF3C7; font: 700 12px var(--font-display); padding: 4px 12px; border-radius: 99px; white-space: nowrap; transition: opacity .3s, transform .3s; }
+    #elemHintPill.show { opacity: 1; transform: translate(-50%, 0); }
+    #btnTeamSwitch { background: radial-gradient(circle at 35% 30%, #E0F2FE, #38BDF8); }
+    #battleCompanionSlot.mon-swap-in { animation: monSwapIn 0.55s cubic-bezier(.2,1.4,.4,1); }
+    @keyframes monSwapIn { 0% { transform: translateX(-60px) scale(0.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+    .cauldron-clear-btn { width: auto !important; min-width: 40px; padding: 0 7px; font: 700 12px var(--font-display); }
+    .cauldron-back-btn { right: 62px !important; }
+    #switchOverlay { z-index: 434; }
+    .sw-note { font-size: 12.5px; text-align: center; margin-bottom: 6px; color: #6E5039; font-weight: 700; }
+    .sw-row { display: flex; width: 100%; gap: 8px; align-items: center; text-align: left; background: #FFF; border: 2.5px solid var(--outline); border-radius: 14px; padding: 5px 8px; margin-bottom: 6px; box-shadow: 0 3px 0 var(--outline); cursor: pointer; font-family: inherit; }
+    .sw-row:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--outline); }
+    .sw-row.front { background: #ECFDF5; }
+    .sw-row.ko { filter: grayscale(1); opacity: 0.55; }
+    .sw-row:disabled { cursor: default; }
+    .sw-art { width: 52px; height: 48px; flex-shrink: 0; }
+    .sw-art svg { width: 100%; height: 100%; }
+    .sw-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .sw-name { font: 700 13.5px var(--font-display); }
+    .sw-adv { font-size: 11px; padding: 0 6px; border-radius: 99px; border: 1.5px solid var(--outline); }
+    .sw-adv.up { background: #86EFAC; } .sw-adv.down { background: #FCA5A5; } .sw-adv.eq { background: #E5E7EB; }
+    .sw-now { color: #047857; font-weight: 700; }
+    .pet-roster-card.pet-card-v2 { flex-wrap: wrap; }
+    .pet-card-v2 > div:nth-child(2) { flex: 1 1 0; min-width: 0; }
+    .pet-card-v2 .pet-actions { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; border-top: 1.5px dashed #E5D3B8; padding-top: 6px; }
+    .pet-card-v2 .pet-actions .btn-portal-action { padding: 5px 10px; font-size: 12px; }
+    .pet-card-v2 .mon-hpbar { max-width: none; }
     /* p30 — big map fiend marker */
     .big-map-fiend { position: absolute; transform: translate(-50%, -50%); font-size: 18px; pointer-events: none; filter: drop-shadow(0 0 4px #EF4444); animation: catchPulse 1s infinite; }
 
@@ -2630,13 +2724,14 @@
           <span class="pill-ico pill-star-ico">⭐</span>
           <span>Lv.<span id="playerLevelText">1</span></span>
         </div>
-        <div class="pill-hp-wrap" title="Player HP">
-          <span style="font-size:12px;">❤️</span>
+        <div class="pill-hp-wrap" title="Front monster HP">
+          <span style="font-size:12px;">🐾</span>
           <span id="hudCharName" class="hud-hero-name-tag">Elara</span>
           <div class="hp-mini-track">
             <div id="playerHpFill" class="hp-mini-fill"></div>
           </div>
           <span id="playerHpText" class="num-font" style="font-size:11px; color:#FFF;">100</span>
+          <span id="teamPips" class="team-pips"></span>
         </div>
       </div>
 
@@ -2675,6 +2770,7 @@
           </div>
 
           <div class="wood-creation-box">
+            <button type="button" class="btn-portal-action sv-start-btn" onclick="openSaveBox()">💾 <span id="t_saveStartBtn">สำรอง / กู้เซฟ</span></button>
             <div id="continueSaveWrap" style="display:none; flex-direction:column; gap:6px;">
               <button type="button" class="btn-storybook-go btn-continue-save" onclick="continueSavedGame()">
                 <span>▶️</span>
@@ -2842,10 +2938,14 @@
                 <span id="hintCountBadge" class="notify-badge" style="background:#0284C7;">0</span>
               </button>
             </div>
+            <div id="elemHintPill"></div>
             <div class="arena-side-col side-right">
               <button type="button" class="side-orb-btn catch-orb" id="btnCatch" onclick="triggerCatchMonster()">
                 <span class="side-orb-ico mball-slot" data-size="30" data-kind="book">📘</span><span class="side-orb-lbl" id="t_btnCatch">จับมอน</span>
                 <span id="catchOrbBadge" class="notify-badge" style="background:#9333EA;">5</span>
+              </button>
+              <button type="button" class="side-orb-btn sq-hidden" id="btnTeamSwitch" onclick="teamSwitch()">
+                <span class="side-orb-ico" id="teamSwitchIco">🔄</span><span class="side-orb-lbl" id="t_btnTeamSwitch">สลับ</span>
               </button>
               <button type="button" class="side-orb-btn sq-orb sq-hidden" id="btnSquares" onclick="openModal('squares')">
                 <span class="side-orb-ico">📏</span><span class="side-orb-lbl" id="t_btnSquares">ตาราง²</span>
@@ -2966,7 +3066,7 @@
                 <div id="guessTitle" class="guess-title"></div>
                 <div id="guessOpts" class="guess-opts"></div>
               </div>
-              <button type="button" class="cauldron-clear-btn" onclick="clearRecipe()" title="Clear">🔄</button>
+              <button type="button" class="cauldron-clear-btn" onclick="clearRecipe()" title="Clear"><span id="t_btnClr">ล้าง</span></button>
               <button type="button" class="cauldron-back-btn" onclick="backspaceRecipe()" title="Backspace">⌫</button>
 
               <!-- Single main action: Attack -->
@@ -3011,6 +3111,36 @@
             <div class="rp-panel">
               <div class="s24-head"><span id="rpHead">📊 รายงานครู</span><button type="button" class="fuse-x" onclick="closeReport()">✕</button></div>
               <div id="reportBody"></div>
+            </div>
+          </div>
+          <div id="saveOverlay" class="s24-overlay" onclick="if(event.target===this)closeSaveBox()">
+            <div class="s24-panel">
+              <div class="s24-head"><span>💾 <span id="t_saveTitle">สำรอง / กู้เซฟ</span></span><button type="button" class="fuse-x" onclick="closeSaveBox()">✕</button></div>
+              <div id="saveBody"></div>
+            </div>
+          </div>
+          <div id="dailyOverlay" class="s24-overlay">
+            <div class="s24-panel">
+              <div class="s24-head"><span>📅 <span id="t_dailyTitle">อุ่นเครื่องประจำวัน</span></span><button type="button" class="fuse-x" onclick="closeDaily()">✕</button></div>
+              <div id="dailyBody"></div>
+            </div>
+          </div>
+          <div id="charmOverlay" class="s24-overlay" onclick="if(event.target===this)closeCharmPicker()">
+            <div class="s24-panel">
+              <div class="s24-head"><span>🎒 <span id="t_charmTitle">ของติดตัวคู่หู</span></span><button type="button" class="fuse-x" onclick="closeCharmPicker()">✕</button></div>
+              <div id="charmBody"></div>
+            </div>
+          </div>
+          <div id="candyOverlay" class="s24-overlay">
+            <div class="s24-panel">
+              <div class="s24-head"><span>🍭 <span id="t_candyTitle">ร้านขนมคิดเงิน</span></span><button type="button" class="fuse-x" onclick="closeCandy()">✕</button></div>
+              <div id="candyBody"></div>
+            </div>
+          </div>
+          <div id="switchOverlay" class="s24-overlay" onclick="if(event.target===this)closeSwitchPicker()">
+            <div class="s24-panel">
+              <div class="s24-head"><span>🔄 <span id="t_switchTitle">สลับมอน</span></span><button type="button" class="fuse-x" onclick="closeSwitchPicker()">✕</button></div>
+              <div id="switchBody"></div>
             </div>
           </div>
           <div id="trialOverlay" class="s24-overlay">
@@ -3206,6 +3336,7 @@
         bossRoomTitle: "🏛️ หอเกียรติยศบอส",
         btnExitBossRoom: "กลับสู่โลกกว้าง",
         btnAtk: "สั่งโจมตี!",
+        btnClr: "ล้าง",
         btnHint: "ใบ้",
         btnSquares: "ตาราง²",
         modalSquaresTitle: "ตารางกำลังสอง 1² – 20²",
@@ -3251,6 +3382,7 @@
         bossRoomTitle: "🏛️ Boss Hall of Fame",
         btnExitBossRoom: "Back to Overworld",
         btnAtk: "Command!",
+        btnClr: "CLR",
         btnHint: "Hint",
         btnSquares: "Squares",
         modalSquaresTitle: "Table of squares 1² – 20²",
@@ -4067,8 +4199,8 @@
     function elementMultiplier(attackerSpecies, defenderSpecies) {
       const a = SPECIES_ELEMENT[attackerSpecies], d = SPECIES_ELEMENT[defenderSpecies];
       if (!a || !d) return 1;
-      if (ELEMENT_INFO[a].beats === d) return 1.3;
-      if (ELEMENT_INFO[d].beats === a) return 0.8;
+      if (ELEMENT_INFO[a].beats === d) return 1.5;
+      if (ELEMENT_INFO[d].beats === a) return 0.7;
       return 1;
     }
     const SPECIES_SKILLS = {
@@ -4145,7 +4277,7 @@
       if (r === 2) return g >= 2 || (bc[0] && bc[1]) || !!tp[2];
       return g >= 3 || (bc[3] && bc[4]) || (!!tp[3] && realmUnlocked(2));
     }
-    const SUPPORT_UNLOCK_LV = 5;
+    const SUPPORT_UNLOCK_LV = 3;
     const BASE_FAST_WINDOW = 5;
 
     function rollWildStats(spawn) {
@@ -4153,6 +4285,7 @@
       spawn.level = lo + Math.floor(Math.random() * (hi - lo + 1));
       const r = Math.random();
       spawn.stage = r < (spawn.s3 || 0) ? 3 : (r < (spawn.s3 || 0) + (spawn.s2 ?? WILD_STAGE2_CHANCE[spawn.speciesId] ?? 0) ? 2 : 1);
+      spawn.shiny = Math.random() < SHINY_CHANCE;
     }
     function wildMaxHp(level, stage) { return Math.round((60 + level * 15) * (stage === 2 ? 1.25 : 1)); }
 
@@ -4163,7 +4296,7 @@
     }
     function teamPassiveStage(speciesId) {
       let best = 0;
-      for (const m of [getActiveMonster(), getSupportMonster()]) if (m && m.speciesId === speciesId) best = Math.max(best, m.stage);
+      for (const m of [getActiveMonster(), getSupportMonster(), typeof getSupport2 === 'function' ? getSupport2() : null]) if (m && m.speciesId === speciesId) best = Math.max(best, m.stage);
       return best;
     }
 
@@ -4319,10 +4452,18 @@
     };
 
     // ================= SHOP ITEMS =================
+    const CHARMS = {
+      charm_add: { icon: '➕', th: 'เครื่องรางบวกลบ', en: 'Plus-Minus Charm', dTh: 'การ์ดที่ใช้ + หรือ − ตีแรงขึ้น 15%', dEn: 'Cards using + or − hit 15% harder', price: 300 },
+      charm_mul: { icon: '✖️', th: 'เครื่องรางคูณหาร', en: 'Times-Divide Charm', dTh: 'การ์ดที่ใช้ × หรือ ÷ ตีแรงขึ้น 15%', dEn: 'Cards using × or ÷ hit 15% harder', price: 300 },
+      charm_time: { icon: '⏳', th: 'นาฬิกาทราย', en: 'Hourglass', dTh: 'เวลาคิดเพิ่ม 3 วินาทีทุกข้อ', dEn: '+3 seconds to think each turn', price: 400 },
+      charm_ink: { icon: '🪶', th: 'ขนนกหมึกทอง', en: 'Golden Quill', dTh: 'สมการเป๊ะได้หมึกสูงสุด 3 หยดต่อการต่อสู้ (ปกติ 2)', dEn: 'Exact equations give up to 3 ink per battle (normally 2)', price: 450 },
+      charm_heal: { icon: '💚', th: 'ใบไม้ฟื้นพลัง', en: 'Healing Leaf', dTh: 'ตีเป๊ะแล้วฟื้น HP 4%', dEn: 'Exact hits heal 4% HP', price: 350 }
+    };
     let currentShopTab = 'potions';
     const SHOP_ITEMS = {
       potions: [
         { id: 'capture_orb_pack', icon: '✒️', nameTh: 'หมึกเลข (x3)', nameEn: 'Math Ink (x3)', descTh: 'ใช้บันทึกมอนลงหนังสือ (ร่าง 1 ใช้ 1 หยด • ร่าง 2 ใช้ 2 • ร่าง 3 ใช้ 3)', descEn: 'Records monsters into their book (stage 1/2/3 costs 1/2/3 drops)', price: 30 },
+        ...Object.entries(CHARMS).map(([id, c]) => ({ id, icon: c.icon, nameTh: '🎒 ' + c.th, nameEn: '🎒 ' + c.en, descTh: c.dTh + ' (ให้คู่หูถือ)', descEn: c.dEn + ' (held by a companion)', price: c.price })),
         { id: 'evo_stone', icon: '🧬', nameTh: 'หินวิวัฒนาการ (Evo Stone)', nameEn: 'Evolution Crystal', descTh: 'ใช้พัฒนาร่างมอนสเตอร์คู่หูได้ทันทีโดยไม่ต้องรอเลเวล!', descEn: 'Instantly evolve any companion monster!', price: 75 },
         { id: 'heal_potion', icon: '🧪', nameTh: 'น้ำยาเห็ดแดง (+40 HP)', nameEn: 'Berry Potion (+40 HP)', descTh: 'ฟื้นฟูพลังชีวิตฮีโร่ทันที 40 หน่วย', descEn: 'Restores 40 Hero HP immediately', price: 25 },
         { id: 'hint_goggles', icon: '🔍', nameTh: 'แว่นขยายใบ้สมการ (+1)', nameEn: 'Formula Magnifier (+1)', descTh: 'เก็บไว้กดปุ่ม 🔍 ในฉากต่อสู้ วางเลข A และเครื่องหมายที่ถูกให้', descEn: 'Keep it! Tap 🔍 in battle to place a valid A & Op', price: 25 }
@@ -4850,6 +4991,7 @@
       const activeMon = getActiveMonster();
       if (compEl && activeMon) {
         compEl.innerHTML = buildMonsterStageSvg(activeMon.speciesId, activeMon.stage, 'battle-companion-svg');
+        compEl.classList.toggle('shiny-mon', !!activeMon.shiny);
       }
     }
 
@@ -5094,6 +5236,7 @@
       { id: 'quests', x: VS(650, 822)[0], y: VS(650, 822)[1], r: 72, emoji: '📋', labelTh: 'ป้ายเควสผจญภัย', labelEn: 'Quest Board', labelAt: VS(650, 668) },
       { id: 'evolve', x: VS(290, 1160)[0], y: VS(290, 1160)[1], r: 78, emoji: '🧬', labelTh: 'แท่นพัฒนาร่าง', labelEn: 'Evolution Altar', labelAt: VS(290, 1000) },
       { id: 'fountain', x: VS(470, 945)[0], y: VS(470, 945)[1], r: 122, emoji: '⛲', labelTh: 'น้ำพุฟื้นพลัง 100%', labelEn: 'Healing Fountain', labelAt: VS(470, 830) },
+      { id: 'candyShop', x: VS(480, 715)[0], y: VS(480, 715)[1], r: 62, emoji: '🍭', labelTh: 'ร้านขนมคิดเงิน', labelEn: 'Candy Shop (make change)', labelAt: VS(480, 548) },
       { id: 'bossGate', x: BOSS_GATE_FRONT.x, y: BOSS_GATE_FRONT.y - 10, r: 100, emoji: '🏛️', labelTh: 'หอเกียรติยศบอส', labelEn: 'Boss Hall of Fame', labelAt: [BOSS_GATE.x, BOSS_GATE.y - 248] },
       ...Object.entries(CAMPS).map(([id, c]) => ({ id, camp: true, x: c.x, y: c.y + 70, r: 95, emoji: '🔥', labelTh: c.th + ' (ฟื้นพลัง)', labelEn: c.en + ' (Heal)', labelAt: [c.x, c.y - 120] }))
     ];
@@ -6041,12 +6184,13 @@
       const pose = Object.assign(frame >= 0 ? { walk: frame } : {}, { face: blink ? 'blink' : 'normal' });
       return svgImage(key, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">${buildHeroSvgV2(state.characterGender, state.equipment, 'w' + frame, pose)}</svg>`);
     }
-    function monsterWorldImage(speciesId, stage, face = 'normal') {
-      const key = `mon_${speciesId}_${stage}_${face}`;
+    function monsterWorldImage(speciesId, stage, face = 'normal', shiny = false) {
+      const key = `mon_${speciesId}_${stage}_${face}${shiny ? '_s' : ''}`;
       if (svgImageCache.has(key)) return svgImageCache.get(key);
       let markup = buildMonsterStageSvg(speciesId, stage, 'w').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="140" height="130" ');
       if (face === 'blink') markup = markup.replace(/class="mf-eyes"/g, 'class="mf-eyes" style="transform-box:fill-box;transform-origin:center;transform:scaleY(0.12)"');
       else if (face !== 'normal') markup = markup.replace(/class="mf mf-([a-z]+)"( style="display:none")?/g, (m, f) => f === face ? 'class="mf"' : 'class="mf" style="display:none"');
+      if (shiny) markup = shinyMarkup(markup);
       return svgImage(key, markup);
     }
     // ---------- 🐾 world gaits: how each species moves ----------
@@ -6056,7 +6200,7 @@
       return ((t * 1000 + seed * 997) % 3900) < 140 ? 'blink' : 'normal';
     }
     // draws a monster sprite at its feet position with gait motion; returns the lift (for bubbles)
-    function drawMonWorld(ctx, x, y, speciesId, stage, wpx, hpx, facing, t, seed, moving, mood) {
+    function drawMonWorld(ctx, x, y, speciesId, stage, wpx, hpx, facing, t, seed, moving, mood, shiny = false) {
       const gait = MON_GAIT[speciesId] || 'hop';
       const ph = t * (moving ? 7 : 4.2) + seed;
       let lift = 0, sx = 1, sy = 1, rot = 0;
@@ -6067,16 +6211,17 @@
       else if (gait === 'waddle') { lift = Math.abs(Math.sin(ph * 0.9)) * 2; rot = Math.sin(ph * 0.9) * (moving ? 0.12 : 0.05); }
       const shadowK = 1 - Math.min(0.45, lift / 30);
       shadowEllipse(ctx, x, y, wpx * 0.34 * shadowK, 5.5 * shadowK, 0.26 * (0.6 + shadowK * 0.4));
-      const img = monsterWorldImage(speciesId, stage, monWorldFace(seed, t, mood));
-      const base = imgReady(img) ? img : monsterWorldImage(speciesId, stage);
+      const img = monsterWorldImage(speciesId, stage, monWorldFace(seed, t, mood), shiny);
+      const base = imgReady(img) ? img : monsterWorldImage(speciesId, stage, 'normal', shiny);
       if (!imgReady(base)) return lift;
       ctx.save();
       ctx.translate(x, y - lift);
       ctx.rotate(rot);
       ctx.scale((facing < 0 ? -1 : 1) * sx, sy);
-      if (gait === 'flicker' || gait === 'float') { ctx.shadowColor = gait === 'flicker' ? 'rgba(251,146,60,0.75)' : 'rgba(253,224,71,0.7)'; ctx.shadowBlur = 10 + Math.sin(ph * 2) * 4; }
+      if (gait === 'flicker' || gait === 'float') { ctx.fillStyle = gait === 'flicker' ? 'rgba(251,146,60,0.22)' : 'rgba(253,224,71,0.22)'; ctx.beginPath(); ctx.ellipse(0, -hpx * 0.45, wpx * 0.5, hpx * 0.42, 0, 0, Math.PI * 2); ctx.fill(); }
       ctx.drawImage(base, -wpx / 2, -hpx * 0.96, wpx, hpx);
       ctx.restore();
+      if (shiny && Math.sin(t * 5 + seed) > 0.55) { ctx.fillStyle = '#FDE047'; ctx.font = '700 12px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('✦', x + Math.sin(t * 3 + seed) * wpx * 0.4, y - hpx * (0.5 + 0.4 * Math.abs(Math.cos(t * 2 + seed))) - lift); }
       if (gait === 'float' && Math.sin(ph * 2.3) > 0.97) { ctx.fillStyle = '#FDE047'; ctx.font = '700 10px Fredoka, sans-serif'; ctx.fillText('✦', x + wpx * 0.35, y - hpx * 0.8 - lift); }
       return lift;
     }
@@ -6383,6 +6528,7 @@
           if (state.currentView === 'viewWorld') { drawInterpolated(canvas, Math.min(1, physAcc / STEP_MS)); drawMiniMap(); }
           worldPerfTick(nowS - (physLast || nowS));
           perfMeterTick(nowS);
+          dailyMaybe(nowS);
           physLast = nowS;
           prefetchGroundTiles();
         } else { physLast = 0; physAcc = 0; }
@@ -6575,11 +6721,11 @@
         const sz = safeZoneAt(w.px, w.py);
         if (sz && w.safeId !== sz.id) showStageFeedbackWorld(state.lang === 'th' ? `🛡️ เขตปลอดภัย ${sz.th}: มอนเข้ามาไม่ได้ • ฟื้นพลังช้า ๆ` : `🛡️ Safe zone — ${sz.en}: no monsters • slow healing`);
         w.safeId = sz ? sz.id : null;
-        if (sz && state.playerHp < state.maxPlayerHp) {
+        if (sz) {
           const nowR = performance.now();
-          if (!w.lastRegen || nowR - w.lastRegen > 1000) {
+          if ((!w.lastRegen || nowR - w.lastRegen > 1000) && teamNeedsHeal()) {
             w.lastRegen = nowR;
-            state.playerHp = Math.min(state.maxPlayerHp, state.playerHp + Math.max(1, Math.round(state.maxPlayerHp * 0.02)));
+            healTeam(0.02, false);
             updateHudUI();
           }
         }
@@ -7022,7 +7168,7 @@
           const sp = d.mon;
           const near = Math.hypot(w.px - sp.x, w.py - sp.y) < 130;
           const moving = Math.abs(sp.vx || 0) + Math.abs(sp.vy || 0) > 0.15;
-          sp._lift = drawMonWorld(ctx, sp.x, sp.y, sp.speciesId, sp.stage || 1, 54, 50, near ? (w.px < sp.x ? -1 : 1) : sp.facing, t, sp.homeX % 97, moving, near ? 'angry' : null);
+          sp._lift = drawMonWorld(ctx, sp.x, sp.y, sp.speciesId, sp.stage || 1, 54, 50, near ? (w.px < sp.x ? -1 : 1) : sp.facing, t, sp.homeX % 97, moving, near ? 'angry' : null, !!sp.shiny);
         } else if (d.roamer) {
           drawRoamer(ctx, d.roamer, t);
         } else if (d.npc) {
@@ -7050,7 +7196,7 @@
             const cheering = (w.petHappyUntil || 0) > nowP;
             const playful = !w.isMoving && idleFor > 3500 && (idleFor % 5000) < 1400;
             const mood = cheering || playful ? 'happy' : null;
-            const lift = drawMonWorld(ctx, w.petX, w.petY, mon.speciesId, mon.stage, size, size * 0.93, w.px < w.petX ? -1 : 1, t * (cheering ? 1.6 : 1), 13, w.isMoving || cheering || playful, mood);
+            const lift = drawMonWorld(ctx, w.petX, w.petY, mon.speciesId, mon.stage, size, size * 0.93, w.px < w.petX ? -1 : 1, t * (cheering ? 1.6 : 1), 13, w.isMoving || cheering || playful, mood, !!mon.shiny);
             if (cheering || playful) {
               const hy = w.petY - size - lift - 6 - ((nowP / 12) % 20);
               ctx.globalAlpha = 0.9; ctx.font = '700 14px Fredoka, sans-serif'; ctx.textAlign = 'center';
@@ -7425,11 +7571,12 @@
       soundCtrl.playSfx('tap');
       const id = currentNearbyPoi.id;
       if (id === 'npc') { talkToVillager(currentNearbyPoi.npc); return; }
+      if (id === 'candyShop') { openCandy(); return; }
       if (id === 'shop') openModal('shop');
       else if (id === 'quests') openModal('quests');
       else if (id === 'evolve') openModal('monsters');
       else if (id === 'fountain' || CAMPS[id]) {
-        state.playerHp = state.maxPlayerHp;
+        healTeam(1);
         state.respawnPoint = id === 'fountain' ? 'village' : id;
         soundCtrl.playSfx('levelup');
         showStageFeedbackWorld(state.lang === 'th' ? '❤️ ฟื้นพลังเต็มแล้ว! จุดนี้เป็นจุดเกิดใหม่' : '❤️ Fully healed! This is now your respawn point');
@@ -8546,9 +8693,10 @@
         enemyLevel: spawnObj.level,
         biomeId: spawnObj.biome || sp.biomeId,
         mathMode: spawnObj.mode || sp.mathMode,
-        nameTh: stData.nameTh + ' (ป่า)',
-        nameEn: 'Wild ' + stData.nameEn,
+        nameTh: (spawnObj.shiny ? '✨ ' : '') + stData.nameTh + ' (ป่า)',
+        nameEn: (spawnObj.shiny ? '✨ ' : '') + 'Wild ' + stData.nameEn,
         emoji: stData.emoji,
+        shiny: !!spawnObj.shiny,
         isCatchingAnim: false
       };
 
@@ -8627,8 +8775,11 @@
       arena.className = `forest-battle-arena biome-${b.biomeId}`;
       document.getElementById('biomeScenerySvg').innerHTML = BIOME_SCENERIES[b.biomeId] || BIOME_SCENERIES[1];
 
+      teamHpSync();
+      if (state.playerHp <= 0) { const nx = getTeam().find(m => monHp(m) > 0); if (nx) swapFront(nx.uid); else healTeam(1); }
       const bossWrap = document.getElementById('bossSvgContainer');
       bossWrap.classList.remove('boss-captured-hide');
+      bossWrap.classList.toggle('shiny-mon', !!b.shiny && !b.isBoss);
       bossWrap.innerHTML = b.isBoss ? buildBossSvg(b.bossIndex, 'battle-boss-svg is-grand-boss')
         : (b.roamer != null || b.towerArt != null ? buildRoamerSvg(b.roamer != null ? b.roamer : b.towerArt, 'battle-boss-svg is-grand-boss') : buildMonsterStageSvg(b.speciesId, b.enemyStage, 'battle-boss-svg'));
       const capSw = document.getElementById('captureSwirl');
@@ -8641,6 +8792,8 @@
       generateNewPuzzle();
       startBossCountdown();
       updateSideButtons();
+      updateTeamSwitchBtn();
+      elementHint();
       setTimeout(() => { if (state.currentView === 'viewBattle' && !state.battleOver) adaptAnnounce(); }, 1200);
     }
 
@@ -9051,7 +9204,7 @@
     // A random target + a hand of small number cards. Combine any two cards (A op B) into a new card,
     // as many times as you like, then attack with a card. Exact = full power, close = a lighter hit.
     const DEAL_TIME = 30;
-    function puzzleTimerMax() { return state.deal ? DEAL_TIME - (state.battle && state.battle.phase2 ? 5 : 0) + towerPerk('time') * 5 + adaptTimeBonus() : state.bossMaxTimer; }
+    function puzzleTimerMax() { return state.deal ? DEAL_TIME - (state.battle && state.battle.phase2 ? 5 : 0) + towerPerk('time') * 5 + adaptTimeBonus() + (typeof heldCharm === 'function' && heldCharm() === 'charm_time' ? 3 : 0) : state.bossMaxTimer; }
     const DEAL_FRACS = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [1, 6], [5, 6], [3, 2]];
     const DEAL_SQUARES = [4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144];
     // Every card is a digit 1–9 (at most two of the same digit)
@@ -9431,7 +9584,7 @@
       const ing = state.ingredients, a = state.slot1;
       if (a && !state.slotOp && a.parts >= 2 && qEq(a.value, state.targetNumber)) return { el: document.getElementById('btnAttack'), th: `⚔️ ได้ ${qText(a.value)} = เป้า! กดสั่งโจมตี`, en: `⚔️ ${qText(a.value)} = target! Tap Command` };
       const path = dealSolve(ing.map(c => ({ v: c.value, p: c.parts })), state.targetNumber, d.genCfg ? d.genCfg.ops : d.cfg.ops, d.cfg, null);
-      if (!path) return { el: document.querySelector('.cauldron-clear-btn'), th: '🔄 เริ่มใหม่', en: '🔄 Start again' };
+      if (!path) return { el: document.querySelector('.cauldron-clear-btn'), th: '🧹 กด "ล้าง" เริ่มใหม่', en: '🧹 Tap CLR to start again' };
       const f = path[0];
       const opBtn = document.querySelector(`.stone-op-btn[data-op="${f.op}"]`);
       const card = (i) => document.querySelector(`#ingredientTray .deal-card[data-card="${ing[i].id}"]`);
@@ -9975,10 +10128,10 @@
       const opBtn = (op) => document.querySelector(`.stone-op-btn[data-op="${op}"]`);
       let el = null, msg = '';
       if (c.mode === 'power') {
-        if (state.slot1 && !qEq(state.slot1.value, c.base)) { el = document.querySelector('.cauldron-clear-btn'); msg = isTh ? '🔄 ล้างหม้อ แล้วเริ่มใหม่นะ' : '🔄 Clear the pot and try again'; }
+        if (state.slot1 && !qEq(state.slot1.value, c.base)) { el = document.querySelector('.cauldron-clear-btn'); msg = isTh ? '🧹 กด "ล้าง" แล้วเริ่มใหม่นะ' : '🧹 Tap CLR and try again'; }
         else if (!state.slot1) { el = chip(c.base); msg = isTh ? `1️⃣ แตะเลขฐาน ${qText(c.base)}` : `1️⃣ Tap the base ${qText(c.base)}`; }
         else if (state.slotOp !== '^') { el = opBtn('^'); msg = isTh ? '2️⃣ แตะปุ่ม xⁿ (ยกกำลัง)' : '2️⃣ Tap xⁿ (power)'; }
-        else if (state.slot2 && !qEq(state.slot2.value, c.exp)) { el = document.querySelector('.cauldron-clear-btn'); msg = isTh ? '🔄 เลขชี้กำลังยังไม่ใช่ ล้างแล้วลองใหม่' : '🔄 Wrong exponent — clear and retry'; }
+        else if (state.slot2 && !qEq(state.slot2.value, c.exp)) { el = document.querySelector('.cauldron-clear-btn'); msg = isTh ? '🧹 เลขชี้กำลังยังไม่ใช่ กด "ล้าง" แล้วลองใหม่' : '🧹 Wrong exponent — tap CLR and retry'; }
         else if (!state.slot2) { el = chip(c.exp); msg = isTh ? `3️⃣ แตะเลขชี้กำลัง ${qText(c.exp)} (คูณ ${qText(c.exp)} ครั้ง)` : `3️⃣ Tap the exponent ${qText(c.exp)} (multiply ${qText(c.exp)} times)`; }
         else { el = document.getElementById('btnAttack'); msg = isTh ? '4️⃣ ดูวิธีคิดใต้หม้อ แล้วกดโจมตี!' : '4️⃣ Read the working, then Attack!'; }
       } else {
@@ -10172,7 +10325,7 @@
     const BOOK_PAGES = 6;
     function bookCount(sp) { return state.monsters.filter(m => m.speciesId === sp).length; }
     function bookName(sp, isTh) { const st = (MONSTER_SPECIES[sp] || MONSTER_SPECIES.sprout).stages[0]; return isTh ? 'เล่ม' + st.nameTh : st.nameEn + ' Book'; }
-    function inkCost() { return Math.max(1, Math.min(3, (state.battle && state.battle.enemyStage) || 1)); }
+    function inkCost() { return Math.max(1, Math.min(3, (state.battle && state.battle.enemyStage) || 1)) + (state.battle && state.battle.shiny ? 1 : 0); }
     function triggerCatchMonster() {
       const isTh = state.lang === 'th';
       if (state.battleOver || state.battle.animLock) return;
@@ -10229,6 +10382,7 @@
             xp: 0,
             maxXp: 45 + newLv * 20
           };
+          if (state.battle.shiny) newMon.shiny = true;
           state.monsters.push(newMon);
           // Do NOT auto-swap the active companion — player chooses in the report.
           state.lastCaughtUid = newMon.uid;
@@ -10367,7 +10521,10 @@
     function heroBaseAtk() { return 30 + (state.playerLevel - 1) * 3; }
     function companionBonus() {
       const m = getActiveMonster();
-      return m ? getMonsterStageData(m).bonusAtk + m.level * 2 : 0;
+      if (!m) return 0;
+      const base = getMonsterStageData(m).bonusAtk + m.level * 2;
+      const bb = bookTier(m.speciesId).bonus;
+      return Math.round((base + (bb > 0 ? Math.max(1, Math.round(base * bb)) : 0)) * trainerAtkK());
     }
     function quickShieldWindow() { return BASE_FAST_WINDOW + teamPassiveStage('mirror'); }
 
@@ -10384,7 +10541,7 @@
       if (type === 'ultimate' && state.ultCharge < 100) return;
       if (type === 'attack' && dealCard) learnRecord(state.deal.auto ? 'timeout' : close.tier);
       if (type === 'attack' && dealCard && !state.deal.auto && close.tier === 'exact') setTimeout(() => triggerOneShotClass('battleCompanionSlot', 'mon-cheer-anim'), 150);
-      if (type === 'attack' && dealCard && !state.deal.auto && close.tier === 'exact' && (state.battle.inkGot || 0) < 2) {
+      if (type === 'attack' && dealCard && !state.deal.auto && close.tier === 'exact' && (state.battle.inkGot || 0) < inkCap()) {
         state.battle.inkGot = (state.battle.inkGot || 0) + 1; state.captureOrbs += 1;
         setTimeout(() => { spawnFloatingDamage((state.lang === 'th' ? '✒️ หมึก +1' : '✒️ Ink +1'), '#60A5FA'); updateHudUI(); }, 520);
       }
@@ -10461,6 +10618,10 @@
           else extras.push(isTh ? `≈ เกือบแล้ว (${Math.round(close.mult * 100)}%)` : `≈ Close (${Math.round(close.mult * 100)}%)`);
           const cardBonus = exactHit ? (dealCard.parts >= 5 ? 0.3 : dealCard.parts === 4 ? 0.2 : dealCard.parts === 3 ? 0.1 : 0) : 0;
           if (cardBonus) { dmg *= 1 + cardBonus; extras.push(isTh ? `🃏 ใช้ไพ่ ${dealCard.parts} ใบ +${Math.round(cardBonus * 100)}%!` : `🃏 ${dealCard.parts} cards +${Math.round(cardBonus * 100)}%!`); }
+          const hc = heldCharm(), cops = dealCard.ops || [];
+          if (hc === 'charm_add' && cops.some(o => o === '+' || o === '-')) { dmg *= 1.15; extras.push('➕ +15%'); }
+          if (hc === 'charm_mul' && cops.some(o => o === '×' || o === '÷')) { dmg *= 1.15; extras.push('✖️ +15%'); }
+          if (hc === 'charm_heal' && exactHit && !state.deal.auto) { const hh = Math.max(1, Math.round(state.maxPlayerHp * 0.04)); state.playerHp = Math.min(state.maxPlayerHp, state.playerHp + hh); extras.push('💚 +' + hh + ' HP'); }
         }
         if (state.battle.tower && dealCard) {
           if (exactHit && towerPerk('exact')) { dmg *= 1 + 0.25 * towerPerk('exact'); extras.push('🎯+'); }
@@ -10693,6 +10854,7 @@
         if (state.battle.isBoss) {
           const firstClear = !state.bossesCleared[state.battle.bossIndex];
           state.bossesCleared[state.battle.bossIndex] = true;
+          if (firstClear) grantCharm(BOSS_CHARM[state.battle.bossIndex] || 'charm_add', 'boss');
           const bLv = state.battle.enemyLevel || 2;
           state.gold += 85;
           state.evoStones += 1;
@@ -10764,8 +10926,10 @@
       mon.xp += amount;
       while (mon.xp >= mon.maxXp) {
         mon.xp -= mon.maxXp;
+        const hpBefore = monMaxHp(mon);
         mon.level += 1;
         mon.maxXp = 45 + mon.level * 20;
+        if (mon.hp != null && mon.hp > 0) mon.hp += monMaxHp(mon) - hpBefore;
       }
     }
     function gainHeroAndCompanionXp(amount) {
@@ -10775,8 +10939,6 @@
         state.playerXp -= state.maxXp;
         state.playerLevel += 1;
         state.maxXp = 75 + state.playerLevel * 25;
-        state.maxPlayerHp += 12;
-        state.playerHp = state.maxPlayerHp;
         ups.push(state.playerLevel);
         soundCtrl.playSfx('levelup');
       }
@@ -10784,7 +10946,9 @@
       if (mon) addMonsterXp(mon, Math.max(1, Math.round(amount * MON_XP_RATE)));
       const sup = getSupportMonster();
       if (sup) addMonsterXp(sup, Math.max(1, Math.round(amount * MON_XP_RATE / 2)));
-      if (ups.length) showLevelUpBanner(ups);
+      const sup2 = getSupport2();
+      if (sup2) addMonsterXp(sup2, Math.max(1, Math.round(amount * MON_XP_RATE / 2)));
+      if (ups.length) { healTeam(1, false); showLevelUpBanner(ups); }
       updateHudUI();
     }
 
@@ -10794,7 +10958,8 @@
       const el = document.getElementById('levelUpBanner');
       if (!el) return;
       const top = levels[levels.length - 1];
-      const lines = [isTh ? `❤️ HP สูงสุด ${state.maxPlayerHp} • ⚔️ พลังโจมตี +3` : `❤️ Max HP ${state.maxPlayerHp} • ⚔️ ATK +3`];
+      const lines = [isTh ? `🐾 ทีมมอน: เลือด +${Math.round((trainerHpK() - 1) * 100)}% • พลัง +${Math.round((trainerAtkK() - 1) * 100)}% • ฟื้นเต็ม` : `🐾 Team: HP +${Math.round((trainerHpK() - 1) * 100)}% • ATK +${Math.round((trainerAtkK() - 1) * 100)}% • fully healed`];
+      levels.forEach(l => { if (l === SUPPORT_UNLOCK_LV) lines.push(isTh ? '🐾 ปลดช่องทีมที่ 2!' : '🐾 Team slot 2 unlocked!'); if (l === TEAM_SLOT3_LV) lines.push(isTh ? '🐾 ปลดช่องทีมที่ 3!' : '🐾 Team slot 3 unlocked!'); });
       levels.forEach(l => { const ln = levelUnlockLine(l, isTh); if (ln) lines.push(ln); });
       el.innerHTML = `<div class="lu-title">⭐ ${isTh ? 'เลเวลอัป!' : 'Level Up!'} Lv.${top}</div>` + lines.map(x => `<div class="lu-line">${x}</div>`).join('');
       el.classList.add('show');
@@ -10802,10 +10967,12 @@
       levelUpTimer = setTimeout(() => el.classList.remove('show'), 3800);
     }
 
+    const EVO_STONE_SKIP = 2;   // a stone lets a monster evolve at most 2 levels early
+    function evoStoneLv(stage) { return evoReqLv(stage) - EVO_STONE_SKIP; }
     function canMonsterEvolve(mon) {
       if (mon.stage >= 3) return false;
       const reqLv = evoReqLv(mon.stage);
-      return mon.level >= reqLv || state.evoStones > 0;
+      return mon.level >= reqLv || (state.evoStones > 0 && mon.level >= evoStoneLv(mon.stage));
     }
 
     function evolveMonster(uid) {
@@ -10813,7 +10980,7 @@
       if (!mon || mon.stage >= 3) return;
       const reqLv = evoReqLv(mon.stage);
       if (mon.level < reqLv) {
-        if (state.evoStones <= 0) return;
+        if (state.evoStones <= 0 || mon.level < evoStoneLv(mon.stage)) return;
         state.evoStones -= 1;
       }
       mon.stage += 1;
@@ -10829,8 +10996,8 @@
     function feedMonsterExp(uid) {
       const mon = state.monsters.find(m => m.uid === uid);
       if (!mon) return;
-      if (state.candies > 0) { state.candies -= 1; addMonsterXp(mon, 60); }
-      else if (state.gold >= 20) { state.gold -= 20; addMonsterXp(mon, 35); }
+      if (state.candies > 0) { state.candies -= 1; addMonsterXp(mon, Math.round(mon.maxXp * 0.34)); }
+      else if (state.gold >= 20) { state.gold -= 20; addMonsterXp(mon, Math.round(mon.maxXp * 0.2)); }
       else return;
       soundCtrl.playSfx('levelup');
       updateHudUI();
@@ -10841,7 +11008,14 @@
     function setSupportMonster(uid) {
       if (state.playerLevel < SUPPORT_UNLOCK_LV || uid === state.activeMonsterUid) return;
       soundCtrl.playSfx('tap');
-      state.supportMonsterUid = state.supportMonsterUid === uid ? null : uid;
+      if (state.supportMonsterUid === uid) state.supportMonsterUid = null;
+      else if (state.supportMonsterUid2 === uid) state.supportMonsterUid2 = null;
+      else if (!state.supportMonsterUid) state.supportMonsterUid = uid;
+      else if (state.playerLevel >= TEAM_SLOT3_LV && !getSupport2()) state.supportMonsterUid2 = uid;
+      else {
+        setTxt('petTeamHelp', state.lang === 'th' ? `🐾 ทีมเต็มแล้ว (${teamSlots()} ตัว) • เอาตัวอื่นออกก่อน${state.playerLevel < TEAM_SLOT3_LV ? ` • ช่องที่ 3 ปลดที่ Lv.${TEAM_SLOT3_LV}` : ''}` : `🐾 Team is full (${teamSlots()}) • remove one first`);
+        return;
+      }
       renderMonsterRoster();
       saveGame();
     }
@@ -10850,7 +11024,7 @@
     let releaseTimer = null;
     function releaseMonster(uid) {
       const mon = state.monsters.find(m => m.uid === uid);
-      if (!mon || uid === state.activeMonsterUid || uid === state.supportMonsterUid || state.monsters.length <= 1) return;
+      if (!mon || uid === state.activeMonsterUid || uid === state.supportMonsterUid || uid === state.supportMonsterUid2 || state.monsters.length <= 1) return;
       if (state.releaseArmedUid !== uid) {
         state.releaseArmedUid = uid;
         soundCtrl.playSfx('wrong');
@@ -10871,8 +11045,11 @@
 
     function setActiveMonster(uid) {
       soundCtrl.playSfx('tap');
-      state.activeMonsterUid = uid;
-      if (state.supportMonsterUid === uid) state.supportMonsterUid = null;
+      teamHpSync();
+      const prevFront = state.activeMonsterUid;
+      if (state.supportMonsterUid === uid) state.supportMonsterUid = prevFront;
+      else if (state.supportMonsterUid2 === uid) state.supportMonsterUid2 = prevFront;
+      state.activeMonsterUid = uid; _hpUid = null;
       renderHeroChibi();
       updateHudUI();
       renderMonsterRoster();
@@ -10911,19 +11088,19 @@
       setTxt('petModalCandies', state.candies);
       setTxt('bookCountTxt', `${bestiaryCount()}/${TOTAL_FORMS}`);
       if (!keepHelp) {
-        setTxt('petTeamHelp', state.playerLevel >= SUPPORT_UNLOCK_LV
-          ? (isTh ? '🐾 คู่หูหลักร่วมโจมตี • 🤝 ตัวช่วยใช้สกิลติดตัวได้ด้วยและได้ EXP ครึ่งหนึ่ง • ธาตุ: 💧ชนะ🔥 🔥ชนะ🌿 🌿ชนะ💧' : '🐾 Main joins attacks • 🤝 Support adds its passive & earns half EXP • 💧>🔥 🔥>🌿 🌿>💧')
-          : (isTh ? `🐾 คู่หูหลักร่วมโจมตี • ช่องตัวช่วย 🤝 ปลดล็อกที่ Lv.${SUPPORT_UNLOCK_LV} • ธาตุ: 💧ชนะ🔥 🔥ชนะ🌿 🌿ชนะ💧` : `🐾 Main joins attacks • 🤝 Support slot unlocks at Lv.${SUPPORT_UNLOCK_LV} • 💧>🔥 🔥>🌿 🌿>💧`));
+        setTxt('petTeamHelp', isTh
+          ? `🐾 ทีม ${getTeam().length}/${teamSlots()} ตัว • ตัวหน้าโดนตี สลบแล้วตัวถัดไปออกแทน${teamSlots() < 3 ? ` • ช่องทีมถัดไปปลดที่ Lv.${teamSlots() < 2 ? SUPPORT_UNLOCK_LV : TEAM_SLOT3_LV}` : ''} • ธาตุชนะ ×1.5 แพ้ ×0.7: 💧ชนะ🔥 🔥ชนะ🌿 🌿ชนะ💧`
+          : `🐾 Team ${getTeam().length}/${teamSlots()} • the front monster takes hits; when it faints the next jumps in${teamSlots() < 3 ? ` • next slot at Lv.${teamSlots() < 2 ? SUPPORT_UNLOCK_LV : TEAM_SLOT3_LV}` : ''} • element ×1.5 / ×0.7: 💧>🔥 🔥>🌿 🌿>💧`);
       }
 
       const sorted = [...state.monsters].sort((a, b) =>
         (b.uid === state.activeMonsterUid) - (a.uid === state.activeMonsterUid) ||
-        (b.uid === state.supportMonsterUid) - (a.uid === state.supportMonsterUid) ||
+        (b.uid === state.supportMonsterUid || b.uid === state.supportMonsterUid2) - (a.uid === state.supportMonsterUid || a.uid === state.supportMonsterUid2) ||
         b.stage - a.stage || b.level - a.level);
 
       const cardHtml = (mon) => {
         const isAct = mon.uid === state.activeMonsterUid;
-        const isSup = mon.uid === state.supportMonsterUid && !isAct;
+        const isSup = !isAct && (mon.uid === state.supportMonsterUid || (mon.uid === state.supportMonsterUid2 && state.playerLevel >= TEAM_SLOT3_LV));
         const stData = getMonsterStageData(mon);
         const reqLv = evoReqLv(mon.stage);
         const evolvable = canMonsterEvolve(mon);
@@ -10936,29 +11113,29 @@
         } else {
           const lbl = mon.level >= reqLv
             ? (isTh ? '🧬 พัฒนาร่าง!' : '🧬 Evolve!')
-            : (state.evoStones > 0 ? (isTh ? '🧬 ใช้หิน' : '🧬 Use Stone') : `🔒 Lv.${reqLv}`);
+            : (state.evoStones > 0 && mon.level >= evoStoneLv(mon.stage) ? (isTh ? '🧬 ใช้หิน' : '🧬 Use Stone') : `🔒 Lv.${reqLv}${state.evoStones > 0 ? ` <small>(${isTh ? 'หิน' : 'stone'} Lv.${evoStoneLv(mon.stage)})</small>` : ''}`);
           evoBtn = `<button type="button" class="btn-portal-action ${evolvable ? 'btn-evolve-glow' : ''}" onclick="evolveMonster('${mon.uid}')" ${evolvable ? '' : 'disabled'}>${lbl}</button>`;
         }
-        const feedLbl = state.candies > 0 ? '🍬 +60' : '🍬 🪙20';
+        const feedLbl = state.candies > 0 ? `🍬 +${Math.round(mon.maxXp * 0.34)}` : '🍬 🪙20';
         const canFeed = state.candies > 0 || state.gold >= 20;
         const roleBtns = [];
         if (!isAct) roleBtns.push(`<button type="button" class="btn-portal-action" style="background:#A7F3D0;" onclick="setActiveMonster('${mon.uid}')">${isTh ? 'หลัก' : 'Main'}</button>`);
-        if (!isAct && state.playerLevel >= SUPPORT_UNLOCK_LV) roleBtns.push(`<button type="button" class="btn-portal-action" style="background:#BFDBFE;" onclick="setSupportMonster('${mon.uid}')">${isSup ? (isTh ? 'ถอด🤝' : 'Unset🤝') : '🤝'}</button>`);
+        if (!isAct && state.playerLevel >= SUPPORT_UNLOCK_LV) roleBtns.push(`<button type="button" class="btn-portal-action" style="background:#BFDBFE;" onclick="setSupportMonster('${mon.uid}')">${isSup ? (isTh ? '➖ ออกจากทีม' : '➖ Leave team') : (isTh ? '➕ เข้าทีม' : '➕ Join team')}</button>`);
         if (!isAct && !isSup && state.monsters.length > 1) {
           const armed = state.releaseArmedUid === mon.uid;
-          roleBtns.push(`<button type="button" class="btn-portal-action ${armed ? 'btn-release-armed' : ''}" onclick="releaseMonster('${mon.uid}')">${armed ? (isTh ? 'ยืนยัน?' : 'Sure?') : (isTh ? '🍃 ปล่อย' : '🍃 Free')}</button>`);
+          roleBtns.push(`<button type="button" class="btn-portal-action ${armed ? 'btn-release-armed' : ''}" onclick="releaseMonster('${mon.uid}')">${armed ? (isTh ? 'ยืนยัน?' : 'Sure?') : (isTh ? '🍃 ปล่อย' : '🍃 Release')}</button>`);
         }
 
         return `
-          <div class="pet-roster-card ${isAct ? 'active-pet' : ''} ${isSup ? 'support-pet' : ''}" style="align-items:flex-start;">
-            <div style="width:54px; height:50px; flex-shrink:0;">
+          <div class="pet-roster-card ${isAct ? 'active-pet' : ''} ${isSup ? 'support-pet' : ''} ${mon.shiny ? 'shiny-page' : ''} pet-card-v2" style="align-items:flex-start;">
+            <div class="${mon.shiny ? 'shiny-mon' : ''}" style="width:54px; height:50px; flex-shrink:0; position:relative;">
               ${buildMonsterStageSvg(mon.speciesId, mon.stage, '')}
             </div>
             <div style="flex:1; min-width:0;">
               <div style="font-family:var(--font-display); font-size:13px; font-weight:700;">
-                ${el.icon} ${isTh ? stData.nameTh : stData.nameEn}
+                ${mon.shiny ? '✨' : ''}${el.icon} ${isTh ? stData.nameTh : stData.nameEn}
                 <span class="num-font" style="color:#059669;">Lv.${mon.level}</span>
-                ${isAct ? `<span class="pet-badge main">${isTh ? 'หลัก' : 'Main'}</span>` : ''}${isSup ? `<span class="pet-badge support">🤝</span>` : ''}
+                ${isAct ? `<span class="pet-badge main">${isTh ? 'หลัก' : 'Main'}</span>` : ''}${isSup ? `<span class="pet-badge support">${isTh ? 'ทีม' : 'Team'}</span>` : ''}
               </div>
               <div style="font-size:10.5px; color:#6E5039;">
                 ${isTh ? `ร่าง ${mon.stage}/3 • ธาตุ${el.th} • ร่วมโจมตี +${stData.bonusAtk + mon.level * 2}` : `Stage ${mon.stage}/3 • ${el.en} • Assist +${stData.bonusAtk + mon.level * 2}`}
@@ -10966,13 +11143,15 @@
               <div class="pet-move-line">⚔️ ${isTh ? 'ท่าประจำตัว' : 'Signature move'}: ${monMove(mon.speciesId, mon.stage, '+').name}</div>
               <div class="pet-skill-line">${isTh ? sk.passiveTh(mon.stage) : sk.passiveEn(mon.stage)}</div>
               <div class="pet-skill-line" style="color:${mon.stage >= 3 ? '#7C3AED' : '#9CA3AF'};">${mon.stage >= 3 ? '⭐ ' : '🔒 '}${isTh ? sk.activeTh : sk.activeEn}</div>
+              <div class="mon-hpbar"><i style="width:${Math.max(0, monHp(mon) / monMaxHp(mon) * 100)}%"></i><span>${monHp(mon) <= 0 ? '😵 ' : '❤️ '}${monHp(mon)}/${monMaxHp(mon)}</span></div>
               <div style="font-size:10px; color:#B45309; font-weight:700;">EXP: ${mon.xp}/${mon.maxXp}</div>
             </div>
-            <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-end;">
+            <div class="pet-actions">
               ${evoBtn}
+              <button type="button" class="btn-portal-action btn-charm" onclick="openCharmPicker('${mon.uid}')">🎒 ${mon.held && CHARMS[mon.held] ? CHARMS[mon.held].icon : (isTh ? 'ของติดตัว' : 'Charm')}</button>
               ${fusePartners(mon).length ? `<button type="button" class="btn-portal-action btn-fuse" onclick="openFusion('${mon.uid}')">⚗️ ${isTh ? 'รวมร่าง' : 'Fuse'} <b>×${fusePartners(mon).length}</b></button>` : ''}
               <button type="button" class="btn-portal-action" onclick="feedMonsterExp('${mon.uid}')" ${canFeed ? '' : 'disabled'}>${feedLbl}</button>
-              <div style="display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;">${roleBtns.join('')}</div>
+              ${roleBtns.join('')}
             </div>
           </div>
         `;
@@ -10983,10 +11162,12 @@
         const mons = sorted.filter(m => m.speciesId === sp), n = mons.length, full = n >= BOOK_PAGES;
         const glow = CAPTURE_GLOW[SPECIES_ELEMENT[sp]] || '#C084FC';
         const pages = Array.from({ length: Math.max(BOOK_PAGES, n) }, (_, i) => `<i class="bk-pg ${i < n ? 'on' : ''} ${i >= BOOK_PAGES ? 'over' : ''}"></i>`).join('');
-        return `<div class="book-shelf-item">
+        const tier = bookTier(sp), tierLbl = tier.col ? ` <span class="book-tier" style="--tc:${tier.col}">${tier.n === 3 ? '🥇' : '🥈'} ${isTh ? tier.th : tier.en} +${Math.round(tier.bonus * 100)}%</span>` : '';
+        return `<div class="book-shelf-item ${tier.n === 3 ? 'tier-gold' : (tier.n === 2 ? 'tier-silver' : '')}">
           <div class="book-head">
-            <span class="book-cover">${bookIconSvg(34, glow)}</span>
-            <div class="book-title"><b>${bookName(sp, isTh)}</b>
+            <span class="book-cover" style="${tier.col ? `filter: drop-shadow(0 0 4px ${tier.col}) drop-shadow(0 0 2px ${tier.col});` : ''}">${bookIconSvg(34, glow)}</span>
+            <div class="book-title"><b>${bookName(sp, isTh)}</b>${tierLbl}
+              <span class="book-forms">${[1, 2, 3].map(st => (state.bestiary || {})[`${sp}_${st}`] ? '★' : '☆').join('')} ${isTh ? 'ร่างที่บันทึก' : 'forms recorded'}${tier.n < 3 ? (isTh ? ` • ครบ ${tier.n + 1} ร่างได้${BOOK_TIERS[tier.n + 1].th}` : ` • ${tier.n + 1} forms → ${BOOK_TIERS[tier.n + 1].en}`) : ''}</span>
               <span class="book-pages ${full ? 'full' : ''}">${n}/${BOOK_PAGES} ${isTh ? 'หน้า' : 'pages'}${full ? (isTh ? ' • เต็ม: รวมร่างหรือปล่อยเพื่อจับเพิ่ม' : ' • full: fuse or release to catch more') : ''}</span>
               <span class="bk-pgs">${pages}</span></div>
           </div>
@@ -11008,7 +11189,10 @@
       if (!state.bestiary) state.bestiary = {};
       const k = `${speciesId}_${stage}`;
       if (!state.bestiary[k]) {
+        const tierBefore = bookForms(speciesId);
         state.bestiary[k] = true;
+        const tierNow = BOOK_TIERS[bookForms(speciesId)];
+        if (tierNow.col && tierNow.n > tierBefore) setTimeout(() => showLevelUpBannerCustom(state.lang === 'th' ? `🏅 ${bookName(speciesId, true)}ได้${tierNow.th}!` : `🏅 ${bookName(speciesId, false)}: ${tierNow.en} cover!`, state.lang === 'th' ? `คู่หูชนิดนี้ร่วมโจมตีแรงขึ้น +${Math.round(tierNow.bonus * 100)}%` : `This species assists +${Math.round(tierNow.bonus * 100)}% harder`), 2600);
         const isTh = state.lang === 'th';
         const sd = MONSTER_SPECIES[speciesId].stages[stage - 1];
         setTimeout(() => showLevelUpBannerCustom(isTh ? '📖 บันทึกลงสมุดภาพ!' : '📖 New Monster Book entry!', `${sd.emoji} ${isTh ? sd.nameTh : sd.nameEn} • ${bestiaryCount()}/${TOTAL_FORMS}`), 400);
@@ -11299,6 +11483,11 @@
       if (document.getElementById('fuseOverlay')?.classList.contains('open')) return true;
       if (document.getElementById('s24Overlay')?.classList.contains('open')) return true;
       if (document.getElementById('reportOverlay')?.classList.contains('open')) return true;
+      if (document.getElementById('saveOverlay')?.classList.contains('open')) return true;
+      if (document.getElementById('dailyOverlay')?.classList.contains('open')) return true;
+      if (document.getElementById('charmOverlay')?.classList.contains('open')) return true;
+      if (document.getElementById('switchOverlay')?.classList.contains('open')) return true;
+      if (document.getElementById('candyOverlay')?.classList.contains('open')) return true;
       if (document.getElementById('trialOverlay')?.classList.contains('open')) return true;
       const modalOpen = document.querySelectorAll('.modal-overlay.open').length > 0;
       const cutOpen = document.getElementById('cutsceneOverlay')?.classList.contains('playing');
@@ -11315,6 +11504,8 @@
       } else {
         dmg = (6 + lvl * 2) * (b.enemyStage === 2 ? 1.2 : 1);
       }
+      const front = getActiveMonster();
+      if (front && !b.isBoss && b.roamer == null && b.towerArt == null) dmg *= elementMultiplier(b.speciesId, front.speciesId);
       if (state.equipment.robe === 'royal_cloak') dmg -= 5;
       else if (state.equipment.robe === 'mage_robe') dmg -= 3;
       return Math.max(3, Math.round(dmg));
@@ -11364,11 +11555,11 @@
             state.playerHp = Math.max(0, state.playerHp - dmg);
             if (wasParried) spawnHeroFloatingText(`🛡️ PARRY! -${dmg}`, '#7DD3FC');
             else {
-              triggerOneShotClass('heroActorBox', 'hit-shake');
+              triggerOneShotClass('battleCompanionSlot', 'hit-shake');
               spawnHeroFloatingText(`💥 -${dmg} HP`, '#FCA5A5');
             }
             updateHudUI();
-            if (state.playerHp <= 0) handleDefeat();
+            if (state.playerHp <= 0 && !faintFront()) handleDefeat();
           });
         }
         updateTimerUI();
@@ -11384,7 +11575,7 @@
       state.streak = 0;
       const lost = Math.min(state.gold, Math.floor(state.gold * 0.1));
       state.gold -= lost;
-      state.playerHp = state.maxPlayerHp;
+      healTeam(1);
       soundCtrl.playSfx('wrong');
       evaluateLinearPipe();
       updateHudUI();
@@ -11444,6 +11635,8 @@
     }
 
     function updateHudUI() {
+      teamHpSync();
+      renderTeamPips();
       setTxt('playerLevelText', state.playerLevel);
       setTxt('playerHpText', `${state.playerHp}`);
       setTxt('goldText', state.gold);
@@ -11552,6 +11745,7 @@
       state.gold -= price;
       soundCtrl.playSfx('levelup');
       if (id === 'capture_orb_pack') state.captureOrbs += 3;
+      else if (CHARMS[id]) { state.charms = state.charms || {}; state.charms[id] = (state.charms[id] || 0) + 1; }
       else if (id === 'evo_stone') state.evoStones += 1;
       else if (id === 'heal_potion') state.playerHp = Math.min(state.maxPlayerHp, state.playerHp + 40);
       else if (id === 'hint_goggles') state.hintCharges += 1;
@@ -12048,9 +12242,9 @@
     function evoReqLv(stage) { return stage === 1 ? 5 : 10; }
     function fusePartners(base) {
       return state.monsters.filter(m => m.uid !== base.uid && m.speciesId === base.speciesId
-        && m.uid !== state.activeMonsterUid && m.uid !== state.supportMonsterUid);
+        && m.uid !== state.activeMonsterUid && m.uid !== state.supportMonsterUid && m.uid !== state.supportMonsterUid2);
     }
-    function fuseGain(mat) { return 1 + Math.ceil(mat.level / 3) + (mat.stage - 1) * 2; }
+    function fuseGain(mat) { return Math.min(3, 1 + Math.ceil(mat.level / 4) + (mat.stage - 1)); }
     function fuseChance() {
       const f = state.fusion; if (!f) return 0;
       const mat = state.monsters.find(m => m.uid === f.matUid);
@@ -12332,6 +12526,7 @@
       const lv = state.battle.enemyLevel || r.lv;
       const g = 120 + lv * 6;
       state.gold += g; state.evoStones += 1; state.captureOrbs += 2; state.candies += 3;
+      if (Math.random() < 0.4) { const ks = Object.keys(CHARMS); grantCharm(ks[Math.floor(Math.random() * ks.length)], 'roamer'); }
       gainHeroAndCompanionXp(50 + lv * 12);
       trackQuestProgress('roamer', 1);
       showStageFeedback(isTh
@@ -12585,7 +12780,7 @@
     function towerStart() {
       clearInterval(s24Timer);
       state.tower = { floor: 0, perks: [], gold: 0, candies: 0, stones: 0, hpStart: state.playerHp, startedAt: Date.now() };
-      state.playerHp = state.maxPlayerHp;
+      healTeam(1, false);
       document.getElementById('s24Overlay')?.classList.remove('open');
       towerNextFloor();
     }
@@ -12651,7 +12846,7 @@
     function towerPickPerk(id) {
       const t = state.tower; if (!t || !t.perkChoice || !t.perkChoice.includes(id)) return;
       soundCtrl.playSfx('levelup');
-      if (id === 'heal') state.playerHp = Math.min(state.maxPlayerHp, state.playerHp + Math.round(state.maxPlayerHp * 0.5));
+      if (id === 'heal') healTeam(0.5, false);
       else if (id === 'hint') { state.hintCharges += 2; updateHintBadge && updateHintBadge(); }
       else t.perks.push(id);
       t.perkChoice = null;
@@ -12678,7 +12873,7 @@
         state.towerRecords.sort((a, b) => b.f - a.f);
         state.towerRecords = state.towerRecords.slice(0, 5);
       }
-      if (reason === 'defeat') state.playerHp = state.maxPlayerHp;
+      if (reason === 'defeat') healTeam(1);
       state.lastTowerRun = { cleared, record, gold: t.gold, candies: t.candies, stones: t.stones, reason };
       state.tower = null;
       state.battleOver = true;
@@ -12944,6 +13139,8 @@
           <button type="button" class="btn-portal-action rp-adapt ${adaptiveOn() ? 'on' : ''}" onclick="toggleAdaptive()">⚖️ ${isTh ? 'ปรับความยากอัตโนมัติ' : 'Auto difficulty'}: <b>${adaptiveOn() ? (isTh ? 'เปิด' : 'ON') : (isTh ? 'ปิด' : 'OFF')}</b></button>
           <button type="button" class="btn-portal-action" onclick="copyReport()">📋 ${isTh ? 'คัดลอกสรุป' : 'Copy summary'}</button>
           <button type="button" class="btn-portal-action" onclick="printReport()">🖨️ ${isTh ? 'พิมพ์ / PDF' : 'Print / PDF'}</button>
+          <button type="button" class="btn-portal-action" onclick="openSaveBox()">💾 ${isTh ? 'สำรอง / กู้เซฟ' : 'Backup / restore'}</button>
+          <button type="button" class="btn-portal-action" onclick="closeReport(); openDaily()" ${dailyInfo().done ? 'disabled' : ''}>📅 ${isTh ? (dailyInfo().done ? 'อุ่นเครื่องวันนี้แล้ว' : 'อุ่นเครื่องประจำวัน') : (dailyInfo().done ? 'Warm-up done today' : 'Daily warm-up')}</button>
         </div>`;
     }
     function reportText() {
@@ -13114,10 +13311,9 @@
       if (state.playerLevel < C.lv) {
         state.playerLevel = C.lv; state.playerXp = 0;
         state.maxXp = 75 + C.lv * 25;
-        state.maxPlayerHp = 100 + 12 * (C.lv - 1);
         r.lv = C.lv;
       }
-      state.playerHp = state.maxPlayerHp;
+      healTeam(1);
       const m = getActiveMonster();
       if (m) {
         if (m.level < C.lv) { m.level = C.lv; m.maxXp = 45 + C.lv * 20; m.xp = 0; }
@@ -13212,12 +13408,485 @@
     }
     let trialBumpShown = {};
 
+    // ================= 💾 SAVE BACKUP / 📅 DAILY WARM-UP / 🏅 BOOK TIERS (p51) =================
+    // ---------- 💾 backups: 3 rolling copies + export / import ----------
+    const BAK_KEY = 'eq_alchemist_bak';
+    const BAK_EVERY_MS = 10 * 60 * 1000;
+    function readBackups() { try { const a = JSON.parse(localStorage.getItem(BAK_KEY) || '[]'); return Array.isArray(a) ? a.filter(b => b && b.data && Array.isArray(b.data.monsters)) : []; } catch (e) { return []; } }
+    function pushBackup(data, force) {
+      try {
+        const list = readBackups();
+        if (!force && list.length && Date.now() - list[0].t < BAK_EVERY_MS) return;
+        list.unshift({ t: Date.now(), data });
+        localStorage.setItem(BAK_KEY, JSON.stringify(list.slice(0, 3)));
+      } catch (e) {}
+    }
+    function saveSummary(d, isTh) {
+      const cleared = Object.values(d.bossesCleared || {}).filter(Boolean).length;
+      return `${d.characterName || '?'} • ⭐ Lv.${d.playerLevel} • 🐾 ${d.monsters.length} • 👑 ${cleared}/6 • 🪙 ${d.gold}`;
+    }
+    function encodeSave(d) { return 'MTHM1:' + btoa(unescape(encodeURIComponent(JSON.stringify(d)))); }
+    function decodeSave(txt) {
+      txt = String(txt || '').trim();
+      try {
+        const json = txt.startsWith('MTHM1:') ? decodeURIComponent(escape(atob(txt.slice(6).replace(/\s+/g, '')))) : txt;
+        const d = JSON.parse(json);
+        return d && Array.isArray(d.monsters) && d.monsters.length && typeof d.playerLevel === 'number' ? d : null;
+      } catch (e) { return null; }
+    }
+    function currentSaveData() { if (gameStarted) saveGame(); return readSave(); }
+    function openSaveBox() {
+      soundCtrl.playSfx('tap');
+      state.saveBox = { armed: null, msg: '' };
+      document.getElementById('saveOverlay').classList.add('open');
+      renderSaveBox();
+    }
+    function closeSaveBox() { state.saveBox = null; document.getElementById('saveOverlay')?.classList.remove('open'); }
+    function renderSaveBox(msg) {
+      const box = document.getElementById('saveBody'); if (!box) return;
+      const isTh = state.lang === 'th', d = currentSaveData(), baks = readBackups();
+      const when = (t) => new Date(t).toLocaleString(isTh ? 'th-TH' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      const armed = state.saveBox && state.saveBox.armed;
+      box.innerHTML = `
+        <div class="sv-now">${d ? `💾 ${isTh ? 'เซฟตอนนี้' : 'Current save'}: <b>${saveSummary(d, isTh)}</b>` : (isTh ? '💾 ยังไม่มีเซฟในเครื่องนี้' : '💾 No save on this device yet')}</div>
+        ${msg ? `<div class="sv-msg">${msg}</div>` : ''}
+        <div class="sv-sec">${isTh ? '1) เก็บเซฟไว้นอกเครื่อง' : '1) Keep a copy outside this device'}</div>
+        <div class="s24-btns">
+          <button type="button" class="btn-portal-action" onclick="saveDownload()" ${d ? '' : 'disabled'}>⬇️ ${isTh ? 'ดาวน์โหลดไฟล์เซฟ' : 'Download save file'}</button>
+          <button type="button" class="btn-portal-action" onclick="saveCopyCode()" ${d ? '' : 'disabled'}>📋 ${isTh ? 'คัดลอกรหัสเซฟ' : 'Copy save code'}</button>
+        </div>
+        <div class="sv-sec">${isTh ? '2) นำเซฟกลับมา (เครื่องใหม่หรือเซฟหาย)' : '2) Bring a save back (new device / lost save)'}</div>
+        <div class="s24-btns">
+          <label class="btn-portal-action sv-file">📂 ${isTh ? 'เลือกไฟล์เซฟ' : 'Choose save file'}<input type="file" accept=".json,.txt,application/json,text/plain" onchange="saveImportFile(this)"></label>
+        </div>
+        <textarea id="saveCodeIn" class="sv-code" rows="2" placeholder="${isTh ? 'หรือวางรหัสเซฟ MTHM1:... ตรงนี้' : 'or paste a MTHM1:... save code here'}"></textarea>
+        <div class="s24-btns"><button type="button" class="btn-portal-action" onclick="saveImportText()">⬆️ ${isTh ? 'นำเข้ารหัส' : 'Import code'}</button></div>
+        <div class="sv-sec">${isTh ? '3) สำรองอัตโนมัติในเครื่อง (ทุก 10 นาทีที่เล่น)' : '3) Automatic backups on this device (every 10 min of play)'}</div>
+        ${baks.length ? baks.map((b, i) => `<div class="sv-bak"><span>🕒 ${when(b.t)}<br><small>${saveSummary(b.data, isTh)}</small></span>
+            <button type="button" class="btn-portal-action ${armed === 'bak' + i ? 'btn-release-armed' : ''}" onclick="saveRestoreBackup(${i})">${armed === 'bak' + i ? (isTh ? 'ยืนยัน?' : 'Sure?') : (isTh ? 'กู้คืน' : 'Restore')}</button></div>`).join('')
+          : `<div class="sv-empty">${isTh ? 'ยังไม่มี • เล่นสักพักแล้วจะมีให้เอง' : 'None yet • they appear while you play'}</div>`}
+      `;
+    }
+    function saveFileName() { const d = new Date(); return `Mathamon_save_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.json`; }
+    function saveDownload() {
+      const d = currentSaveData(); if (!d) return;
+      try {
+        const blob = new Blob([JSON.stringify(d)], { type: 'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = saveFileName();
+        document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+        renderSaveBox(state.lang === 'th' ? '✅ ดาวน์โหลดแล้ว • เก็บไฟล์ไว้ในที่ปลอดภัยนะ' : '✅ Downloaded • keep the file somewhere safe');
+      } catch (e) { saveCopyCode(); }
+    }
+    function saveCopyCode() {
+      const d = currentSaveData(); if (!d) return;
+      const code = encodeSave(d), isTh = state.lang === 'th';
+      const done = () => renderSaveBox(isTh ? '✅ คัดลอกรหัสเซฟแล้ว • วางเก็บไว้ในโน้ตหรือส่งให้ผู้ปกครอง' : '✅ Save code copied • paste it into notes');
+      const fallback = () => { renderSaveBox(isTh ? '📋 กดค้างที่ช่องด้านล่างแล้วคัดลอกเอง' : '📋 Long-press the box below to copy'); const t = document.getElementById('saveCodeIn'); if (t) { t.value = code; t.select(); } };
+      try { navigator.clipboard.writeText(code).then(done, fallback); } catch (e) { fallback(); }
+    }
+    function saveApply(d, isTh) {
+      if (gameStarted) saveGame();
+      gameStarted = false;                                         // nothing may overwrite the imported save now
+      try {
+        const cur = readSave(); if (cur) pushBackup(cur, true);   // the save being replaced becomes a backup
+        localStorage.setItem(SAVE_KEY, JSON.stringify(d));
+      } catch (e) { gameStarted = !!state.characterName && state.currentView !== 'viewStart'; renderSaveBox(isTh ? '❌ บันทึกไม่ได้' : '❌ Could not store the save'); return; }
+      renderSaveBox(isTh ? `✅ นำเข้าแล้ว: ${saveSummary(d, isTh)} • กำลังเริ่มใหม่…` : `✅ Imported: ${saveSummary(d, isTh)} • restarting…`);
+      setTimeout(() => location.reload(), 900);
+    }
+    function saveImportText() {
+      const isTh = state.lang === 'th', d = decodeSave(document.getElementById('saveCodeIn')?.value);
+      if (!d) { renderSaveBox(isTh ? '❌ รหัสไม่ถูกต้อง ลองคัดลอกใหม่อีกครั้ง' : '❌ That code is not valid'); return; }
+      saveApply(d, isTh);
+    }
+    function saveImportFile(inp) {
+      const f = inp.files && inp.files[0], isTh = state.lang === 'th'; if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => { const d = decodeSave(rd.result); if (!d) renderSaveBox(isTh ? '❌ ไฟล์นี้ไม่ใช่เซฟ Mathamon' : '❌ Not a Mathamon save file'); else saveApply(d, isTh); };
+      rd.readAsText(f);
+    }
+    function saveRestoreBackup(i) {
+      const isTh = state.lang === 'th', b = readBackups()[i]; if (!b) return;
+      if (!state.saveBox) state.saveBox = {};
+      if (state.saveBox.armed !== 'bak' + i) { state.saveBox.armed = 'bak' + i; renderSaveBox(); return; }
+      saveApply(b.data, isTh);
+    }
+
+    // ---------- 📅 daily check-in + 5-question warm-up ----------
+    function dayKey(d = new Date()) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    function dailyInfo() {
+      const dl = state.daily || {}, today = dayKey(), y = new Date(); y.setDate(y.getDate() - 1);
+      const done = dl.last === today, keeps = dl.last === dayKey(y);
+      return { done, streakNext: done ? (dl.streak || 1) : (keeps ? (dl.streak || 0) + 1 : 1), streak: dl.streak || 0 };
+    }
+    function dailyReward(day, correct) {
+      const r = { ink: 1, gold: 30 + correct * 5, candies: 1, stones: 0 };
+      if (day % 7 === 0) { r.ink += 2; r.stones = 1; } else if (day % 7 === 3) r.ink += 1;
+      if (correct === 5) r.ink += 1;
+      return r;
+    }
+    let dailyAsked = false, dailyWorldSince = 0;
+    function dailyMaybe(now) {
+      if (dailyAsked || TEST_NO_LESSONS || !gameStarted || state.currentView !== 'viewWorld' || isAnyOverlayBusy()) { if (state.currentView !== 'viewWorld') dailyWorldSince = 0; return; }
+      if (!dailyWorldSince) { dailyWorldSince = now; return; }
+      if (now - dailyWorldSince < 1600) return;
+      dailyAsked = true;
+      if (!state.daily && state.playerLevel < 2) return;   // brand-new players: not on the very first visit
+      if (!dailyInfo().done) openDaily();
+    }
+    function openDaily() {
+      soundCtrl.playSfx('tap');
+      state.dailyRun = { phase: 'intro', qi: 0, correct: 0, q: null, picked: null };
+      document.getElementById('dailyOverlay').classList.add('open');
+      renderDaily();
+    }
+    function closeDaily() { state.dailyRun = null; document.getElementById('dailyOverlay')?.classList.remove('open'); }
+    function dailyStart() { const r = state.dailyRun; if (!r) return; r.phase = 'play'; r.qi = 0; r.correct = 0; r.q = fuseQuestion(); r.picked = null; soundCtrl.playSfx('encounter'); renderDaily(); }
+    function dailyPick(v) {
+      const r = state.dailyRun; if (!r || r.phase !== 'play' || r.picked !== null) return;
+      r.picked = v; const ok = v === r.q.ans; if (ok) r.correct++;
+      soundCtrl.playSfx(ok ? 'spell' : 'wrong');
+      renderDaily();
+      setTimeout(() => {
+        if (!state.dailyRun) return;
+        r.qi++;
+        if (r.qi >= 5) { dailyFinish(); return; }
+        r.q = fuseQuestion(); r.picked = null; renderDaily();
+      }, ok ? 650 : 1300);
+    }
+    function dailyFinish() {
+      const r = state.dailyRun; if (!r) return;
+      const info = dailyInfo(), day = info.streakNext, rw = dailyReward(day, r.correct);
+      state.daily = { last: dayKey(), streak: day, best: Math.max(day, (state.daily && state.daily.best) || 0) };
+      state.captureOrbs += rw.ink; state.gold += rw.gold; state.candies += rw.candies; state.evoStones += rw.stones;
+      r.phase = 'done'; r.reward = rw; r.day = day;
+      soundCtrl.playSfx('levelup');
+      updateHudUI(); saveGame(); renderDaily();
+    }
+    function renderDaily() {
+      const box = document.getElementById('dailyBody'), r = state.dailyRun; if (!box || !r) return;
+      const isTh = state.lang === 'th', info = dailyInfo(), day = r.day || info.streakNext;
+      const pos = ((day - 1) % 7) + 1;
+      const dots = Array.from({ length: 7 }, (_, i) => `<span class="dl-day ${i + 1 < pos || (i + 1 === pos && r.phase === 'done') ? 'got' : ''} ${i + 1 === pos ? 'now' : ''}">${i === 6 ? '🎁' : (i === 2 ? '✒️' : i + 1)}</span>`).join('');
+      const rwTxt = (rw) => `✒️ +${rw.ink} • 🪙 +${rw.gold} • 🍬 +${rw.candies}${rw.stones ? ` • 🧬 +${rw.stones}` : ''}`;
+      if (r.phase === 'intro') {
+        box.innerHTML = `<div class="dl-streak">🔥 ${isTh ? `วันที่ ${day} ติดต่อกัน` : `Day ${day} in a row`}</div><div class="dl-week">${dots}</div>
+          <p class="dl-txt">${isTh ? 'อุ่นเครื่องคิดเลขเร็ว 5 ข้อ แล้วรับรางวัลประจำวัน!' : 'Warm up with 5 quick sums, then collect today\'s reward!'}<br><small>${isTh ? 'วันที่ 3 ได้หมึกเพิ่ม • วันที่ 7 ได้กล่องใหญ่ 🎁 • ถูกครบ 5 ได้หมึกโบนัส' : 'Day 3: extra ink • Day 7: big box 🎁 • 5/5: bonus ink'}</small></p>
+          <div class="s24-btns"><button type="button" class="btn-portal-action s24-big" onclick="dailyStart()">▶️ ${isTh ? 'เริ่มเลย' : 'Start'}</button>
+          <button type="button" class="btn-portal-action" onclick="closeDaily()">${isTh ? 'ไว้ทีหลัง' : 'Later'}</button></div>`;
+      } else if (r.phase === 'play') {
+        const q = r.q;
+        box.innerHTML = `<div class="dl-prog">${isTh ? 'ข้อ' : 'Q'} ${r.qi + 1} / 5 • ✅ ${r.correct}</div>
+          <div class="dl-q num-font">${q.text} = ?</div>
+          <div class="dl-opts">${q.opts.map(v => `<button type="button" class="dl-opt num-font ${r.picked !== null ? (v === q.ans ? 'right' : (v === r.picked ? 'wrong' : '')) : ''}" onclick="dailyPick(${v})">${v}</button>`).join('')}</div>`;
+      } else {
+        box.innerHTML = `<div class="dl-streak">🔥 ${isTh ? `ต่อเนื่อง ${r.day} วัน!` : `${r.day}-day streak!`}</div><div class="dl-week">${dots}</div>
+          <div class="s24-done-score num-font dl-score">${r.correct}/5</div>
+          <div class="dl-reward">${rwTxt(r.reward)}</div>
+          <p class="dl-txt"><small>${isTh ? 'พรุ่งนี้มาอุ่นเครื่องต่อนะ ถ้าขาดวันจะเริ่มนับวันที่ 1 ใหม่' : 'Come back tomorrow — miss a day and the streak restarts'}</small></p>
+          <div class="s24-btns"><button type="button" class="btn-portal-action s24-big" onclick="closeDaily()">🌍 ${isTh ? 'ไปผจญภัย' : 'Adventure!'}</button></div>`;
+      }
+    }
+
+    // ---------- 🏅 book tiers: forms seen in the Monster Book for that species ----------
+    const BOOK_TIERS = [
+      { n: 0, th: '', en: '', bonus: 0, col: null },
+      { n: 1, th: 'ปกหนัง', en: 'Leather', bonus: 0, col: null },
+      { n: 2, th: 'ปกเงิน', en: 'Silver', bonus: 0.03, col: '#CBD5E1' },
+      { n: 3, th: 'ปกทอง', en: 'Gold', bonus: 0.06, col: '#FACC15' }
+    ];
+    function bookForms(sp) { const b = state.bestiary || {}; return [1, 2, 3].filter(st => b[`${sp}_${st}`]).length; }
+    function bookTier(sp) { return BOOK_TIERS[bookForms(sp)]; }
+
+    // ================= ✨ SHINY / 🎒 CHARMS / 🍭 CANDY SHOP (p52) =================
+    const SHINY_CHANCE = 1 / 60;
+    function shinyMarkup(markup) {
+      const i = markup.indexOf('>') + 1, j = markup.lastIndexOf('</svg>');
+      return markup.slice(0, i) + '<defs><filter id="shyF" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="150"/><feColorMatrix type="saturate" values="1.3"/></filter></defs><g filter="url(#shyF)">' + markup.slice(i, j) + '</g>' + markup.slice(j);
+    }
+
+    // ---------- 🎒 charms held by the active companion ----------
+    const BOSS_CHARM = ['charm_add', 'charm_mul', 'charm_heal', 'charm_time', 'charm_ink', 'charm_mul'];
+    function heldCharm() { const m = getActiveMonster(); return m && m.held && CHARMS[m.held] ? m.held : null; }
+    function charmOwned(id) { return (state.charms && state.charms[id]) || 0; }
+    function charmInUse(id, exceptUid) { return state.monsters.filter(m => m.held === id && m.uid !== exceptUid).length; }
+    function grantCharm(id, why) {
+      if (!CHARMS[id]) return;
+      state.charms = state.charms || {}; state.charms[id] = (state.charms[id] || 0) + 1;
+      const c = CHARMS[id], isTh = state.lang === 'th';
+      setTimeout(() => showLevelUpBannerCustom(isTh ? `🎒 ได้ของติดตัว: ${c.icon} ${c.th}` : `🎒 New charm: ${c.icon} ${c.en}`, (isTh ? c.dTh : c.dEn) + (isTh ? ' • ใส่ให้คู่หูที่ชั้นหนังสือ' : ' • equip it on the Bookshelf')), why === 'boss' ? 3200 : 1800);
+    }
+    function inkCap() { return heldCharm() === 'charm_ink' ? 3 : 2; }
+    function openCharmPicker(uid) {
+      soundCtrl.playSfx('tap');
+      state.charmPick = uid;
+      document.getElementById('charmOverlay').classList.add('open');
+      renderCharmPicker();
+    }
+    function closeCharmPicker() { state.charmPick = null; document.getElementById('charmOverlay')?.classList.remove('open'); renderMonsterRoster(); }
+    function renderCharmPicker() {
+      const box = document.getElementById('charmBody'), mon = state.monsters.find(m => m.uid === state.charmPick); if (!box || !mon) return;
+      const isTh = state.lang === 'th', st = getMonsterStageData(mon);
+      const rows = Object.entries(CHARMS).map(([id, c]) => {
+        const own = charmOwned(id), free = own - charmInUse(id, mon.uid), on = mon.held === id;
+        return `<div class="ch-row ${on ? 'on' : ''}"><span class="ch-ico">${c.icon}</span><span class="ch-txt"><b>${isTh ? c.th : c.en}</b> <small>×${own}</small><br><small>${isTh ? c.dTh : c.dEn}</small></span>
+          <button type="button" class="btn-portal-action" onclick="equipCharm('${id}')" ${on || free > 0 ? '' : 'disabled'}>${on ? (isTh ? 'ถอด' : 'Remove') : (own ? (isTh ? 'ใส่' : 'Equip') : (isTh ? 'ยังไม่มี' : 'None'))}</button></div>`;
+      }).join('');
+      box.innerHTML = `<div class="ch-who">${isTh ? 'ให้' : 'For'} <b>${isTh ? st.nameTh : st.nameEn}</b> • ${isTh ? 'ใช้ได้ตอนเป็นคู่หูหลัก' : 'works while it is your main companion'}</div>${rows}
+        <div class="ch-how">${isTh ? 'ได้จาก: ชนะบอสครั้งแรก • ปราบอสูรพเนจร • ซื้อที่ร้านค้า' : 'From: first boss wins • roaming fiends • the shop'}</div>`;
+    }
+    function equipCharm(id) {
+      const mon = state.monsters.find(m => m.uid === state.charmPick); if (!mon) return;
+      if (mon.held === id) mon.held = null;
+      else if (charmOwned(id) - charmInUse(id, mon.uid) > 0) mon.held = id;
+      soundCtrl.playSfx('tap'); saveGame(); renderCharmPicker();
+    }
+
+    // ---------- 🍭 candy shop: give the right change ----------
+    const CANDY_ITEMS = ['🍭', '🍪', '🧃', '🍩', '🍫', '🍦', '🍬', '🧁'];
+    const CANDY_CUSTOMERS = ['👦', '👧', '🧒', '👵', '👴', '🧑', '👩', '👨'];
+    const CANDY_ROUNDS_PER_DAY = 3;
+    function candyOrder() {
+      const r = fuseRealm();
+      const n = r === 1 ? RI(1, 2) : (r === 2 ? 2 : 3);
+      const lo = r === 1 ? 1 : (r === 2 ? 5 : 12), hi = r === 1 ? 9 : (r === 2 ? 45 : 95);
+      const items = Array.from({ length: n }, () => ({ e: CANDY_ITEMS[RI(0, CANDY_ITEMS.length - 1)], p: RI(lo, hi) }));
+      const total = items.reduce((a, b) => a + b.p, 0);
+      const bills = r === 1 ? [10, 20] : (r === 2 ? [50, 100] : [100, 500]);
+      const pay = bills.find(b => b > total) || Math.ceil((total + 1) / 100) * 100;
+      return { who: CANDY_CUSTOMERS[RI(0, CANDY_CUSTOMERS.length - 1)], items, total, pay, change: pay - total };
+    }
+    function candyCoins() { const r = fuseRealm(); return r === 1 ? [1, 2, 5, 10] : (r === 2 ? [1, 2, 5, 10, 20, 50] : [1, 2, 5, 10, 20, 50, 100]); }
+    function candyRoundsLeft() { const d = state.candyDay || {}; return d.date === dayKey() ? Math.max(0, CANDY_ROUNDS_PER_DAY - (d.rounds || 0)) : CANDY_ROUNDS_PER_DAY; }
+    function openCandy() {
+      soundCtrl.playSfx('tap');
+      state.candy = { phase: 'intro', i: 0, ok: 0, given: [], order: null, hint: false };
+      document.getElementById('candyOverlay').classList.add('open');
+      renderCandy();
+    }
+    function closeCandy() { state.candy = null; document.getElementById('candyOverlay')?.classList.remove('open'); }
+    function candyStart() { const c = state.candy; Object.assign(c, { phase: 'play', i: 0, ok: 0, given: [], order: candyOrder(), hint: false, result: null }); soundCtrl.playSfx('encounter'); renderCandy(); }
+    function candyGive(v) { const c = state.candy; if (!c || c.phase !== 'play' || c.result) return; c.given.push(v); soundCtrl.playSfx('tap'); renderCandy(); }
+    function candyUndo() { const c = state.candy; if (!c || c.result) return; c.given.pop(); renderCandy(); }
+    function candyHint() { const c = state.candy; if (!c || c.result) return; c.hint = true; renderCandy(); }
+    function candySubmit() {
+      const c = state.candy; if (!c || c.result) return;
+      const sum = c.given.reduce((a, b) => a + b, 0), good = sum === c.order.change;
+      c.result = good ? 'good' : 'bad'; if (good) c.ok++;
+      soundCtrl.playSfx(good ? 'spell' : 'wrong');
+      renderCandy();
+      setTimeout(() => {
+        if (!state.candy) return;
+        c.i++;
+        if (c.i >= 5) { candyFinish(); return; }
+        Object.assign(c, { order: candyOrder(), given: [], hint: false, result: null }); renderCandy();
+      }, good ? 900 : 2200);
+    }
+    function candyFinish() {
+      const c = state.candy; c.phase = 'done';
+      const left = candyRoundsLeft();
+      c.reward = left > 0 ? { gold: c.ok * 8 + (c.ok === 5 ? 20 : 0), ink: c.ok >= 4 ? 1 : 0 } : null;
+      if (c.reward) {
+        const d = state.candyDay && state.candyDay.date === dayKey() ? state.candyDay : { date: dayKey(), rounds: 0 };
+        d.rounds++; state.candyDay = d;
+        state.gold += c.reward.gold; state.captureOrbs += c.reward.ink;
+        updateHudUI(); saveGame();
+      }
+      soundCtrl.playSfx('levelup'); renderCandy();
+    }
+    function renderCandy() {
+      const box = document.getElementById('candyBody'), c = state.candy; if (!box || !c) return;
+      const isTh = state.lang === 'th';
+      if (c.phase === 'intro') {
+        const left = candyRoundsLeft();
+        box.innerHTML = `<div class="cd-hero">🏪🍭</div><p class="dl-txt">${isTh ? 'ช่วยป้ามะลิขายขนม! ลูกค้า 5 คน ดูราคา ดูเงินที่ลูกค้าจ่าย แล้วหยิบเหรียญทอนให้ถูก' : 'Help run the candy shop! 5 customers: check the price, check what they pay, then give the right change'}</p>
+          <p class="dl-txt"><small>${left ? (isTh ? `วันนี้รับรางวัลได้อีก ${left} รอบ (🪙 สูงสุด 60 + ✒️ เมื่อถูก 4 ข้อขึ้นไป)` : `${left} rewarded rounds left today (up to 🪙60 + ✒️ for 4+ right)`) : (isTh ? 'วันนี้รับรางวัลครบแล้ว • เล่นฝึกได้ไม่จำกัด' : 'No rewards left today • practice as much as you like')}</small></p>
+          <div class="s24-btns"><button type="button" class="btn-portal-action s24-big" onclick="candyStart()">▶️ ${isTh ? 'เปิดร้าน' : 'Open shop'}</button></div>`;
+        return;
+      }
+      if (c.phase === 'done') {
+        box.innerHTML = `<div class="cd-hero">${c.ok >= 4 ? '🎉' : '🙂'}</div><div class="s24-done-score num-font dl-score">${c.ok}/5</div>
+          <div class="dl-reward">${c.reward ? `🪙 +${c.reward.gold}${c.reward.ink ? ' • ✒️ +1' : ''}` : (isTh ? 'รอบฝึก (ไม่มีรางวัลแล้ววันนี้)' : 'Practice round (no reward today)')}</div>
+          <div class="s24-btns"><button type="button" class="btn-portal-action" onclick="candyStart()">🔁 ${isTh ? 'อีกรอบ' : 'Again'}</button><button type="button" class="btn-portal-action s24-big" onclick="closeCandy()">👋 ${isTh ? 'ปิดร้าน' : 'Close'}</button></div>`;
+        return;
+      }
+      const o = c.order, sum = c.given.reduce((a, b) => a + b, 0);
+      const coin = (v) => `<button type="button" class="cd-coin ${v >= 20 ? 'bill' : ''} num-font" onclick="candyGive(${v})">${v}</button>`;
+      box.innerHTML = `<div class="dl-prog">${isTh ? 'ลูกค้า' : 'Customer'} ${c.i + 1}/5 • ✅ ${c.ok}</div>
+        <div class="cd-cust"><span class="cd-who">${c.result === 'good' ? '😄' : (c.result === 'bad' ? '😕' : o.who)}</span>
+          <div class="cd-basket">${o.items.map(it => `<span class="cd-item">${it.e}<b class="num-font">${it.p}</b></span>`).join('<i>+</i>')}</div></div>
+        <div class="cd-pay">${isTh ? 'ลูกค้าจ่าย' : 'Pays'} <b class="num-font">💵 ${o.pay}</b> ${isTh ? 'บาท' : ''}${c.hint || o.items.length === 1 ? ` • ${isTh ? 'ราคารวม' : 'total'} <b class="num-font">${o.total}</b>` : ''}</div>
+        <div class="cd-give">${isTh ? 'เงินทอน' : 'Change'}: <b class="num-font">${sum}</b> <span class="cd-given">${c.given.map(v => `<i class="num-font">${v}</i>`).join('')}</span></div>
+        ${c.result === 'bad' ? `<div class="sv-msg">${isTh ? 'ต้องทอน' : 'Change should be'} ${o.pay} − ${o.total} = <b>${o.change}</b></div>` : ''}
+        <div class="cd-coins">${candyCoins().map(coin).join('')}</div>
+        <div class="s24-btns">
+          <button type="button" class="btn-portal-action" onclick="candyUndo()" ${c.given.length && !c.result ? '' : 'disabled'}>↩️</button>
+          ${o.items.length > 1 && !c.hint ? `<button type="button" class="btn-portal-action" onclick="candyHint()">💡 ${isTh ? 'ราคารวม' : 'Total'}</button>` : ''}
+          <button type="button" class="btn-portal-action s24-big" onclick="candySubmit()" ${c.result ? 'disabled' : ''}>✅ ${isTh ? 'ทอนเงิน' : 'Give change'}</button>
+        </div>`;
+    }
+
+    // ================= 🐾 TEAM OF 3 WITH THEIR OWN HP (p54) =================
+    // state.playerHp / maxPlayerHp now MIRROR the front monster's HP (the hero takes no damage), so every old HP code path keeps working.
+    const TEAM_SLOT3_LV = 6;
+    function getSupport2() {
+      const u = state.supportMonsterUid2;
+      if (state.playerLevel < TEAM_SLOT3_LV || !u || u === state.activeMonsterUid || u === state.supportMonsterUid) return null;
+      return state.monsters.find(m => m.uid === u) || null;
+    }
+    function getTeam() { return [getActiveMonster(), getSupportMonster(), getSupport2()].filter(Boolean); }
+    function inTeam(uid) { return getTeam().some(m => m.uid === uid); }
+    function teamSlots() { return state.playerLevel >= TEAM_SLOT3_LV ? 3 : (state.playerLevel >= SUPPORT_UNLOCK_LV ? 2 : 1); }
+    function trainerHpK() { return 1 + 0.015 * (state.playerLevel - 1); }
+    function trainerAtkK() { return 1 + 0.01 * (state.playerLevel - 1); }
+    function monMaxHp(mon) { return Math.round((55 + mon.level * 6 + (mon.stage - 1) * 15) * trainerHpK()); }
+    function monHp(mon) {
+      const mx = monMaxHp(mon);
+      if (mon.hp == null || isNaN(mon.hp)) mon.hp = mx;
+      if (mon.hp > mx) mon.hp = mx;
+      return mon.hp;
+    }
+    let _hpUid = null;
+    function teamHpSync() {
+      const front = getActiveMonster(); if (!front) return;
+      if (_hpUid === front.uid) front.hp = Math.max(0, Math.min(monMaxHp(front), Math.round(state.playerHp)));
+      _hpUid = front.uid;
+      state.maxPlayerHp = monMaxHp(front);
+      state.playerHp = monHp(front);
+    }
+    function healTeam(frac = 1, everyone = true) {
+      teamHpSync();
+      for (const m of (everyone ? state.monsters : getTeam())) { const mx = monMaxHp(m); m.hp = Math.min(mx, monHp(m) + Math.ceil(mx * frac)); }
+      const f = getActiveMonster(); if (f) state.playerHp = f.hp;
+    }
+    function teamNeedsHeal() { teamHpSync(); return getTeam().some(m => monHp(m) < monMaxHp(m)); }
+    function swapFront(uid) {
+      teamHpSync();
+      const old = state.activeMonsterUid;
+      if (state.supportMonsterUid === uid) state.supportMonsterUid = old;
+      else if (state.supportMonsterUid2 === uid) state.supportMonsterUid2 = old;
+      state.activeMonsterUid = uid; _hpUid = null;
+      teamHpSync();
+    }
+    function faintFront() {
+      teamHpSync();
+      const front = getActiveMonster(); if (!front) return false;
+      front.hp = 0;
+      const alive = getTeam().filter(m => m.uid !== front.uid && monHp(m) > 0);
+      const next = alive[0];
+      if (!next) return false;
+      const isTh = state.lang === 'th', a = getMonsterStageData(front), b2 = getMonsterStageData(next);
+      if (alive.length > 1) {
+        updateHudUI();
+        showStageFeedback(isTh ? `😵 ${a.nameTh} สลบ! เลือกตัวที่จะออกไปสู้` : `😵 ${a.nameEn} fainted! Choose who goes next`);
+        openSwitchPicker('faint');
+        return true;
+      }
+      swapFront(next.uid);
+      renderHeroChibi(); updateHudUI(); updateTeamSwitchBtn();
+      triggerOneShotClass('battleCompanionSlot', 'mon-swap-in');
+      showStageFeedback(isTh ? `😵 ${a.nameTh} สลบ! 🔄 ${b2.nameTh} ออกมาสู้ต่อ!` : `😵 ${a.nameEn} fainted! 🔄 ${b2.nameEn} jumps in!`);
+      return true;
+    }
+    function teamSwitch() {
+      if (!state.battle || state.battleOver || state.battle.isCatchingAnim || state.seal) return;
+      teamHpSync();
+      const isTh = state.lang === 'th', alive = getTeam().filter(m => m.uid !== state.activeMonsterUid && monHp(m) > 0);
+      if (!alive.length) { showStageFeedback(isTh ? '🔄 ไม่มีตัวอื่นในทีมที่สู้ได้' : '🔄 Nobody else can fight'); return; }
+      openSwitchPicker('manual');
+    }
+    function openSwitchPicker(mode) {
+      state.switchPick = mode;
+      soundCtrl.playSfx('tap');
+      document.getElementById('switchOverlay').classList.add('open');
+      renderSwitchPicker();
+    }
+    function closeSwitchPicker() {
+      if (state.switchPick === 'faint') return;   // after a faint someone has to go out
+      state.switchPick = null; document.getElementById('switchOverlay')?.classList.remove('open');
+    }
+    function renderSwitchPicker() {
+      const box = document.getElementById('switchBody'); if (!box) return;
+      const isTh = state.lang === 'th', b = state.battle, faint = state.switchPick === 'faint';
+      const hasEl = b && !b.isBoss && b.roamer == null && b.towerArt == null;
+      box.innerHTML = `<div class="sw-note">${faint ? (isTh ? 'มอนตัวหน้าสลบ • เลือกตัวที่จะออกไปสู้ต่อ' : 'Your front monster fainted • pick who goes next')
+          : (isTh ? 'เลือกตัวที่จะออกไปสู้ • ศัตรูจะได้ตีฟรี 1 ที' : 'Pick who goes out • the enemy gets one free hit')}</div>` +
+        getTeam().map(m => {
+          const st = getMonsterStageData(m), el = ELEMENT_INFO[SPECIES_ELEMENT[m.speciesId]] || { icon: '' };
+          const hp = monHp(m), mx = monMaxHp(m), front = m.uid === state.activeMonsterUid, ko = hp <= 0;
+          const adv = hasEl ? elementMultiplier(m.speciesId, b.speciesId) : 1, risk = hasEl ? elementMultiplier(b.speciesId, m.speciesId) : 1;
+          const tag = !hasEl ? '' : (adv > 1 ? `<b class="sw-adv up">▲ ${isTh ? 'ได้เปรียบ' : 'strong'}</b>` : (risk > 1 ? `<b class="sw-adv down">▼ ${isTh ? 'เสียเปรียบ' : 'weak'}</b>` : `<b class="sw-adv eq">= ${isTh ? 'เท่ากัน' : 'even'}</b>`));
+          return `<button type="button" class="sw-row ${ko ? 'ko' : ''} ${front ? 'front' : ''}" ${ko || front ? 'disabled' : ''} onclick="pickSwitch('${m.uid}')">
+            <span class="sw-art ${m.shiny ? 'shiny-mon' : ''}">${buildMonsterStageSvg(m.speciesId, m.stage, '')}</span>
+            <span class="sw-info"><span class="sw-name">${el.icon} ${isTh ? st.nameTh : st.nameEn} <small>Lv.${m.level}</small> ${tag}</span>
+              <span class="mon-hpbar"><i style="width:${Math.max(0, hp / mx * 100)}%"></i><span>${ko ? '😵 ' : '❤️ '}${hp}/${mx}</span></span>
+              ${front ? `<small class="sw-now">${ko ? (isTh ? 'สลบ' : 'fainted') : (isTh ? 'กำลังสู้อยู่' : 'fighting now')}</small>` : ''}</span>
+          </button>`;
+        }).join('') +
+        (faint ? '' : `<div class="s24-btns"><button type="button" class="btn-portal-action" onclick="closeSwitchPicker()">${isTh ? 'ยกเลิก' : 'Cancel'}</button></div>`);
+    }
+    function pickSwitch(uid) {
+      const mon = state.monsters.find(m => m.uid === uid); if (!mon || monHp(mon) <= 0) return;
+      const faint = state.switchPick === 'faint', isTh = state.lang === 'th';
+      state.switchPick = null; document.getElementById('switchOverlay')?.classList.remove('open');
+      const next = mon;
+      swapFront(next.uid);
+      if (faint) {
+        soundCtrl.playSfx('tap');
+        renderHeroChibi(); updateHudUI(); updateTeamSwitchBtn();
+        triggerOneShotClass('battleCompanionSlot', 'mon-swap-in');
+        const st = getMonsterStageData(next);
+        showStageFeedback(isTh ? `🔄 ${st.nameTh} ออกมาสู้ต่อ!` : `🔄 ${st.nameEn} jumps in!`);
+        return;
+      }
+      soundCtrl.playSfx('tap');
+      state.bossTimer = Math.min(state.bossTimer, 1);   // the enemy gets a free hit while we switch
+      renderHeroChibi(); updateHudUI(); updateTeamSwitchBtn();
+      triggerOneShotClass('battleCompanionSlot', 'mon-swap-in');
+      const st = getMonsterStageData(next), em = elementMultiplier(next.speciesId, state.battle.speciesId);
+      showStageFeedback((isTh ? `🔄 ${st.nameTh} ออกสู้! ศัตรูได้จังหวะตี 1 ที` : `🔄 ${st.nameEn} steps in! The enemy gets a free hit`) + (em > 1 ? ' • ▲' : em < 1 ? ' • ▼' : ''));
+    }
+    function updateTeamSwitchBtn() {
+      const b = document.getElementById('btnTeamSwitch'); if (!b) return;
+      const team = getTeam();
+      b.classList.toggle('sq-hidden', team.length < 2);
+      const alive = team.filter(m => m.uid !== state.activeMonsterUid && monHp(m) > 0).length;
+      b.disabled = !alive || !!state.battleOver;
+      const ic = document.getElementById('teamSwitchIco');
+      if (ic) ic.textContent = '🔄';
+    }
+    function renderTeamPips() {
+      const el = document.getElementById('teamPips'); if (!el) return;
+      el.innerHTML = getTeam().map((m, i) => {
+        const p = monHp(m) / monMaxHp(m);
+        return `<i class="tp ${i === 0 ? 'front' : ''} ${p <= 0 ? 'ko' : ''}" style="--p:${Math.max(0, p)}" title="${getMonsterStageData(m).nameTh}"></i>`;
+      }).join('');
+    }
+    // element hint when a wild battle starts
+    function elementHint() {
+      const b = state.battle; if (!b || b.isBoss || b.roamer != null || b.towerArt != null) return;
+      const enemyEl = SPECIES_ELEMENT[b.speciesId], ei = ELEMENT_INFO[enemyEl]; if (!ei) return;
+      const isTh = state.lang === 'th', front = getActiveMonster(), team = getTeam();
+      const fm = front ? elementMultiplier(front.speciesId, b.speciesId) : 1, hurt = front ? elementMultiplier(b.speciesId, front.speciesId) : 1;
+      const good = team.find(m => elementMultiplier(m.speciesId, b.speciesId) > 1);
+      let msg = '';
+      if (fm > 1) msg = isTh ? `▲ ได้เปรียบธาตุ! ตีแรง ×1.5` : `▲ Element advantage! ×1.5 damage`;
+      else if (hurt > 1 && good) msg = isTh ? `⚠️ ศัตรู${ei.icon}ตีเราแรง • กด 🔄 ส่ง${ELEMENT_INFO[SPECIES_ELEMENT[good.speciesId]].icon}ออกไปดีกว่า` : `⚠️ ${ei.icon} hits you hard • switch to ${ELEMENT_INFO[SPECIES_ELEMENT[good.speciesId]].icon}`;
+      else if (hurt > 1) msg = isTh ? `⚠️ ศัตรู${ei.icon}ได้เปรียบธาตุ ระวังนะ!` : `⚠️ ${ei.icon} has the element advantage!`;
+      else if (good) msg = isTh ? `💡 ศัตรูธาตุ${ei.icon} • ${ELEMENT_INFO[SPECIES_ELEMENT[good.speciesId]].icon} ในทีมได้เปรียบ` : `💡 Enemy is ${ei.icon} • your ${ELEMENT_INFO[SPECIES_ELEMENT[good.speciesId]].icon} has the edge`;
+      const pill = document.getElementById('elemHintPill');
+      if (msg && pill) {
+        pill.textContent = msg; pill.classList.remove('show'); void pill.offsetWidth; pill.classList.add('show');
+        clearTimeout(elementHint._t); elementHint._t = setTimeout(() => pill.classList.remove('show'), 5200);
+      }
+    }
+
     const PERSIST_KEYS = [
       'lang', 'characterGender', 'characterName', 'playerLevel', 'playerHp', 'maxPlayerHp',
       'playerXp', 'maxXp', 'gold', 'captureOrbs', 'evoStones', 'hintCharges', 'ultCharge',
       'monsters', 'activeMonsterUid', 'bossesCleared', 'equipment', 'inventory', 'quests', 'dailyDate',
-      'controlMode', 'supportMonsterUid', 'candies', 'bestiary', 'bookClaims', 'gradeStart', 'seenLessons', 'respawnPoint', 'seenTutorial',
-      'stats', 'achv', 'roamerState', 'speedBest', 'towerBest', 'towerRecords', 'learn', 'adaptiveOn', 'trialPassed'
+      'controlMode', 'supportMonsterUid', 'supportMonsterUid2', 'candies', 'bestiary', 'bookClaims', 'gradeStart', 'seenLessons', 'respawnPoint', 'seenTutorial',
+      'stats', 'achv', 'roamerState', 'speedBest', 'towerBest', 'towerRecords', 'learn', 'adaptiveOn', 'trialPassed', 'daily', 'charms', 'candyDay'
     ];
     let DEFAULT_SNAPSHOT = null;
     let gameStarted = false;
@@ -13252,6 +13921,7 @@
         data.v = SAVE_VERSION;
         data.savedAt = Date.now();
         localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+        pushBackup(data, false);
       } catch (e) {}
     }
 
@@ -13276,7 +13946,9 @@
         allBoss.current = Math.min(allBoss.target, Object.values(state.bossesCleared || {}).filter(Boolean).length);
       }
       if (!state.monsters.some(m => m.uid === state.activeMonsterUid)) state.activeMonsterUid = state.monsters[0].uid;
-      if (state.playerHp <= 0) state.playerHp = state.maxPlayerHp;
+      if (state.supportMonsterUid2 && !state.monsters.some(m => m.uid === state.supportMonsterUid2)) state.supportMonsterUid2 = null;
+      _hpUid = null; teamHpSync();
+      if (getTeam().every(m => monHp(m) <= 0)) healTeam(1);
       if (isBlocked(state.world.px, state.world.py, 16)) placeHeroAt(VILLAGE_SPAWN.x, VILLAGE_SPAWN.y);
       if (isZoneLockedAt(state.world.px, state.world.py)) { state.world.lastSafe = null; rescueFromLockedZone(); }
       if (typeof state.hintCharges !== 'number') state.hintCharges = 0;
@@ -13352,8 +14024,7 @@
       const lv = g === 2 ? 6 : 12;
       state.playerLevel = lv;
       state.maxXp = 75 + lv * 25;
-      state.maxPlayerHp = 100 + 12 * (lv - 1);
-      state.playerHp = state.maxPlayerHp;
+      healTeam(1);
       state.gold = g === 2 ? 300 : 600;
       state.captureOrbs = g === 2 ? 8 : 10;
       state.hintCharges = 3;
