@@ -1261,9 +1261,10 @@
 
     .hero-cast-anim { animation: heroCastLunge 0.46s ease both !important; }
     /* 🧢 trainer limbs (battle) — --dir makes "raise" the same for left/right arms */
-    .battle-hero-svg .ha-ball { animation: hArmIdle 2.5s ease-in-out infinite; }
-    .battle-hero-svg .ha-free { animation: hArmIdle 2.5s ease-in-out -1.25s infinite; }
-    .battle-hero-svg .hh-head { animation: hHeadIdle 2.5s ease-in-out infinite; }
+    html.fx-full .battle-hero-svg .ha-ball { animation: hArmIdle 2.5s ease-in-out infinite; }
+    html.fx-full .battle-hero-svg .ha-free { animation: hArmIdle 2.5s ease-in-out -1.25s infinite; }
+    html.fx-full .battle-hero-svg .hh-head { animation: hHeadIdle 2.5s ease-in-out infinite; }
+    .battle-hero-svg, .battle-companion-svg { will-change: transform; }
     @keyframes hArmIdle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(calc(var(--dir) * 7deg)); } }
     @keyframes hHeadIdle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-2deg) translateY(1px); } }
     /* ⚔️ command: ball raised high, fist punches forward, head nods */
@@ -1813,8 +1814,7 @@
       position: absolute;
       inset: 0;
       z-index: 65;
-      background: rgba(20, 12, 6, 0.75);
-      backdrop-filter: blur(4px);
+      background: rgba(20, 12, 6, 0.8);
       display: none;
       align-items: center;
       justify-content: center;
@@ -2212,9 +2212,9 @@
     .tr-hub span { font-size: 12px; }
     .tr-hub.done { cursor: default; justify-content: center; background: #DCFCE7; color: #166534; }
     /* p37 — hero expressions + motion */
-    .battle-hero-svg .hx-normal .hx-eyes { transform-box: fill-box; transform-origin: center; animation: hBlink 4.2s infinite; }
+    .battle-hero-svg .hx-normal .hx-eyes { transform-box: fill-box; transform-origin: center; transition: transform 0.06s; }
     @keyframes hBlink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(0.08); } }
-    .battle-hero-svg .hh-back { animation: hHairSway 2.5s ease-in-out infinite; }
+    html.fx-full .battle-hero-svg .hh-back { animation: hHairSway 2.5s ease-in-out infinite; }
     @keyframes hHairSway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(2.5deg); } }
     #heroActorBox.hero-cast-anim .hx, #heroActorBox.hero-holding-ball .hx, #heroActorBox.hero-throw-anim .hx { display: none !important; }
     #heroActorBox.hero-cast-anim .hx-focus, #heroActorBox.hero-holding-ball .hx-focus, #heroActorBox.hero-throw-anim .hx-focus { display: inline !important; }
@@ -2233,8 +2233,8 @@
     @media (prefers-reduced-motion: reduce) { .battle-hero-svg .hx-normal .hx-eyes, .battle-hero-svg .hh-back { animation: none; } }
 
     /* p37 — see-through feedback sitting over the LCD, never over the fighters */
-    #viewBattle .stage-feedback { top: 128px; background: rgba(255, 253, 247, 0.72); border-width: 2px; box-shadow: 0 3px 0 rgba(42, 26, 16, 0.55);
-      backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); max-width: 84%; padding: 4px 12px; }
+    #viewBattle .stage-feedback { top: 128px; background: rgba(255, 253, 247, 0.84); border-width: 2px; box-shadow: 0 3px 0 rgba(42, 26, 16, 0.55);
+      max-width: 84%; padding: 4px 12px; }
     #viewBattle .stage-feedback.fb-chips { font-size: 15px; }
 
     /* p37 — short screens: compact bottom deck, slimmer LCD, smaller side buttons beside the LCD */
@@ -2256,7 +2256,8 @@
       #viewBattle .fx-mode-btn { top: auto; bottom: 8px; right: 8px; width: 28px; height: 28px; }
     }
     /* p38 — monster faces + motion (battle only) */
-    #bossActorBox .mf-normal .mf-eyes, #battleCompanionSlot .mf-normal .mf-eyes { transform-box: fill-box; transform-origin: center; animation: hBlink 3.7s infinite; }
+    #bossActorBox .mf-normal .mf-eyes, #battleCompanionSlot .mf-normal .mf-eyes { transform-box: fill-box; transform-origin: center; transition: transform 0.06s; }
+    .blink-now .mf-normal .mf-eyes, .blink-now .hx-normal .hx-eyes { transform: scaleY(0.1); }
     #battleCompanionSlot .mf-normal .mf-eyes { animation-duration: 4.6s; animation-delay: -1.3s; }
     #bossActorBox.boss-enraged .mf, #bossActorBox.boss-lunge-anim .mf, #bossActorBox.boss-guard-anim .mf { display: none !important; }
     #bossActorBox.boss-enraged .mf-angry, #bossActorBox.boss-lunge-anim .mf-angry, #bossActorBox.boss-guard-anim .mf-angry { display: inline !important; }
@@ -2266,17 +2267,40 @@
     #battleCompanionSlot.mon-cheer-anim .mf-happy { display: inline !important; }
     #bossActorBox.mon-faint .mf { display: none !important; }
     #bossActorBox.mon-faint .mf-sad { display: inline !important; }
-    .mf-stars { transform-box: fill-box; transform-origin: center; animation: mfSpin 0.6s linear infinite; }
+    .mf-stars { transform-box: fill-box; transform-origin: center; }
+    #bossActorBox.hit-shake .mf-stars, #battleCompanionSlot.mon-confused .mf-stars { animation: mfSpin 0.6s linear infinite; }
     @keyframes mfSpin { to { transform: rotate(360deg); } }
     /* idle motion by element */
     #bossActorBox .mon-body, #battleCompanionSlot .mon-body { transform-box: view-box; transform-origin: 70px 122px; }
-    #bossActorBox [data-elem="plant"] .mon-body, #battleCompanionSlot [data-elem="plant"] .mon-body { animation: monSway 2.6s ease-in-out infinite; }
-    #bossActorBox [data-elem="fire"] .mon-body, #battleCompanionSlot [data-elem="fire"] .mon-body { animation: monFlicker 0.9s ease-in-out infinite; }
-    #bossActorBox [data-elem="water"] .mon-body, #battleCompanionSlot [data-elem="water"] .mon-body { animation: monJelly 1.6s ease-in-out infinite; }
-    #bossActorBox [data-elem="star"] .mon-body, #battleCompanionSlot [data-elem="star"] .mon-body { animation: monFloat 2.2s ease-in-out infinite; }
-    #bossActorBox [data-species="rock"] .mon-body, #battleCompanionSlot [data-species="rock"] .mon-body { animation: monHeavy 3s ease-in-out infinite; }
+    /* p70 — idle motion runs on the whole <svg> (compositor), not on SVG children (that repainted every frame) */
+    #bossSvgContainer svg[data-elem], #battleCompanionSlot svg[data-elem] { transform-origin: 50% 94%; will-change: transform; }
+    #bossSvgContainer svg[data-elem="plant"], #battleCompanionSlot svg[data-elem="plant"] { animation: monSwayO 2.6s ease-in-out infinite; }
+    #bossSvgContainer svg[data-elem="fire"], #battleCompanionSlot svg[data-elem="fire"] { animation: monFlickerO 0.9s ease-in-out infinite; }
+    #bossSvgContainer svg[data-elem="water"], #battleCompanionSlot svg[data-elem="water"] { animation: monJellyO 1.6s ease-in-out infinite; }
+    #bossSvgContainer svg[data-elem="star"], #battleCompanionSlot svg[data-elem="star"] { animation: monFloatO 2.2s ease-in-out infinite; }
+    #bossSvgContainer svg[data-species="rock"], #battleCompanionSlot svg[data-species="rock"] { animation: monHeavyO 3s ease-in-out infinite; }
+    @keyframes monSwayO { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg) translateY(-2px); } }
+    @keyframes monFlickerO { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(0.985, 1.035); } }
+    @keyframes monJellyO { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(1.05, 0.95); } 60% { transform: scale(0.97, 1.04); } }
+    @keyframes monFloatO { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes monHeavyO { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.025, 0.975); } }
+    html.fx-lite #bossSvgContainer svg[data-elem], html.fx-lite #battleCompanionSlot svg[data-elem] { animation-duration: 3.2s; }
+    @media (prefers-reduced-motion: reduce) { #bossSvgContainer svg[data-elem], #battleCompanionSlot svg[data-elem] { animation: none !important; } }
+    /* wrapper with composited particles + rays */
+    .mon-wrap { position: relative; display: inline-block; line-height: 0; vertical-align: bottom; isolation: isolate; }
+    #battleCompanionSlot .mon-wrap { display: block; width: 100%; height: 100%; }
+    #battleCompanionSlot .mon-wrap > svg { width: 100% !important; height: 100% !important; margin: 0 !important; }
+    .mon-wrap > i { position: absolute; pointer-events: none; background: center / contain no-repeat; will-change: transform, opacity; }
+    .mon-wrap > i.mrays { left: 0; top: 0; width: 100%; height: 100%; z-index: -1; transform-origin: 50% 55.4%; animation: monRaysSpin 14s linear infinite; }
+    .mon-wrap > i.mfx { opacity: 0; animation: monFx 2.8s ease-in-out infinite; }
+    .mon-wrap > i.mfx.fx1 { animation-delay: -0.7s; } .mon-wrap > i.mfx.fx2 { animation-delay: -1.4s; } .mon-wrap > i.mfx.fx3 { animation-delay: -2.1s; }
+    .mon-wrap[data-elem="fire"] > i.mfx { animation-name: monFxRise; animation-duration: 1.9s; }
+    .mon-wrap[data-elem="water"] > i.mfx { animation-name: monFxRise; animation-duration: 3.2s; }
+    html.fx-lite .mon-wrap > i.mfx { display: none; }
+    html.fx-lite .mon-wrap > i.mrays { animation: none; }
+    @media (prefers-reduced-motion: reduce) { .mon-wrap > i { animation: none !important; } }
     @keyframes monSway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
-    @keyframes monFlicker { 0%, 100% { transform: scale(1, 1); filter: brightness(1); } 50% { transform: scale(0.985, 1.035); filter: brightness(1.12) drop-shadow(0 0 4px #FB923C); } }
+    @keyframes monFlicker { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(0.985, 1.035); } }
     @keyframes monJelly { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(1.05, 0.95); } 60% { transform: scale(0.97, 1.04); } }
     @keyframes monFloat { 0%, 100% { transform: translateY(0); filter: brightness(1); } 50% { transform: translateY(-5px); filter: brightness(1.15) drop-shadow(0 0 5px #FDE047); } }
     @keyframes monHeavy { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.025, 0.975); } }
@@ -4091,8 +4115,24 @@
       return `<radialGradient id="${uid}h"><stop offset="0.25" stop-color="${col}" stop-opacity="0.75"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>
           <g class="mon-rays"><path d="${d}" fill="url(#${uid}h)"/></g>`;
     }
+    // p70 — battle layers as HTML <i> with an SVG background (cached data URIs) so the browser composites them
+    const _monLayerUri = new Map();
+    function svgUri(markup) { return `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}")`; }
+    function monBattleLayers(elem, species, st, aura) {
+      let out = '';
+      if (st === 3) {
+        const k = 'r' + aura;
+        if (!_monLayerUri.has(k)) _monLayerUri.set(k, svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 130">${monRays(aura, 'L')}</svg>`));
+        out += `<i class="mrays" style="background-image:${_monLayerUri.get(k)}"></i>`;
+      }
+      const pk = 'p' + (species === 'rock' ? 'rock' : elem);
+      if (!_monLayerUri.has(pk)) _monLayerUri.set(pk, svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">${elemParticles(elem, species, 1, true)}</svg>`));
+      const pts = [[16, 46], [124, 38], [118, 98], [22, 96]].concat(st >= 3 ? [[70, 10], [132, 70]] : []);
+      out += pts.map(([x, y], i) => `<i class="mfx fx${i % 4}" style="left:${((x - 10) / 1.4).toFixed(1)}%;top:${((y - 10) / 1.3).toFixed(1)}%;width:14.3%;height:15.4%;background-image:${_monLayerUri.get(pk)}${i >= 4 ? `;animation-delay:${(-0.9 * i).toFixed(1)}s` : ''}"></i>`).join('');
+      return out;
+    }
     // little element particles drifting around a monster (battle only; animated by CSS)
-    function elemParticles(elem, species, st = 1) {
+    function elemParticles(elem, species, st = 1, single = false) {
       const P = {
         plant: (x, y) => `<path d="M${x},${y} c4,-6 10,-6 12,-2 c-4,5 -9,6 -12,2 Z" fill="#86EFAC" stroke="#14532D" stroke-width="1.2"/>`,
         water: (x, y) => `<circle cx="${x}" cy="${y}" r="4" fill="rgba(186,230,253,0.55)" stroke="#0369A1" stroke-width="1.2"/><circle cx="${x - 1.3}" cy="${y - 1.3}" r="1.1" fill="#FFF"/>`,
@@ -4101,6 +4141,7 @@
         rock: (x, y) => `<path d="M${x - 4},${y + 2} L${x - 2},${y - 3} L${x + 3},${y - 3} L${x + 5},${y + 1} L${x + 1},${y + 4} Z" fill="#A8A29E" stroke="#44403C" stroke-width="1.1"/>`
       };
       const f = P[species === 'rock' ? 'rock' : elem] || P.star;
+      if (single) return f(10, 10);
       const pts = [[16, 46], [124, 38], [118, 98], [22, 96]].concat(st >= 3 ? [[70, 10], [132, 70]] : []);
       return pts.map(([x, y], i) => `<g class="mon-fx fx${i % 4}"${i >= 4 ? ` style="animation-delay:${-0.9 * i}s"` : ''}>${f(x, y)}</g>`).join('');
     }
@@ -4117,19 +4158,19 @@
       const sc = fullFrame ? 1 : MON_STAGE_SCALE[st - 1];
       const defs = monGrad(`${uid}a`, '#FFFFFF', sp.colorPrimary, sp.colorDark) + monGrad(`${uid}b`, '#FEF08A', '#FB923C', '#DC2626')
         + toonFilterDefs(`${uid}t`, { shade: sp.colorDark, speckle: sp.id === 'rock', gloss: elem === 'water', glitter: sp.id === 'mirror', seed: st + 2, tex: sp.id === 'rock' ? 'rock' : elem, lvl: st });
-      const back = (st === 3 ? monRays(aura, uid) + `<ellipse cx="70" cy="74" rx="62" ry="52" fill="${aura}" opacity="0.28"/>
+      const back = (st === 3 ? (inBattle ? '' : monRays(aura, uid)) + `<ellipse cx="70" cy="74" rx="62" ry="52" fill="${aura}" opacity="0.28"/>
           <ellipse cx="70" cy="74" rx="62" ry="52" fill="none" stroke="${aura}" stroke-width="3" stroke-dasharray="7 6"/>`
           : st === 2 ? `<ellipse cx="70" cy="80" rx="${52 * sc}" ry="${40 * sc}" fill="url(#${uid}r)" opacity="0.9"/>` : '')
         + (isBoss ? `<ellipse cx="70" cy="74" rx="68" ry="58" fill="none" stroke="#EF4444" stroke-width="4" stroke-dasharray="10 6" opacity="0.85"/>` : '');
-      return `
+      const svgOut = `
         <svg class="${extraClass}" viewBox="0 0 140 130" data-species="${sp.id}" data-stage="${st}" data-elem="${elem}">
           <defs>${defs}<radialGradient id="${uid}r"><stop offset="0" stop-color="${aura}" stop-opacity="0.45"/><stop offset="1" stop-color="${aura}" stop-opacity="0"/></radialGradient></defs>
           ${back}
           <ellipse cx="70" cy="121" rx="${38 * sc}" ry="5" fill="#000" opacity="0.12"/>
-          ${inBattle ? elemParticles(elem, sp.id, st) : ''}
           <g transform="translate(70 122) scale(${sc}) translate(-70 -122)"><g class="mon-body"><g class="mon-art" filter="url(#${uid}t)">${art[st - 1](uid)}</g></g></g>
         </svg>
       `;
+      return inBattle ? `<div class="mon-wrap" data-elem="${sp.id === 'rock' ? 'rock' : elem}">${svgOut}${monBattleLayers(elem, sp.id, st, aura)}</div>` : svgOut;
     }
 
     // ================= 👑 GUARDIAN BOSS ART — six one-of-a-kind designs (not monster stage 3) =================
@@ -6489,6 +6530,7 @@
     }
     function monsterWorldImage(speciesId, stage, face = 'normal', shiny = false) {
       const key = `mon_${speciesId}_${stage}_${face}${shiny ? '_s' : ''}`;
+      if (svgBitmapCache.has(key)) return svgBitmapCache.get(key);   // p70: the bitmap, not the live SVG image
       if (svgImageCache.has(key)) return svgImageCache.get(key);
       let markup = buildMonsterStageSvg(speciesId, stage, 'w').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="140" height="130" ');
       if (face === 'blink') markup = markup.replace(/class="mf-eyes"/g, 'class="mf-eyes" style="transform-box:fill-box;transform-origin:center;transform:scaleY(0.12)"');
@@ -7013,10 +7055,10 @@
       const promptBtn = document.getElementById('owInteractBtn');
       if (promptBtn) {
         if (currentNearbyPoi) {
-          promptBtn.classList.add('visible');
+          if (!promptBtn.classList.contains('visible')) promptBtn.classList.add('visible');
           const lbl = `${currentNearbyPoi.emoji} ${isTh ? currentNearbyPoi.labelTh : currentNearbyPoi.labelEn}`;
           if (promptBtn.dataset.lbl !== lbl) { promptBtn.dataset.lbl = lbl; setTxt('owInteractLabel', lbl); }
-        } else {
+        } else if (promptBtn.classList.contains('visible')) {
           promptBtn.classList.remove('visible');
         }
       }
@@ -7191,7 +7233,26 @@
       }
     }
 
+    // p70 — bubbles are drawn once into a small canvas and blitted (text wrapping per frame was costly)
+    const bubbleCache = new Map();
     function drawSpeechBubble(g, x, y, text, opts = {}) {
+      const dpr = Math.min(2, typeof worldDprCap === 'function' ? worldDprCap() : 2, window.devicePixelRatio || 1);
+      const key = [text, opts.font || '', opts.maxW || '', opts.single ? 1 : 0, opts.bg || '', opts.color || '', opts.lh || '', state.lang, dpr].join('|');
+      let c = bubbleCache.get(key);
+      if (!c) {
+        const m = document.createElement('canvas').getContext('2d');
+        const dim = drawSpeechBubbleRaw(m, 0, 0, text, opts, true);
+        const W = Math.ceil(dim.bw + 8), H = Math.ceil(dim.bh + 14);
+        c = document.createElement('canvas'); c.width = Math.ceil(W * dpr); c.height = Math.ceil(H * dpr); c.cssW = W; c.cssH = H;
+        const cg = c.getContext('2d'); cg.scale(dpr, dpr);
+        drawSpeechBubbleRaw(cg, W / 2, H - 2, text, opts);
+        if (bubbleCache.size > 160) bubbleCache.delete(bubbleCache.keys().next().value);
+        bubbleCache.set(key, c);
+        if (!bubbleCache._fontHook && document.fonts) { bubbleCache._fontHook = true; document.fonts.ready.then(() => bubbleCache.clear()); document.fonts.addEventListener('loadingdone', () => bubbleCache.clear()); }
+      }
+      g.drawImage(c, x - c.cssW / 2, y + 2 - c.cssH, c.cssW, c.cssH);
+    }
+    function drawSpeechBubbleRaw(g, x, y, text, opts = {}, measureOnly = false) {
       g.font = opts.font || '600 12px Mitr, sans-serif';
       const fs = parseInt((g.font.match(/(\d+)px/) || [0, 12])[1], 10);
       const lines = opts.single ? [mathUnits(text)] : wrapBubbleText(g, text, opts.maxW || 168, fs);
@@ -7200,6 +7261,7 @@
       const lhs = lines.map(l => hasFrac(l) ? baseLh + fs * 0.9 : baseLh);
       const tw = Math.max(...lines.map(l => l.reduce((a, u) => a + unitWidth(g, u, fs), 0)));
       const bw = tw + 18, bh = lhs.reduce((a, b) => a + b, 0) + 10;
+      if (measureOnly) return { bw, bh };
       const bx = x - bw / 2, by = y - bh - 8;
       g.fillStyle = opts.bg || '#FFFDF9'; g.strokeStyle = OUTLINE; g.lineWidth = 2.5;
       g.beginPath(); g.roundRect(bx, by, bw, bh, 9); g.fill(); g.stroke();
@@ -7357,8 +7419,19 @@
       perfMeter.el.style.display = perfMeter.on ? 'block' : 'none';
       perfMeter.el.textContent = '…';
     }
+    // p70 — canvas size cached (getBoundingClientRect every frame forced a layout)
+    function worldCanvasRect(canvas) {
+      const now = performance.now();
+      if (!canvas._r || canvas._rDirty || now - canvas._rAt > 1500) {
+        const r = canvas.getBoundingClientRect();
+        canvas._r = { width: r.width, height: r.height }; canvas._rDirty = false; canvas._rAt = now;
+        if (!canvas._ro && window.ResizeObserver) { canvas._ro = new ResizeObserver(() => { canvas._rDirty = true; }); canvas._ro.observe(canvas); }
+      }
+      return canvas._r;
+    }
+    window.addEventListener('resize', () => { const c = document.getElementById('openWorldCanvas'); if (c) c._rDirty = true; });
     function drawOpenWorld(canvas) {
-      const rect = canvas.getBoundingClientRect();
+      const rect = worldCanvasRect(canvas);
       if (rect.width <= 0 || rect.height <= 0) return;
       const dpr = Math.min(worldDprCap(), window.devicePixelRatio || 1);
       if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
@@ -8032,7 +8105,23 @@
     let fxMode = uiPrefs().fx || 'auto';     // 'auto' | 'full' | 'lite'
     let fxAutoLite = false;
     function fxLite() { return fxMode === 'lite' || (fxMode === 'auto' && fxAutoLite); }
+    // p70 — weak device (≤4 cores or ≤2 GB) starts in auto-lite
+    try { if (fxMode === 'auto' && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2)) fxAutoLite = true; } catch (e) {}
+    // p70 — blink by toggling a class now and then (an infinite keyframe repainted the fighters every frame)
+    const _blinkNext = {};
+    setInterval(() => {
+      if (document.hidden || document.body.dataset.view !== 'viewBattle') return;
+      const now = performance.now();
+      ['bossActorBox', 'battleCompanionSlot', 'heroActorBox'].forEach((id, i) => {
+        if (!_blinkNext[id]) _blinkNext[id] = now + 1200 + i * 900;
+        if (now < _blinkNext[id]) return;
+        _blinkNext[id] = now + 3200 + Math.random() * 2600;
+        const el = document.getElementById(id); if (!el) return;
+        el.classList.add('blink-now'); setTimeout(() => el.classList.remove('blink-now'), 130);
+      });
+    }, 250);
     function updateFxBtn() {
+      document.documentElement.classList.toggle('fx-full', fxMode === 'full');
       document.documentElement.classList.toggle('fx-lite', fxLite());
       const wb = document.getElementById('btnWorldFx');
       if (wb) wb.textContent = fxLite() ? '💡' : '✨';
@@ -8760,7 +8849,7 @@
         const bookAt = { x: mp.x, y: Math.max(58, mp.y - 118) };
         const bossSvgWrap = document.getElementById('bossSvgContainer');
         const swirl = document.getElementById('captureSwirl');
-        const svg = bossSvgWrap ? bossSvgWrap.firstElementChild : null;
+        const svg = bossSvgWrap ? (bossSvgWrap.querySelector('svg') || bossSvgWrap.firstElementChild) : null;
         const glow = CAPTURE_GLOW[SPECIES_ELEMENT[state.battle.speciesId]] || '#C084FC';
         const shiny = !!state.battle.shiny;
         triggerOneShotClass('heroActorBox', 'hero-throw-anim');
@@ -12088,10 +12177,10 @@
       setTxt('orbCountText', state.captureOrbs);
 
       const hpEl = document.getElementById('playerHpFill');
-      if (hpEl) hpEl.style.width = `${(state.playerHp / state.maxPlayerHp) * 100}%`;
+      setWidthPct(hpEl, (state.playerHp / state.maxPlayerHp) * 100);
 
       const bossFill = document.getElementById('bossHpFill');
-      if (bossFill) bossFill.style.width = `${(state.bossHp / state.maxBossHp) * 100}%`;
+      setWidthPct(bossFill, (state.bossHp / state.maxBossHp) * 100);
       setTxt('bossHpLabel', `${state.bossHp} / ${state.maxBossHp} HP`);
 
       // Update Open World Companion Mini Card
@@ -15515,7 +15604,8 @@
     }
 
     // ================= HELPERS =================
-    function setTxt(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; }
+    function setTxt(id, val) { const el = document.getElementById(id); if (el && el.textContent !== String(val)) el.textContent = val; }
+    function setWidthPct(el, pct) { if (!el) return; const v = `${pct}%`; if (el.style.width !== v) el.style.width = v; }
     function clampVal(v, min, max) { return Math.max(min, Math.min(max, v)); }
     function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
     function shuffleArray(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } }
