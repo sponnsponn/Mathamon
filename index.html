@@ -2390,6 +2390,143 @@
     .pet-card-v2 .pet-actions { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; border-top: 1.5px dashed #E5D3B8; padding-top: 6px; }
     .pet-card-v2 .pet-actions .btn-portal-action { padding: 5px 10px; font-size: 12px; }
     .pet-card-v2 .mon-hpbar { max-width: none; }
+    .cap-tok.big { font-size: 26px; }
+    .cap-tok.big { text-shadow: -2px 0 #462816, 2px 0 #462816, 0 -2px #462816, 0 2.5px #462816, 0 0 12px var(--cap-glow, #C084FC), 0 0 22px var(--cap-glow, #C084FC); }
+    html.fx-lite .cap-tok.big { text-shadow: -2px 0 #462816, 2px 0 #462816, 0 -2px #462816, 0 2.5px #462816; }
+    #bossSvgContainer.cap-tremble { animation: capTremble 0.12s linear infinite; }
+    @keyframes capTremble { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(2px) rotate(1deg); } }
+    #bossSvgContainer.cap-suck { transition: transform 0.6s cubic-bezier(.6,0,.9,.5), filter 0.6s ease-in, opacity 0.6s ease-in;
+      transform: translate(var(--suck-x, 0), var(--suck-y, -110px)) scale(0.08, 0.3) rotate(25deg) !important; filter: brightness(3) blur(1px); opacity: 0.2; }
+    #bossSvgContainer.cap-popback { animation: capPop 0.55s cubic-bezier(.2,1.6,.4,1); }
+    @keyframes capPop { 0% { transform: translateY(-80px) scale(0.2); opacity: 0; } 100% { transform: none; opacity: 1; } }
+    #battleCompanionSlot.mon-recall { transition: transform 0.36s ease-in, filter 0.36s, opacity 0.36s; transform: translate(-46px, -26px) scale(0.1) !important; filter: brightness(3); opacity: 0; }
+    #battleCompanionSlot.mon-faint-out { transition: transform 0.5s ease-in, filter 0.5s, opacity 0.5s; transform: translate(-40px, -20px) scale(0.15) rotate(-30deg) !important; filter: grayscale(1) brightness(2); opacity: 0; }
+    #battleCompanionSlot.mon-ko { filter: grayscale(1); opacity: 0.7; transform: rotate(-12deg) translateY(6px); transition: all .3s; }
+    #battleCompanionSlot.mon-ko::after { content: '💫'; position: absolute; left: 50%; top: -6px; transform: translateX(-50%); font-size: 20px; animation: koSpin 1s linear infinite; }
+    @keyframes koSpin { to { transform: translateX(-50%) rotate(360deg); } }
+    #battleCompanionSlot.mon-summon { animation: monSummon 0.6s cubic-bezier(.2,1.5,.4,1); }
+    @keyframes monSummon { 0% { transform: scale(0.1); filter: brightness(3); opacity: 0; } 55% { transform: scale(1.18); filter: brightness(1.6); opacity: 1; } 100% { transform: none; filter: none; } }
+    #swapBanner { position: absolute; left: 6%; top: 46%; z-index: 31; pointer-events: none; opacity: 0; transform: translateX(-30px) scale(0.8);
+      background: linear-gradient(90deg, #1E1B4B, #4C1D95); color: #FDE68A; border: 2.5px solid #F6C238; border-radius: 14px; padding: 4px 12px;
+      font: 700 15px var(--font-display); white-space: nowrap; box-shadow: 0 3px 0 #2B1B12; transition: opacity .25s, transform .35s cubic-bezier(.2,1.5,.4,1); }
+    #swapBanner span { color: #FFF; }
+    #swapBanner.show { opacity: 1; transform: none; }
+    #swapBanner b { font-size: 11px; padding: 0 6px; border-radius: 99px; margin-left: 4px; color: #1F130A; }
+    #swapBanner .sb-up { background: #86EFAC; } #swapBanner .sb-down { background: #FCA5A5; }
+    .android-app .rp-print { display: none !important; }
+    .ink-gain-pop { position: fixed; z-index: 9000; transform: translateX(-50%); pointer-events: none; font-weight: 800; font-size: 15px;
+      color: #FFF; background: #6D28D9; border: 2px solid #2E1065; border-radius: 999px; padding: 1px 9px; box-shadow: 0 2px 0 #2E1065;
+      animation: inkGainPop 1.25s ease-out forwards; }
+    @keyframes inkGainPop { 0% { opacity: 0; margin-top: -6px; transform: translateX(-50%) scale(0.5); } 15% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+      30% { transform: translateX(-50%) scale(1); } 75% { opacity: 1; margin-top: 10px; } 100% { opacity: 0; margin-top: 18px; } }
+    .ink-pill-bump { animation: inkPillBump 0.5s ease-out; }
+    @keyframes inkPillBump { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.22); } }
+    /* p66 — online duel */
+    .pvp-overlay { position: fixed; inset: 0; z-index: 8500; display: none; background: rgba(15, 10, 40, .72); align-items: stretch; justify-content: center; }
+    .pvp-overlay.open { display: flex; }
+    .pvp-box { position: relative; width: 100%; max-width: 480px; height: 100%; overflow-y: auto; background: linear-gradient(180deg, #2E1065 0%, #4C1D95 38%, #1E3A8A 100%);
+      color: #fff; padding: 10px 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; font-family: inherit; }
+    .pvp-head, .pvp-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 18px; }
+    .pvp-bar { font-size: 13px; opacity: .95; }
+    .pvp-x { position: static !important; background: rgba(255,255,255,.15); color: #fff; border: 0; border-radius: 999px; min-width: 36px; height: 36px; font-size: 14px; padding: 0 10px; }
+    .pvp-me-card { background: rgba(255,255,255,.1); border-radius: 16px; padding: 10px; text-align: center; }
+    .pvp-nick { font-size: 18px; font-weight: 800; }
+    .pvp-mini { background: rgba(255,255,255,.18); border: 0; border-radius: 10px; color: #fff; font-size: 16px; padding: 2px 8px; margin-left: 4px; }
+    .pvp-team-row { display: flex; justify-content: center; gap: 6px; margin: 6px 0; }
+    .pvp-team-mon { width: 70px; height: 70px; }
+    .pvp-team-mon svg, .pvp-mon svg, .pvp-switch-opt svg { width: 100%; height: 100%; }
+    .pvp-record { font-weight: 700; }
+    .pvp-note { font-size: 12px; opacity: .8; text-align: center; }
+    .pvp-sec { font-weight: 800; margin-top: 6px; }
+    .pvp-modes { display: flex; gap: 6px; }
+    .pvp-chip { flex: 1; border: 2px solid rgba(255,255,255,.35); background: transparent; color: #fff; border-radius: 12px; padding: 8px 4px; font-weight: 700; font-size: 14px; }
+    .pvp-chip.on { background: #FDE047; color: #3B0764; border-color: #FDE047; }
+    .pvp-btn { border: 0; border-radius: 14px; background: linear-gradient(180deg, #FDE047, #F59E0B); color: #3B0764; font-weight: 900; font-size: 17px; padding: 12px; box-shadow: 0 4px 0 #92400E; }
+    .pvp-btn:disabled { opacity: .6; }
+    .pvp-btn.ghost { background: rgba(255,255,255,.15); color: #fff; box-shadow: none; }
+    .pvp-join { display: flex; gap: 8px; }
+    .pvp-join input { flex: 1; min-width: 0; font-size: 26px; font-weight: 900; letter-spacing: 8px; text-align: center; text-transform: uppercase; border-radius: 14px; border: 3px solid #FDE047; padding: 6px; color: #3B0764; }
+    .pvp-status { text-align: center; background: rgba(255,255,255,.12); border-radius: 12px; padding: 8px; font-size: 14px; }
+    .pvp-status.err { background: rgba(239,68,68,.35); }
+    .pvp-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+    .pvp-big { font-size: 64px; }
+    .pvp-spin { animation: pvpSpin 1.4s linear infinite; }
+    @keyframes pvpSpin { to { transform: rotate(360deg); } }
+    .pvp-code-label { opacity: .85; }
+    .pvp-code { font-size: 64px; font-weight: 900; letter-spacing: 10px; background: #fff; color: #3B0764; border-radius: 18px; padding: 4px 18px; box-shadow: 0 6px 0 #FDE047; }
+    .pvp-mode-tag { font-weight: 700; }
+    .pvp-clock { font-weight: 900; font-size: 16px; background: rgba(0,0,0,.25); border-radius: 999px; padding: 2px 10px; }
+    .pvp-clock.pvp-clock-low { background: #DC2626; animation: pvpPulse .6s infinite alternate; }
+    @keyframes pvpPulse { to { transform: scale(1.1); } }
+    .pvp-side { position: relative; display: flex; flex-direction: column; gap: 3px; }
+    .pvp-who { font-weight: 800; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .pvp-dots { display: inline-flex; gap: 4px; }
+    .pvp-dot { width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; background: conic-gradient(#22C55E calc(var(--hp) * 360deg), rgba(255,255,255,.2) 0); border: 2px solid transparent; }
+    .pvp-dot.front { border-color: #FDE047; }
+    .pvp-dot.ko { filter: grayscale(1); opacity: .45; }
+    .pvp-arena { position: relative; height: clamp(104px, 17vh, 150px); display: flex; justify-content: center; }
+    .pvp-side.opp .pvp-arena { justify-content: flex-end; padding-right: 16%; }
+    .pvp-side.me .pvp-arena { justify-content: flex-start; padding-left: 16%; }
+    .pvp-mon { width: clamp(104px, 17vh, 150px); height: 100%; filter: drop-shadow(0 6px 0 rgba(0,0,0,.25)); }
+    .pvp-side.me .pvp-mon { transform: scaleX(-1); }
+    .pvp-hp { position: relative; height: 14px; background: rgba(0,0,0,.35); border-radius: 999px; overflow: hidden; }
+    .pvp-hp i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #22C55E, #86EFAC); transition: width .4s; border-radius: 999px; }
+    .pvp-hp i.low { background: linear-gradient(90deg, #DC2626, #F87171); }
+    .pvp-hp b { position: relative; font-size: 10px; display: block; text-align: center; line-height: 14px; }
+    .pvp-target { align-self: center; text-align: center; background: radial-gradient(circle at 40% 35%, #F87171, #B91C1C); border: 3px solid #fff; border-radius: 50%; width: 76px; height: 76px; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 4px 0 rgba(0,0,0,.3); margin: -4px 0; }
+    .pvp-target small { font-size: 10px; } .pvp-target b { font-size: 28px; line-height: 1; }
+    .pvp-banner { min-height: 20px; text-align: center; font-weight: 800; font-size: 14px; opacity: 0; }
+    .pvp-banner.pvp-banner-go { animation: pvpBanner 2.2s ease-out forwards; }
+    @keyframes pvpBanner { 0% { opacity: 0; transform: translateY(6px); } 12%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+    .pvp-float { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font-weight: 900; font-size: 24px; -webkit-text-stroke: 4px #3B0764; paint-order: stroke fill; opacity: 0; pointer-events: none; white-space: nowrap; }
+    .pvp-float.pvp-float-go { animation: pvpFloat 1s ease-out forwards; }
+    @keyframes pvpFloat { 0% { opacity: 0; margin-top: 10px; } 15% { opacity: 1; } 100% { opacity: 0; margin-top: -30px; } }
+    .pvp-emote { position: absolute; top: -6px; left: 50%; font-size: 34px; opacity: 0; transform: scale(.4); transition: opacity .2s, transform .2s; pointer-events: none; }
+    .pvp-emote.show { opacity: 1; transform: scale(1); }
+    .pvp-hit { animation: pvpHit .45s; } @keyframes pvpHit { 0%, 100% { translate: 0; filter: none; } 25% { translate: -8px 0; filter: brightness(2.2); } 60% { translate: 7px 0; } }
+    .pvp-lunge-up { animation: pvpLungeUp .4s; } @keyframes pvpLungeUp { 50% { translate: 30px -24px; } }
+    .pvp-lunge-down { animation: pvpLungeDown .4s; } @keyframes pvpLungeDown { 50% { translate: -30px 24px; } }
+    .pvp-swap { position: absolute; right: 8%; bottom: 8px; width: 46px; height: 46px; border-radius: 50%; border: 3px solid #fff; background: #0EA5E9; font-size: 22px; }
+    .pvp-swap:disabled { opacity: .35; }
+    .pvp-switch-pop { position: absolute; left: 0; right: 0; bottom: 100%; z-index: 3; display: flex; gap: 8px; justify-content: center; align-items: center; background: rgba(30,27,75,.96); border-radius: 16px; padding: 8px; }
+    .pvp-switch-opt { width: 96px; border: 2px solid #FDE047; border-radius: 14px; background: rgba(255,255,255,.1); color: #fff; padding: 4px; }
+    .pvp-switch-opt svg { height: 66px; } .pvp-switch-opt span { display: block; font-size: 12px; font-weight: 800; }
+    .pvp-switch-opt:disabled { opacity: .35; filter: grayscale(1); }
+    .pvp-expr { min-height: 44px; background: rgba(255,255,255,.95); color: #3B0764; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 24px; font-weight: 900; flex-wrap: wrap; padding: 4px 8px; }
+    .pvp-expr em { font-style: normal; color: #7C3AED; } .pvp-expr .q { color: #A1A1AA; }
+    .pvp-expr strong.ok { color: #16A34A; } .pvp-expr strong.bad { color: #DC2626; }
+    .pvp-hint { font-size: 13px; font-weight: 700; color: #6B21A8; }
+    .pvp-cards { display: flex; gap: 6px; justify-content: center; }
+    .pvp-card { flex: 1; max-width: 70px; height: 62px; border-radius: 12px; border: 3px solid #3B0764; background: linear-gradient(180deg, #FFF, #EDE9FE); color: #3B0764; font-size: 26px; font-weight: 900; box-shadow: 0 4px 0 #3B0764; }
+    .pvp-card { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 2px; overflow: hidden; }
+    .pvp-card b { line-height: 1; }
+    .pvp-card.combo { max-width: 110px; background: linear-gradient(180deg, #FEF9C3, #FDE68A); }
+    .pvp-card small { font-size: 10px; font-weight: 700; color: #6B21A8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .pvp-card small em { font-style: normal; } .pvp-card small sup { font-size: 8px; }
+    .pvp-card.sel { border-color: #F59E0B; background: linear-gradient(180deg, #FDE047, #FBBF24); transform: translateY(-5px); box-shadow: 0 6px 0 #92400E, 0 0 0 3px #fff; }
+    .pvp-card.win { border-color: #16A34A; box-shadow: 0 4px 0 #14532D, 0 0 14px #4ADE80; }
+    .pvp-card.pvp-fuse { animation: pvpFuse .45s ease-out; }
+    @keyframes pvpFuse { 0% { transform: scale(.4) rotate(-12deg); filter: brightness(2); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+    .pvp-op.on { background: #FDE047; color: #3B0764; box-shadow: 0 4px 0 #A16207; }
+    .pvp-card:disabled:not(.used) { opacity: .7; }
+    .pvp-ops { display: flex; gap: 6px; justify-content: center; }
+    .pvp-op { flex: 1; max-width: 62px; height: 48px; border-radius: 12px; border: 0; background: #A78BFA; color: #fff; font-size: 26px; font-weight: 900; box-shadow: 0 4px 0 #5B21B6; }
+    .pvp-op.root { background: #34D399; box-shadow: 0 4px 0 #047857; }
+    .pvp-op.root.on { background: #FDE047; color: #3B0764; box-shadow: 0 4px 0 #A16207; }
+    .pvp-chip small { display: block; font-size: 12px; font-weight: 700; opacity: .85; }
+    .pvp-expr sup { font-size: 16px; color: #7C3AED; margin-left: -4px; align-self: flex-start; }
+    .pvp-op.small { font-size: 15px; background: rgba(255,255,255,.2); box-shadow: none; }
+    .pvp-op:disabled { opacity: .4; }
+    .pvp-fire { border: 0; border-radius: 16px; height: 54px; font-size: 22px; font-weight: 900; background: #64748B; color: #E2E8F0; }
+    .pvp-fire.ready { background: linear-gradient(180deg, #F87171, #DC2626); color: #fff; box-shadow: 0 5px 0 #7F1D1D; animation: pvpGlow .5s infinite alternate; }
+    @keyframes pvpGlow { to { filter: brightness(1.18); box-shadow: 0 5px 0 #7F1D1D, 0 0 18px #FCA5A5; } }
+    .pvp-fire.pvp-locked { filter: grayscale(1); }
+    .pvp-emotes { display: flex; justify-content: center; gap: 8px; }
+    .pvp-emotes button { background: rgba(255,255,255,.12); border: 0; border-radius: 12px; font-size: 22px; padding: 4px 10px; }
+    .pvp-over { position: absolute; inset: 0; background: rgba(15,10,40,.78); display: flex; align-items: center; justify-content: center; z-index: 5; }
+    .pvp-over-card { background: linear-gradient(180deg, #4C1D95, #1E3A8A); border: 3px solid #FDE047; border-radius: 22px; padding: 18px; width: 80%; text-align: center; display: flex; flex-direction: column; gap: 8px; }
+    .pvp-over-card h3 { margin: 0; font-size: 22px; } .pvp-over-card p { margin: 0; }
+    .pvp-reward { font-size: 22px; font-weight: 900; color: #FDE047; }
     /* p30 — big map fiend marker */
     .big-map-fiend { position: absolute; transform: translate(-50%, -50%); font-size: 18px; pointer-events: none; filter: drop-shadow(0 0 4px #EF4444); animation: catchPulse 1s infinite; }
 
@@ -2713,6 +2850,7 @@
   </style>
 </head>
 <body>
+  <div id="pvpOverlay" class="pvp-overlay"><div id="pvpBox" class="pvp-box"></div></div>
 
   <main class="game-frame" aria-label="Mathamon Open World Chibi Math RPG">
 
@@ -2835,6 +2973,7 @@
             <div class="ow-zone-pill" id="owZoneBanner">🏡 หมู่บ้านนูเมเรีย</div>
             <div class="ow-warp-group">
               <button type="button" class="ow-warp-btn" onclick="openModal('warp')" id="t_warpMenu">🗺️ วาร์ป</button>
+              <button type="button" class="ow-warp-btn" id="btnPvp" onclick="openPvp()" title="Online duel">⚔️</button>
               <button type="button" class="ow-warp-btn ow-fx-btn" id="btnWorldFx" onclick="if (!this._lp) toggleFxMode(); this._lp = false;" title="ภาพ: แตะ = สวย/ลื่น • กดค้าง = วัดความลื่น">✨</button>
             </div>
           </div>
@@ -2938,7 +3077,7 @@
                 <span id="hintCountBadge" class="notify-badge" style="background:#0284C7;">0</span>
               </button>
             </div>
-            <div id="elemHintPill"></div>
+            <div id="elemHintPill"></div><div id="swapBanner"></div>
             <div class="arena-side-col side-right">
               <button type="button" class="side-orb-btn catch-orb" id="btnCatch" onclick="triggerCatchMonster()">
                 <span class="side-orb-ico mball-slot" data-size="30" data-kind="book">📘</span><span class="side-orb-lbl" id="t_btnCatch">จับมอน</span>
@@ -3355,7 +3494,9 @@
         modalQuestsTitle: "เควสผจญภัย Open World",
         modalGrimoireTitle: "หอสมุดตำราเวท & คู่มือจับมอน",
         modalReportTitle: "สรุปผลการต่อสู้และพัฒนาการ",
-        btnContinueWorld: "ผจญภัยต่อ!"
+        btnContinueWorld: "ผจญภัยต่อ!",
+        saveStartBtn: "สำรอง / กู้เซฟ", saveTitle: "สำรอง / กู้เซฟ", dailyTitle: "อุ่นเครื่องประจำวัน",
+        charmTitle: "ของติดตัวคู่หู", candyTitle: "ร้านขนมคิดเงิน", switchTitle: "สลับมอน", btnTeamSwitch: "สลับ"
       },
       en: {
         startTitle: "Mathamon: The Equation Alchemist",
@@ -3401,7 +3542,9 @@
         modalQuestsTitle: "Open World Quests",
         modalGrimoireTitle: "Math Grimoire & Tamer Guide",
         modalReportTitle: "Battle & Growth Report",
-        btnContinueWorld: "Continue Exploring!"
+        btnContinueWorld: "Continue Exploring!",
+        saveStartBtn: "Backup / Restore", saveTitle: "Backup / Restore", dailyTitle: "Daily Warm-up",
+        charmTitle: "Companion Charms", candyTitle: "Candy Shop Math", switchTitle: "Switch Monster", btnTeamSwitch: "Switch"
       }
     };
 
@@ -4196,6 +4339,13 @@
       fire: { icon: '🔥', th: 'ไฟ', en: 'Fire', beats: 'plant' },
       star: { icon: '✨', th: 'ดารา', en: 'Star', beats: null }
     };
+    // the species whose element the current foe uses (wild: its species • boss: its look • roaming fiend: its look • tower: none)
+    function battleFoeSpecies() {
+      const b = state.battle; if (!b || b.towerArt != null) return null;
+      if (b.isBoss) return (GUARDIAN_BOSSES[b.bossIndex] || {}).speciesLook || b.speciesId || null;
+      if (b.roamer != null) return (ROAMERS[b.roamer] || {}).look || null;
+      return b.speciesId || null;
+    }
     function elementMultiplier(attackerSpecies, defenderSpecies) {
       const a = SPECIES_ELEMENT[attackerSpecies], d = SPECIES_ELEMENT[defenderSpecies];
       if (!a || !d) return 1;
@@ -4456,7 +4606,7 @@
       charm_add: { icon: '➕', th: 'เครื่องรางบวกลบ', en: 'Plus-Minus Charm', dTh: 'การ์ดที่ใช้ + หรือ − ตีแรงขึ้น 15%', dEn: 'Cards using + or − hit 15% harder', price: 300 },
       charm_mul: { icon: '✖️', th: 'เครื่องรางคูณหาร', en: 'Times-Divide Charm', dTh: 'การ์ดที่ใช้ × หรือ ÷ ตีแรงขึ้น 15%', dEn: 'Cards using × or ÷ hit 15% harder', price: 300 },
       charm_time: { icon: '⏳', th: 'นาฬิกาทราย', en: 'Hourglass', dTh: 'เวลาคิดเพิ่ม 3 วินาทีทุกข้อ', dEn: '+3 seconds to think each turn', price: 400 },
-      charm_ink: { icon: '🪶', th: 'ขนนกหมึกทอง', en: 'Golden Quill', dTh: 'สมการเป๊ะได้หมึกสูงสุด 3 หยดต่อการต่อสู้ (ปกติ 2)', dEn: 'Exact equations give up to 3 ink per battle (normally 2)', price: 450 },
+      charm_ink: { icon: '🪶', th: 'ขนนกหมึกทอง', en: 'Golden Quill', dTh: 'สมการเป๊ะได้หมึกสูงสุด 2 หยดต่อการต่อสู้ (ปกติ 1)', dEn: 'Exact equations give up to 2 ink per battle (normally 1)', price: 450 },
       charm_heal: { icon: '💚', th: 'ใบไม้ฟื้นพลัง', en: 'Healing Leaf', dTh: 'ตีเป๊ะแล้วฟื้น HP 4%', dEn: 'Exact hits heal 4% HP', price: 350 }
     };
     let currentShopTab = 'potions';
@@ -4587,6 +4737,7 @@
       evoStones: 1,
       hintCharges: 1,
       supportMonsterUid: null,
+      supportMonsterUid2: null, seenTips: {}, daily: null, charms: {}, candyDay: null, pvp: null,
       gradeStart: 1,
       seenLessons: {},
       seenTutorial: {},
@@ -4924,6 +5075,82 @@
       return buildHeroSvgV2(state.characterGender, state.equipment, uid);
     }
     // ✒️ Math Ink bottle (HUD / rewards) and 📘 spell book (catch button)
+    function drawMagicCircle(ctx, x, y, r, rot, glow, alpha) {
+      if (r <= 1 || alpha <= 0) return;
+      ctx.save(); ctx.translate(x, y); ctx.scale(1, 0.38); ctx.globalAlpha = alpha;
+      ctx.strokeStyle = '#FDE047'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = glow; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, r * 0.72, 0, Math.PI * 2); ctx.stroke();
+      ctx.rotate(rot);
+      ctx.strokeStyle = '#FEF3C7'; ctx.lineWidth = 1.6; ctx.beginPath();
+      for (let i = 0; i <= 6; i++) { const a = i / 6 * Math.PI * 2 * 2; const px = Math.cos(a) * r * 0.72, py = Math.sin(a) * r * 0.72; if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); }
+      ctx.stroke();
+      ctx.fillStyle = '#FDE047'; ctx.font = `900 ${Math.max(8, r * 0.3)}px Arial Black, Arial, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ['+', '−', '×', '÷'].forEach((sym, i) => { const a = i / 4 * Math.PI * 2; ctx.fillText(sym, Math.cos(a) * r * 0.86, Math.sin(a) * r * 0.86); });
+      ctx.restore();
+    }
+    // p58: ornate grand book — gold frame, element gem, ± seal, ribbon; open = page light rays + flutter
+    function drawGrandBook(ctx, x, y, s, open, glow, rot, o = {}) {
+      const O = '#2B1B12', t = o.t || performance.now(), gold = o.gold || o.shiny;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0); ctx.scale(s * 1.45, s * 1.45);
+      // aura
+      const au = ctx.createRadialGradient(0, -2, 4, 0, -2, 46);
+      au.addColorStop(0, gold ? 'rgba(253,224,71,0.55)' : 'rgba(255,250,220,0.45)'); au.addColorStop(1, 'rgba(255,250,220,0)');
+      ctx.fillStyle = au; ctx.beginPath(); ctx.arc(0, -2, 46, 0, Math.PI * 2); ctx.fill();
+      ctx.lineJoin = 'round'; ctx.strokeStyle = O;
+      if (open < 0.45) {
+        const sx = Math.max(0.3, 1 - open * 1.4);
+        ctx.scale(sx, 1);
+        ctx.fillStyle = '#FFF8EC'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.roundRect(-14, -19, 32, 40, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(180,140,90,0.5)'; for (let i = 0; i < 3; i++) ctx.fillRect(15, -15 + i * 12, 2, 8);
+        const cov = ctx.createLinearGradient(-18, -22, 14, 18);
+        cov.addColorStop(0, gold ? '#FDE68A' : '#3B2A7A'); cov.addColorStop(1, gold ? '#B45309' : '#1E1B4B');
+        ctx.fillStyle = cov; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(-18, -22, 32, 40, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(-18, -22, 6, 40);
+        ctx.strokeStyle = '#F6C238'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.roundRect(-10, -18, 21, 32, 2.5); ctx.stroke();
+        ctx.fillStyle = '#F6C238';
+        [[11, -19, -1, 1], [11, 15, -1, -1], [-9, -19, 1, 1], [-9, 15, 1, -1]].forEach(([cx, cy, dx, dy]) => { ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + 5 * dx, cy); ctx.lineTo(cx, cy + 5 * dy); ctx.closePath(); ctx.fill(); });
+        ctx.beginPath(); ctx.arc(0.5, -2, 8.5, 0, Math.PI * 2); ctx.fillStyle = '#F6C238'; ctx.fill(); ctx.strokeStyle = O; ctx.lineWidth = 1.8; ctx.stroke();
+        ctx.beginPath(); ctx.arc(0.5, -2, 5.5, 0, Math.PI * 2); ctx.fillStyle = glow; ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.beginPath(); ctx.arc(-1.2, -3.8, 1.8, 0, Math.PI * 2); ctx.fill();
+        if (o.stamp) { ctx.save(); ctx.globalAlpha = 1 - o.stamp; ctx.strokeStyle = '#FDE047'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0.5, -2, 8 + o.stamp * 18, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
+        ctx.fillStyle = '#FFF'; ctx.font = '900 7px Arial Black, Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('±', 0.5, -1.6);
+        const sway = Math.sin(t * 0.006) * 2;
+        ctx.fillStyle = '#EF4444'; ctx.strokeStyle = O; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(3, 18); ctx.lineTo(3 + sway, 27); ctx.lineTo(5.5 + sway, 25); ctx.lineTo(8 + sway, 27); ctx.lineTo(8, 18); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else {
+        const sp = Math.min(1, (open - 0.45) / 0.55), W = 14 + 16 * sp;
+        // light rays from the pages
+        ctx.save(); ctx.globalAlpha = 0.5 * sp;
+        for (let i = 0; i < 7; i++) {
+          const a = -Math.PI / 2 + (i - 3) * 0.32 + Math.sin(t * 0.002 + i) * 0.05;
+          const g2 = ctx.createLinearGradient(0, -6, Math.cos(a) * 60, -6 + Math.sin(a) * 60);
+          g2.addColorStop(0, 'rgba(255,245,190,0.9)'); g2.addColorStop(1, 'rgba(255,245,190,0)');
+          ctx.fillStyle = g2; ctx.beginPath(); ctx.moveTo(-2, -6); ctx.lineTo(Math.cos(a - 0.07) * 60, -6 + Math.sin(a - 0.07) * 60); ctx.lineTo(Math.cos(a + 0.07) * 60, -6 + Math.sin(a + 0.07) * 60); ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+        ctx.strokeStyle = O; ctx.lineWidth = 2.6;
+        ctx.fillStyle = gold ? '#D97706' : '#2E2470';
+        ctx.beginPath(); ctx.moveTo(0, 18); ctx.lineTo(-W - 4, 14); ctx.lineTo(-W - 4, -22); ctx.lineTo(0, -18); ctx.lineTo(W + 4, -22); ctx.lineTo(W + 4, 14); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#F6C238'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(-W - 2, 12); ctx.lineTo(-W - 2, -20); ctx.moveTo(W + 2, 12); ctx.lineTo(W + 2, -20); ctx.stroke();
+        ctx.strokeStyle = O; ctx.fillStyle = '#FFFDF5'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(0, 15); ctx.quadraticCurveTo(-W * 0.5, 9, -W, 11); ctx.lineTo(-W, -19); ctx.quadraticCurveTo(-W * 0.5, -21, 0, -15); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, 15); ctx.quadraticCurveTo(W * 0.5, 9, W, 11); ctx.lineTo(W, -19); ctx.quadraticCurveTo(W * 0.5, -21, 0, -15); ctx.closePath(); ctx.fill(); ctx.stroke();
+        if (o.flutter) {   // a page flipping over the spine
+          const fk = (t * 0.006) % 1, fx = Math.cos(fk * Math.PI) * W;
+          ctx.fillStyle = 'rgba(255,253,245,0.95)'; ctx.beginPath(); ctx.moveTo(0, 15); ctx.quadraticCurveTo(fx * 0.5, 9 - Math.sin(fk * Math.PI) * 8, fx, 11 - Math.sin(fk * Math.PI) * 10); ctx.lineTo(fx, -19 - Math.sin(fk * Math.PI) * 10); ctx.quadraticCurveTo(fx * 0.5, -21, 0, -15); ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(120,90,60,0.4)'; ctx.lineWidth = 1.2;
+        for (let i = 0; i < 4; i++) { const yy = -12 + i * 6; ctx.beginPath(); ctx.moveTo(-W + 4, yy); ctx.lineTo(-4, yy + 1.5); ctx.moveTo(4, yy + 1.5); ctx.lineTo(W - 4, yy); ctx.stroke(); }
+        ctx.fillStyle = glow; ctx.font = '900 11px Arial Black, Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('+', -W * 0.5, -3); ctx.fillText('÷', W * 0.5, -3);
+        if (o.burst) { ctx.globalAlpha = 1 - o.burst; ctx.fillStyle = '#F87171'; ctx.font = '900 16px Arial'; ctx.fillText('✖', 0, -30 - o.burst * 10); }
+      }
+      // sparkles around the book
+      if (!fxLite()) { ctx.fillStyle = '#FDE047'; for (let i = 0; i < 4; i++) { const a = t * 0.003 + i * 1.57; ctx.globalAlpha = 0.5 + 0.5 * Math.sin(t * 0.01 + i); ctx.beginPath(); ctx.arc(Math.cos(a) * 30, -2 + Math.sin(a) * 22, 1.8, 0, Math.PI * 2); ctx.fill(); } }
+      ctx.restore();
+    }
     // canvas spell book: open = 0 (closed) … 1 (spread open); cover tinted by the monster's element
     function drawSpellBook(ctx, x, y, s, open, glow, rot) {
       const O = '#2B1B12', cover = glow || '#7C3AED';
@@ -5274,9 +5501,9 @@
         id: 'pie', nameTh: 'น้องพาย', nameEn: 'Little Pie', home: VS(255, 885),
         look: { skin: '#FFE4C4', hair: '#F59E0B', shirt: '#22C55E', pants: '#166534', hat: 'bow', hatColor: '#EF4444' },
         lines: [
-          ['ปรุงสมการให้ตรงเป้าก่อนกดจับ จับติด 100% เลยนะ!', 'Match the target before Catch for a 100% catch!'],
+          ['ตอนผนึกจับมอน ทำเลขให้ตรงเป๊ะ โอกาสจับติดสูงสุดเลยนะ!', 'When sealing a catch, hit the number exactly for the best chance!'],
           ['สไลม์ในทุ่งหญ้าฝั่งตะวันออกชอบโจทย์บวกลบ', 'Meadow slimes across the bridge love + and −'],
-          ['คู่หูเลเวล 3 พัฒนาร่างได้ที่แท่นหินม่วงนะ', 'Companions evolve at Lv.3 at the purple altar!']
+          ['คู่หู Lv.5 พัฒนาเป็นร่าง 2 ได้ที่แท่นหินม่วง ร่าง 3 ที่ Lv.10 นะ', 'Companions reach stage 2 at Lv.5 and stage 3 at Lv.10 at the purple altar!']
         ]
       },
       {
@@ -6529,6 +6756,7 @@
           worldPerfTick(nowS - (physLast || nowS));
           perfMeterTick(nowS);
           dailyMaybe(nowS);
+          if (state.playerLevel >= 2 && zoneAt(state.world.px, state.world.py) === 'village') maybeTip('village');
           physLast = nowS;
           prefetchGroundTiles();
         } else { physLast = 0; physAcc = 0; }
@@ -8060,13 +8288,26 @@
           }
         },
         // ink splash covering the enemy
-        ink: (ms) => eng.fxAdd(600, (g, k) => {
-          g.globalAlpha = 0.85 * (1 - k * k);
-          for (let i = 0; i < 7; i++) {
-            const a = i / 7 * Math.PI * 2, r = 20 + 40 * Math.min(1, k * 3);
-            g.fillStyle = '#1E1B4B'; g.beginPath(); g.arc(dst.x + Math.cos(a) * r * 0.6, dst.y + Math.sin(a) * r * 0.5, 16 + (i % 3) * 5, 0, Math.PI * 2); g.fill();
-          }
-        }, ms)
+        ink: (ms) => {
+          const drops = Array.from({ length: Math.round(9 * L) + 3 }, (_, i) => ({ a: i / (Math.round(9 * L) + 3) * Math.PI * 2 + Math.random() * 0.5, d: 34 + Math.random() * 30, r: 4 + Math.random() * 5 }));
+          return eng.fxAdd(560, (g, k) => {
+            const pop = Math.min(1, k / 0.18), fade = k < 0.55 ? 1 : 1 - (k - 0.55) / 0.45;
+            g.save(); g.globalAlpha = 0.78 * fade; g.translate(dst.x, dst.y);
+            g.lineWidth = 2.5; g.strokeStyle = '#2E1065';
+            // main splat: a soft wobbly blob that pops in and shrinks away
+            const R = 26 * pop * (1 - 0.25 * k) * K;
+            g.fillStyle = '#6D28D9'; g.beginPath();
+            for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI * 2, rr = R * (0.82 + 0.22 * Math.sin(i * 2.3)); g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * rr, Math.sin(a) * rr * 0.72); }
+            g.closePath(); g.fill(); g.stroke();
+            g.fillStyle = 'rgba(221,214,254,0.85)'; g.beginPath(); g.ellipse(-R * 0.3, -R * 0.28, R * 0.22, R * 0.13, -0.5, 0, Math.PI * 2); g.fill();
+            // droplets flying out
+            drops.forEach(dp => {
+              const t = Math.min(1, k * 1.6), x = Math.cos(dp.a) * dp.d * t, y = Math.sin(dp.a) * dp.d * t * 0.7 + 30 * t * t, r = dp.r * (1 - 0.6 * t);
+              g.fillStyle = '#7C3AED'; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.stroke();
+            });
+            g.restore();
+          }, ms);
+        }
       };
       return x;
     }
@@ -8430,84 +8671,206 @@
         this.ensureLoop();
         setTimeout(() => { this.bookFly = null; cb && cb(); }, dur);
       }
+      // p58: grand spell-book capture — summon circle → book flies & opens → equation orbits the monster →
+      // numbers and monster are sucked into the pages → book snaps shut, wobbles → gold seal (or bursts open). Tap to skip.
       playCaptureSequence(willSucceed, onFinish) {
         const c = this.getCanvas();
         soundCtrl.playSfx('catchThrow');
         if (!c) { if (onFinish) setTimeout(onFinish, 700); return; }
-        const sx = c.width * 0.28, sy = c.height * 0.68;
-        const tx = c.width * 0.75, ty = c.height * 0.68;
+        const lite = fxLite();
+        const hp = this.domPoint('heroActorBox', 0.6, 0.45) || { x: c.width * 0.28, y: c.height * 0.6 };
+        const mp = this.domPoint('bossSvgContainer', 0.5, 0.55) || { x: c.width * 0.75, y: c.height * 0.66 };
+        const bookAt = { x: mp.x, y: Math.max(58, mp.y - 118) };
         const bossSvgWrap = document.getElementById('bossSvgContainer');
-
-        const glow = CAPTURE_GLOW[SPECIES_ELEMENT[state.battle.speciesId]] || '#C084FC';
-        triggerOneShotClass('heroActorBox', 'hero-throw-anim');
-        setTimeout(() => document.getElementById('heroActorBox')?.classList.remove('hero-holding-ball'), 200);
         const swirl = document.getElementById('captureSwirl');
         const svg = bossSvgWrap ? bossSvgWrap.firstElementChild : null;
+        const glow = CAPTURE_GLOW[SPECIES_ELEMENT[state.battle.speciesId]] || '#C084FC';
+        const shiny = !!state.battle.shiny;
+        triggerOneShotClass('heroActorBox', 'hero-throw-anim');
+        setTimeout(() => document.getElementById('heroActorBox')?.classList.remove('hero-holding-ball'), 300);
+        // swirl-local coordinates of the book (tokens live in #captureSwirl, centred on the monster)
+        const cr = c.getBoundingClientRect(), srr = swirl ? swirl.getBoundingClientRect() : null;
+        const bookLocal = srr ? { x: cr.left + bookAt.x - srr.left, y: cr.top + bookAt.y - srr.top } : { x: 0, y: -118 };
+        const T = { summon: 0, fly: 380, open: 720, ringEnd: 1750, suckEnd: 2450, shut: 2600, wobEnd: 3150, end: 3500 };
+        const t0 = performance.now();
+        const toks = captureTokens();
+        const fx = this.capFx = { t0, T, hp, mp, bookAt, glow, shiny, lite, success: willSucceed, done: false };
+        state.battle.captureSwirlT = 0;
         this.bookGlow = glow;
-        this.launchBook(sx, sy - 30, tx, ty - 78, 360, () => {
-          this.captureBall = { phase: 'hover', x: tx, y: ty - 78, start: performance.now() };
-          this.addShockwave(tx, ty, 52, glow);
-          this.burstSparks(tx, ty, 18, ['#E9D5FF', '#FDE047', glow]);
-          // 1) the equation ring appears and spirals inward around the monster
-          const toks = captureTokens();
-          if (swirl) {
-            swirl.style.setProperty('--cap-glow', glow);
-            swirl.innerHTML = toks.map(t => `<span class="cap-tok">${t}</span>`).join('');
-          }
+        if (swirl) {
+          swirl.style.setProperty('--cap-glow', glow);
+          swirl.innerHTML = toks.map(t => `<span class="cap-tok big" style="opacity:0">${t}</span>`).join('');
+        }
+        const els = swirl ? [...swirl.children] : [];
+        const timers = [];
+        const at = (ms, fn) => timers.push(setTimeout(() => { if (!fx.done) fn(); }, ms));
+        at(T.fly, () => soundCtrl.playSfx('spell'));
+        at(T.open, () => {
+          this.addShockwave(bookAt.x, bookAt.y, 60, glow);
+          if (!lite) this.burstSparks(bookAt.x, bookAt.y, 16, ['#FDE047', '#FFF', glow]);
           if (svg) { svg.style.setProperty('--cap-glow', glow); svg.classList.add('capture-glow'); }
-          const els = swirl ? [...swirl.children] : [];
-          const T0 = performance.now(), SW = 1000;
-          state.battle.captureSwirlT = 0;
-          const spin = () => {
-            const k = Math.min(1, (performance.now() - T0) / SW);
-            state.battle.captureSwirlT = k;
-            const ease = k * k;
-            const rad = 78 - 70 * ease;
-            const ang = 2.2 * k + 9.5 * ease;          // speeds up as it tightens
-            els.forEach((el, i) => {
-              const a = ang + (i / els.length) * Math.PI * 2;
-              const x = Math.cos(a) * rad, y = Math.sin(a) * rad * 0.62;
-              const sc = 1 - 0.55 * ease;
-              el.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sc.toFixed(2)})`;
-              el.style.opacity = String(Math.min(1, k * 5));
-            });
-            if (k < 1) { requestAnimationFrame(spin); return; }
-            // 2) the book swoops down and snaps shut on the monster
-            if (swirl) swirl.innerHTML = '<div class="capture-flash"></div>';
-            soundCtrl.playSfx('catchThrow');
-            if (bossSvgWrap) bossSvgWrap.classList.add('boss-captured-hide');
-            this.captureBall = { phase: 'close', x: tx, y: ty, fromY: ty - 78, start: performance.now(), duration: 900 };
-            this.ensureLoop();
-            setTimeout(() => {
-              this.captureBall = null;
-              if (swirl) swirl.innerHTML = '';
-              if (svg) svg.classList.remove('capture-squeeze', 'capture-glow');
-              if (willSucceed) {
-                soundCtrl.playSfx('evolve');
-                this.addShockwave(tx, ty, 70, '#34D399');
-                this.burstSparks(tx, ty, 45, ['#FDE047', '#34D399', glow, '#FFF']);
-              } else {
-                // 3b) ring breaks: tokens fly out and the monster pops back
-                soundCtrl.playSfx('wrong');
-                if (swirl) {
-                  swirl.innerHTML = toks.slice(0, 8).map(t => `<span class="cap-tok">${t}</span>`).join('');
-                  const outs = [...swirl.children];
-                  requestAnimationFrame(() => outs.forEach((el, i) => {
-                    const a = (i / outs.length) * Math.PI * 2;
-                    el.classList.add('burst');
-                    el.style.transform = `translate(-50%, -50%) translate(${(Math.cos(a) * 120).toFixed(0)}px, ${(Math.sin(a) * 80).toFixed(0)}px) scale(1.3)`;
-                  }));
-                  setTimeout(() => { swirl.innerHTML = ''; }, 500);
-                }
-                if (bossSvgWrap) bossSvgWrap.classList.remove('boss-captured-hide');
-                this.burstSparks(tx, ty, 18, ['#FCA5A5', '#FFF']);
-              }
-              if (onFinish) onFinish();
-            }, 900);
-          };
-          if (svg) requestAnimationFrame(() => svg.classList.add('capture-squeeze'));
-          requestAnimationFrame(spin);
+          bossSvgWrap?.classList.add('cap-tremble');
         });
+        // token orbit → spiral into the book
+        const spin = () => {
+          if (fx.done) return;
+          const el = performance.now() - t0;
+          if (el >= T.open) {
+            const ringK = Math.min(1, (el - T.open) / (T.ringEnd - T.open));
+            state.battle.captureSwirlT = ringK;
+            els.forEach((e, i) => {
+              const n = els.length, base = (i / n) * Math.PI * 2;
+              const suckStart = T.ringEnd + i * (420 / n), sk = Math.max(0, Math.min(1, (el - suckStart) / 380));
+              const ang = base + ringK * Math.PI * 4 + sk * 5;
+              const rad = 84 * (1 - 0.15 * ringK);
+              let x = Math.cos(ang) * rad * (1 - sk), y = Math.sin(ang) * rad * 0.6 * (1 - sk);
+              const ee = sk * sk;
+              x += (bookLocal.x - x) * ee; y += (bookLocal.y - y) * ee;
+              const sc = (0.6 + 0.4 * Math.min(1, ringK * 4)) * (1 - 0.75 * sk);
+              e.style.opacity = String(sk >= 1 ? 0 : Math.min(1, ringK * 6));
+              e.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sc.toFixed(2)})`;
+            });
+          }
+          if (el < T.suckEnd) requestAnimationFrame(spin);
+          else if (swirl) swirl.innerHTML = '';
+        };
+        requestAnimationFrame(spin);
+        // monster stretched into light and pulled up into the pages
+        at(T.ringEnd + 250, () => {
+          if (!bossSvgWrap) return;
+          const br = bossSvgWrap.getBoundingClientRect();
+          const dx = (cr.left + bookAt.x) - (br.left + br.width / 2), dy = (cr.top + bookAt.y) - (br.top + br.height / 2);
+          bossSvgWrap.style.setProperty('--suck-x', dx.toFixed(0) + 'px'); bossSvgWrap.style.setProperty('--suck-y', dy.toFixed(0) + 'px');
+          bossSvgWrap.classList.remove('cap-tremble'); bossSvgWrap.classList.add('cap-suck');
+          soundCtrl.playSfx('catchThrow');
+        });
+        at(T.shut, () => {
+          bossSvgWrap?.classList.add('boss-captured-hide');
+          bossSvgWrap?.classList.remove('cap-suck');
+          soundCtrl.playSfx('wrong');
+          this.addShockwave(bookAt.x, bookAt.y, 90, '#FDE047');
+          this.addShockwave(bookAt.x, bookAt.y, 60, glow);
+          if (!lite) this.burstSparks(bookAt.x, bookAt.y, 22, ['#FDE047', glow, '#FFF']);
+        });
+        const finish = () => {
+          if (fx.done) return;
+          fx.done = true; timers.forEach(clearTimeout);
+          if (swirl) swirl.innerHTML = '';
+          if (svg) svg.classList.remove('capture-squeeze', 'capture-glow');
+          bossSvgWrap?.classList.remove('cap-suck', 'cap-tremble');
+          this.capFx = null;
+          document.getElementById('combatArenaViewport')?.removeEventListener('pointerdown', skip, true);
+          if (willSucceed) {
+            bossSvgWrap?.classList.add('boss-captured-hide');
+            soundCtrl.playSfx('evolve');
+            this.addShockwave(bookAt.x, bookAt.y, 80, '#34D399');
+            this.burstSparks(bookAt.x, bookAt.y, lite ? 18 : 45, ['#FDE047', '#34D399', glow, '#FFF']);
+            this.fxAdd(700, (ctx, k) => {   // sealed book flies home to the hero's hand
+              const x = bookAt.x + (hp.x - bookAt.x) * k, y = bookAt.y + (hp.y - bookAt.y) * k - Math.sin(k * Math.PI) * 50;
+              drawGrandBook(ctx, x, y, 1.15 - 0.6 * k, 0, glow, Math.sin(k * 9) * 0.2, { gold: true, shiny, t: performance.now() });
+            });
+            if (onFinish) onFinish();
+          } else {
+            soundCtrl.playSfx('wrong');
+            bossSvgWrap?.classList.remove('boss-captured-hide');
+            bossSvgWrap?.classList.add('cap-popback');
+            setTimeout(() => bossSvgWrap?.classList.remove('cap-popback'), 600);
+            if (swirl) {
+              swirl.innerHTML = toks.slice(0, 8).map(t => `<span class="cap-tok big">${t}</span>`).join('');
+              const outs = [...swirl.children];
+              outs.forEach(e => { e.style.transform = `translate(-50%, -50%) translate(${bookLocal.x.toFixed(0)}px, ${bookLocal.y.toFixed(0)}px) scale(0.5)`; });
+              requestAnimationFrame(() => outs.forEach((e, i) => {
+                const a = (i / outs.length) * Math.PI * 2;
+                e.classList.add('burst');
+                e.style.transform = `translate(-50%, -50%) translate(${(Math.cos(a) * 130).toFixed(0)}px, ${(Math.sin(a) * 85).toFixed(0)}px) scale(1.3)`;
+              }));
+              setTimeout(() => { swirl.innerHTML = ''; }, 500);
+            }
+            this.addShockwave(bookAt.x, bookAt.y, 70, '#F87171');
+            this.burstSparks(mp.x, mp.y, lite ? 8 : 18, ['#FCA5A5', '#FFF']);
+            this.fxAdd(520, (ctx, k) => drawGrandBook(ctx, bookAt.x, bookAt.y - k * 30, 1.15, 1, glow, Math.sin(k * 40) * 0.25 * (1 - k), { burst: k, t: performance.now() }));
+            if (onFinish) setTimeout(onFinish, 350);
+          }
+        };
+        const skip = (e) => { if (performance.now() - t0 > 250) { e.stopPropagation(); finish(); } };
+        document.getElementById('combatArenaViewport')?.addEventListener('pointerdown', skip, true);
+        at(T.end, finish);
+        this.ensureLoop();
+      }
+      drawCapFx(ctx, now) {
+        const f = this.capFx; if (!f) return;
+        const el = now - f.t0, T = f.T, { hp, bookAt, glow, lite } = f;
+        // summon circle under the hero
+        if (el < T.open + 200) {
+          const k = Math.min(1, el / 300), fade = el > T.fly ? Math.max(0, 1 - (el - T.fly) / 500) : 1;
+          drawMagicCircle(ctx, hp.x - 10, hp.y + 58, 46 * k, el / 500, glow, 0.85 * fade);
+        }
+        let x, y, open = 0, sc = 1.15, rot = 0;
+        if (el < T.fly) {          // book rises from the hand, growing
+          const k = el / T.fly;
+          x = hp.x + 10; y = hp.y - 10 - 40 * k; sc = 0.5 + 0.65 * k; rot = Math.sin(k * 6) * 0.15;
+        } else if (el < T.open) {  // flies over to the monster
+          const k = (el - T.fly) / (T.open - T.fly), e = k * k * (3 - 2 * k);
+          x = hp.x + 10 + (bookAt.x - hp.x - 10) * e; y = hp.y - 50 + (bookAt.y - hp.y + 50) * e - Math.sin(k * Math.PI) * 60; rot = Math.sin(k * Math.PI * 2) * 0.3;
+          if (!lite) for (let i = 1; i <= 5; i++) {
+            const kk = Math.max(0, k - i * 0.05), ee = kk * kk * (3 - 2 * kk);
+            ctx.save(); ctx.globalAlpha = 0.55 - i * 0.09; ctx.fillStyle = i % 2 ? '#FDE047' : glow;
+            ctx.beginPath(); ctx.arc(hp.x + 10 + (bookAt.x - hp.x - 10) * ee, hp.y - 50 + (bookAt.y - hp.y + 50) * ee - Math.sin(kk * Math.PI) * 60, 7 - i, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+          }
+        } else if (el < T.shut) {  // open above the monster: light pillar, fluttering pages
+          x = bookAt.x; y = bookAt.y + Math.sin(el * 0.008) * 3;
+          open = Math.min(1, (el - T.open) / 200);
+          const suck = el > T.ringEnd ? Math.min(1, (el - T.ringEnd) / (T.suckEnd - T.ringEnd)) : 0;
+          ctx.save();
+          const pill = ctx.createLinearGradient(0, y, 0, f.mp.y + 60);
+          pill.addColorStop(0, 'rgba(255,240,180,' + (0.55 * open) + ')'); pill.addColorStop(1, 'rgba(255,240,180,0)');
+          ctx.fillStyle = pill; const w0 = 34 + 10 * suck;
+          ctx.beginPath(); ctx.moveTo(x - w0, y + 10); ctx.lineTo(x + w0, y + 10); ctx.lineTo(x + 70, f.mp.y + 60); ctx.lineTo(x - 70, f.mp.y + 60); ctx.closePath(); ctx.fill();
+          if (suck > 0 && !lite) {   // vortex lines spiralling up into the pages
+            ctx.strokeStyle = glow; ctx.lineWidth = 2.5; ctx.globalAlpha = 0.7 * (1 - suck * 0.3);
+            for (let i = 0; i < 4; i++) {
+              ctx.beginPath();
+              for (let j = 0; j <= 20; j++) {
+                const tt = j / 20, a = tt * 9 + el * 0.012 + i * 1.57, r = 60 * (1 - tt);
+                const px = x + Math.cos(a) * r, py = f.mp.y - (f.mp.y - y) * tt + Math.sin(a) * r * 0.3;
+                if (j) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+              }
+              ctx.stroke();
+            }
+          }
+          ctx.restore();
+          sc = 1.15 + 0.08 * suck;
+        } else {                   // shut: snap + wobble
+          x = bookAt.x; y = bookAt.y;
+          const k = (el - T.shut) / (T.wobEnd - T.shut);
+          open = Math.max(0, 1 - (el - T.shut) / 120);
+          rot = k < 1 ? Math.sin(k * Math.PI * 6) * 0.22 * (1 - k) : 0;
+          sc = 1.15 + (el - T.shut < 120 ? 0.15 * (1 - (el - T.shut) / 120) : 0);
+        }
+        drawGrandBook(ctx, x, y, sc, open, glow, rot, { shiny: f.shiny, t: now, flutter: el > T.ringEnd && el < T.shut, stamp: el > T.shut ? Math.min(1, (el - T.shut) / 300) : 0 });
+      }
+      recallFx(lite) {
+        const a = this.domPoint('battleCompanionSlot', 0.5, 0.55), h = this.domPoint('heroActorBox', 0.6, 0.45); if (!a || !h) return;
+        this.fxAdd(420, (ctx, k) => {
+          ctx.save(); ctx.globalAlpha = 0.7 * (1 - k); ctx.strokeStyle = '#FDE68A'; ctx.lineWidth = 10 * (1 - k) + 2;
+          ctx.beginPath(); ctx.moveTo(h.x, h.y); ctx.quadraticCurveTo((h.x + a.x) / 2, Math.min(h.y, a.y) - 40, a.x, a.y); ctx.stroke(); ctx.restore();
+          drawGrandBook(ctx, h.x + 6, h.y - 18, 0.55, Math.min(1, k * 3), '#FDE68A', 0, { t: performance.now() });
+          if (!lite) for (let i = 0; i < 5; i++) { const kk = (k + i * 0.2) % 1; ctx.fillStyle = 'rgba(255,240,170,' + (1 - kk) + ')'; ctx.beginPath(); ctx.arc(a.x + (h.x - a.x) * kk, a.y + (h.y - a.y) * kk - Math.sin(kk * Math.PI) * 40, 4, 0, Math.PI * 2); ctx.fill(); }
+        });
+        this.ensureLoop();
+      }
+      summonFx(glow, lite) {
+        const a = this.domPoint('battleCompanionSlot', 0.5, 0.55), h = this.domPoint('heroActorBox', 0.6, 0.45); if (!a || !h) return;
+        this.fxAdd(700, (ctx, k) => {
+          drawMagicCircle(ctx, a.x, a.y + 34, 40 * Math.min(1, k * 2.5), k * 2, glow, 0.9 * (1 - Math.max(0, k - 0.6) / 0.4));
+          if (k < 0.45) {
+            const kk = k / 0.45, x = h.x + (a.x - h.x) * kk, y = h.y - 20 + (a.y - h.y + 20) * kk - Math.sin(kk * Math.PI) * 60;
+            ctx.save(); ctx.fillStyle = glow; ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.arc(x, y, 11, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#FFF'; ctx.beginPath(); ctx.arc(x - 3, y - 3, 4, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+          }
+        });
+        setTimeout(() => { this.addShockwave(a.x, a.y, 55, glow); if (!lite) this.burstSparks(a.x, a.y, 18, ['#FFF', '#FDE047', glow]); }, 320);
+        this.ensureLoop();
       }
       tick() {
         const c = this.getCanvas();
@@ -8561,6 +8924,7 @@
           }
         }
 
+        if (this.capFx) this.drawCapFx(ctx, now);
         if (this.bookFly) {
           const b = this.bookFly, k = Math.min(1, (now - b.start) / b.dur);
           const x = b.sx + (b.tx - b.sx) * k, y = b.sy + (b.ty - b.sy) * k - Math.sin(k * Math.PI) * 70;
@@ -8666,7 +9030,7 @@
           ctx.restore();
         }
 
-        if (this.particles.length || this.rings.length || this.slashes.length || this.beams.length || this.projectiles.length || this.captureBall || this.bookFly || this.shapes.length || this.spikes.length || this.fx.length) {
+        if (this.particles.length || this.rings.length || this.slashes.length || this.beams.length || this.projectiles.length || this.captureBall || this.bookFly || this.capFx || this.shapes.length || this.spikes.length || this.fx.length) {
           this.rafId = requestAnimationFrame(() => this.tick());
         } else {
           this.rafId = null;
@@ -8794,6 +9158,7 @@
       updateSideButtons();
       updateTeamSwitchBtn();
       elementHint();
+      tipsAtBattleStart();
       setTimeout(() => { if (state.currentView === 'viewBattle' && !state.battleOver) adaptAnnounce(); }, 1200);
     }
 
@@ -8803,7 +9168,7 @@
       setTxt('bossEmojiIcon', b.emoji);
       setTxt('bossNameText', isTh ? b.nameTh : b.nameEn);
       setTxt('enemyLvTag', `Lv.${b.enemyLevel || 1}`);
-      const el = ELEMENT_INFO[SPECIES_ELEMENT[b.speciesId]];
+      const el = ELEMENT_INFO[SPECIES_ELEMENT[battleFoeSpecies()]];
       setTxt('enemyElemTag', el ? el.icon : '');
     }
 
@@ -10384,6 +10749,7 @@
           };
           if (state.battle.shiny) newMon.shiny = true;
           state.monsters.push(newMon);
+          maybeTip('book');
           // Do NOT auto-swap the active companion — player chooses in the report.
           state.lastCaughtUid = newMon.uid;
           state.battleOver = true;
@@ -10543,7 +10909,7 @@
       if (type === 'attack' && dealCard && !state.deal.auto && close.tier === 'exact') setTimeout(() => triggerOneShotClass('battleCompanionSlot', 'mon-cheer-anim'), 150);
       if (type === 'attack' && dealCard && !state.deal.auto && close.tier === 'exact' && (state.battle.inkGot || 0) < inkCap()) {
         state.battle.inkGot = (state.battle.inkGot || 0) + 1; state.captureOrbs += 1;
-        setTimeout(() => { spawnFloatingDamage((state.lang === 'th' ? '✒️ หมึก +1' : '✒️ Ink +1'), '#60A5FA'); updateHudUI(); }, 520);
+        setTimeout(() => { updateHudUI(); inkGainPop(1); }, 520);
       }
       if (type === 'attack' && dealCard && !state.deal.auto && close.tier === 'exact' && !state.battle.tower
           && puzzleTimerMax() - state.bossTimer <= FAST_EXACT_SEC) {
@@ -10553,7 +10919,7 @@
       }
 
       const activeMon = getActiveMonster();
-      const elemMult = activeMon ? elementMultiplier(activeMon.speciesId, state.battle.speciesId) : 1;
+      const elemMult = activeMon && battleFoeSpecies() ? elementMultiplier(activeMon.speciesId, battleFoeSpecies()) : 1;
       const elemTxt = elemMult > 1 ? (isTh ? ' 💥ได้เปรียบธาตุ!' : ' 💥Super effective!') : (elemMult < 1 ? (isTh ? ' 🛡️ธาตุเสียเปรียบ' : ' 🛡️Not very effective') : '');
 
       if (type === 'ultimate') {
@@ -10904,7 +11270,6 @@
     // ================= LEVEL UP & 3-STAGE MONSTER EVOLUTION =================
     const LEVEL_UNLOCKS = {
       3: ['🔓 ลำธารคริสตัล & ลานห้องโถงบอส', '🔓 Crystal Riverlands & Boss Court', 'crystal'],
-      5: ['🔓 ปลดล็อกช่องคู่หูสนับสนุน 🤝', '🔓 Unlocked Support Companion Slot 🤝'],
       6: ['🔓 ป่าอัคคี & หุบเขาหารลงตัว (ดินแดน ป.ปลาย)', '🔓 Ember Woods & Division Valley (Upper Primary)', 'ember'],
       8: ['🔓 ท่าเรือหลักร้อย', '🔓 Hundred Harbor', 'harbor'],
       12: ['🔓 วิหารเงา (ดินแดน ม.ต้น)', '🔓 Twilight Ruins (Secondary Realm)', 'ruins'],
@@ -11488,6 +11853,7 @@
       if (document.getElementById('charmOverlay')?.classList.contains('open')) return true;
       if (document.getElementById('switchOverlay')?.classList.contains('open')) return true;
       if (document.getElementById('candyOverlay')?.classList.contains('open')) return true;
+      if (document.getElementById('pvpOverlay')?.classList.contains('open')) return true;
       if (document.getElementById('trialOverlay')?.classList.contains('open')) return true;
       const modalOpen = document.querySelectorAll('.modal-overlay.open').length > 0;
       const cutOpen = document.getElementById('cutsceneOverlay')?.classList.contains('playing');
@@ -11505,7 +11871,8 @@
         dmg = (6 + lvl * 2) * (b.enemyStage === 2 ? 1.2 : 1);
       }
       const front = getActiveMonster();
-      if (front && !b.isBoss && b.roamer == null && b.towerArt == null) dmg *= elementMultiplier(b.speciesId, front.speciesId);
+      if (front && battleFoeSpecies()) dmg *= elementMultiplier(battleFoeSpecies(), front.speciesId);
+      if (b.towerArt == null) dmg *= 1 + 0.2 * Math.max(0, getTeam().length - 1);   // a bigger team means tougher hits
       if (state.equipment.robe === 'royal_cloak') dmg -= 5;
       else if (state.equipment.robe === 'mage_robe') dmg -= 3;
       return Math.max(3, Math.round(dmg));
@@ -11514,7 +11881,7 @@
     function startBossCountdown() {
       if (state.timerInterval) clearInterval(state.timerInterval);
       state.timerInterval = setInterval(() => {
-        if (state.currentView !== 'viewBattle' || isAnyOverlayBusy() || state.bossHp <= 0 || state.battle.isCatchingAnim || state.battleOver || state.battle.animLock || (state.deal && state.deal.coach)) return;
+        if (state.currentView !== 'viewBattle' || window._appAway || document.hidden || isAnyOverlayBusy() || state.bossHp <= 0 || state.battle.isCatchingAnim || state.battleOver || state.battle.animLock || (state.deal && state.deal.coach)) return;
         if (state.seal) {
           state.seal.time -= 1; updateTimerUI();
           if (state.seal.time <= 0) sealCommit(true);
@@ -11926,21 +12293,21 @@
       const tips = isTh
         ? [
             { icon: '🌍', t: '1. การเดินสำรวจ Open World', d: 'แตะค้างแล้วลากตรงไหนก็ได้ จอยสติ๊กจะโผล่ใต้นิ้ว เดินได้รอบทิศ (ลากไกล = เดินเร็ว) แตะสั้นเพื่อเดินไปจุดนั้น กดปุ่ม 🖐️ ขวาล่างเพื่อสำรวจ (บนคอมใช้ WASD/ลูกศร และ Space ได้)' },
-            { icon: '📘', t: '2. เคล็ดลับจับมอนสเตอร์ติด 100%', d: 'กด 📘 (ใช้หมึก ✒️ ตามร่าง 1–3 หยด • มอนแต่ละชนิดมีหนังสือ 1 เล่ม 6 หน้า) เพื่อเปิด "ผนึกสมการ": ได้ไพ่ใหม่กับเลขผนึก 🔒 มีเวลา 20 วินาที • ตรงเป๊ะ 80% ใกล้มาก 50% ใกล้ 30% ห่าง 10% • HP ศัตรูต่ำได้โบนัส • มอนร่าง 2/3 ต้องใช้ไพ่ 3/4 ใบ • จับไม่ติด เสียลูกแก้วและโดนตีสวน' }, { icon: '🛡️', t: '2.1 เกราะมอนสเตอร์', d: 'ป้าย 🛡️3🃏 ใต้เป้าหมาย = ต้องใช้ไพ่อย่างน้อย 3 ใบ (บอสมีเครื่องหมายบังคับด้วย เช่น 🛡️4🃏 ÷) • ทำตามได้เกราะแตก 💔 ตีเต็ม • ไม่ทำตามตีเบาลงครึ่งหนึ่ง • ป้ายเป็นสีเขียวเมื่อไพ่ที่เลือกผ่านเกราะ' },
+            { icon: '📘', t: '2. เคล็ดลับจับมอนสเตอร์', d: 'กด 📘 (ใช้หมึก ✒️ ตามร่าง 1–3 หยด • มอนแต่ละชนิดมีหนังสือ 1 เล่ม 6 หน้า) เพื่อเปิด "ผนึกสมการ": ได้ไพ่ใหม่กับเลขผนึก 🔒 มีเวลา 20 วินาที • ตรงเป๊ะ 80% ใกล้มาก 50% ใกล้ 30% ห่าง 10% • HP ศัตรูต่ำได้โบนัส • มอนร่าง 2/3 ต้องใช้ไพ่ 3/4 ใบ • จับไม่ติด เสียหมึกและโดนตีสวน' }, { icon: '🛡️', t: '2.1 เกราะมอนสเตอร์', d: 'ป้าย 🛡️3🃏 ใต้เป้าหมาย = ต้องใช้ไพ่อย่างน้อย 3 ใบ (บอสมีเครื่องหมายบังคับด้วย เช่น 🛡️4🃏 ÷) • ทำตามได้เกราะแตก 💔 ตีเต็ม • ไม่ทำตามตีเบาลงครึ่งหนึ่ง • ป้ายเป็นสีเขียวเมื่อไพ่ที่เลือกผ่านเกราะ' },
             { icon: '⚗️', t: '3. รวมร่าง เลเวล & พัฒนาร่าง', d: 'จับมอนชนิดเดียวกันมา แล้วกด ⚗️ รวมร่าง ในหน้าคู่หู: ตอบเลข 3 ข้อเพิ่มโอกาสข้อละ +15% • สำเร็จ = เลเวลพุ่ง • ไม่สำเร็จ = ได้ขนม 🍬 2 ชิ้น • การต่อสู้ให้ EXP มอนน้อยลง • พัฒนาร่าง 2 ที่ Lv.5 ร่าง 3 ที่ Lv.10 (หรือใช้หิน 🧬)' },
             { icon: '👹', t: '3.1 อสูรพเนจร & ความสำเร็จ', d: 'อสูรพเนจรดินแดนละ 1 ตัวเดินเตร่ไปทั่ว (ดู 👹 บนแผนที่) • จับไม่ได้ แต่ชนะแล้วได้ 🪙 🧬 ✒️ 🍬 • เกิดใหม่ทุก 4 นาที • แท็บ 🏆 ความสำเร็จในหน้าเควส มีเหรียญ 🥉🥈🥇 ให้สะสม' },
             { icon: '👑', t: '4. สูตรปราบบอสห้องโถงทั้ง 6 ผู้พิทักษ์', d: 'ใช้ (×/÷) ทำโบนัสดาเมจ, จำนวนเต็มขั้วตรงข้ามรวมกันได้ 0 (เช่น -9 กับ +9), และเศษส่วน a/b × N ให้นำ (N ÷ b) × a!' },
             { icon: '➖', t: '5. จำนวนเต็มลบ (ไพ่สีม่วง)', d: 'ในโซนวิหารเงา ลบเลขมากออกจากเลขน้อยจะได้ไพ่ติดลบสีม่วง เช่น 3 − 8 = −5 • ลบ × ลบ = บวก', x: 'ในโซนวิหารเงา วัตถุดิบสีม่วงคือเลขติดลบ เช่น -4 + 13 = 9 หรือ 5 − (−4) = 9 ลบด้วยจำนวนลบเท่ากับบวก!' },
             { icon: '🃏', t: '6. รวมไพ่หลายขั้น', d: 'แตะไพ่ → เครื่องหมาย → ไพ่ ได้ไพ่ทองใบใหม่ แล้วรวมต่อได้เรื่อย ๆ • ตรงเป๊ะแรงสุด ใกล้เป้าก็ยังตีโดน • ใช้ 3/4/5 ใบ โบนัส +10/20/30%' },
             { icon: '⚡', t: '7. โล่ไว & ปุ่มข้างจอ', d: 'ตอบถูกภายใน 5 วินาที (ดูนาฬิกามี ⚡) ได้โล่กันการโจมตีครั้งถัดไป • ปุ่มกลมข้างจอ: 🌟 ไม้ตาย 🔍 ใบ้ 📘 จับมอน และสกิลคู่หูร่าง 3 • HP หมดจะฟื้นที่น้ำพุ เหรียญหล่น 10%' },
-            { icon: '🐾', t: '9. เลเวล ธาตุ & สกิลคู่หู', d: 'มอนป่าในโซนไกลเลเวลสูงกว่า โซนใหม่ปลดล็อกที่ Lv.3, 5, 6 • ธาตุ 💧ชนะ🔥 🔥ชนะ🌿 🌿ชนะ💧 แรงขึ้น 30% • คู่หูแต่ละสายพันธุ์มีสกิลติดตัว และสกิลพิเศษเมื่อถึงร่าง 3 • Lv.5 ได้ช่องตัวช่วย 🤝' },
-            { icon: '📖', t: '10. สมุดภาพ & ขนมพลัง', d: 'สะสมมอนครบ 4, 8, 12, 18, 24 ร่างรับรางวัล • ปล่อยมอนที่ไม่ใช้ได้ขนมพลัง 🍬 ป้อนแล้วได้ +60 EXP' },
+            { icon: '🐾', t: '9. เลเวล ธาตุ & สกิลคู่หู', d: 'มอนป่าในโซนไกลเลเวลสูงกว่า โซนใหม่ปลดล็อกที่ Lv.3, 6, 8, 12, 14, 15, 17 • ธาตุ 💧ชนะ🔥 🔥ชนะ🌿 🌿ชนะ💧 ได้เปรียบตีแรง ×1.5 เสียเปรียบเหลือ ×0.7 (ทั้งเราตีและโดนตี) • คู่หูแต่ละสายพันธุ์มีสกิลติดตัว และสกิลพิเศษเมื่อถึงร่าง 3 • ทีม: ช่องที่ 2 ปลดที่ Lv.3 ช่องที่ 3 ที่ Lv.6 🐾' },
+            { icon: '📖', t: '10. สมุดภาพ & ขนมพลัง', d: 'สะสมมอนครบ 4, 8, 12, 18, 24 ร่างรับรางวัล • ปล่อยมอนที่ไม่ใช้ได้ขนมพลัง 🍬 ป้อน 1 เม็ดได้ EXP 1 ใน 3 ของหลอดเลเวล (ประมาณ 3 เม็ดต่อ 1 เลเวล)' },
             { icon: '🗺️', t: '11. สามดินแดน', d: 'ป.ต้น → ป.ปลาย → ม.ต้น • ชนะบอสของดินแดนครบ 2 ตัวเพื่อเปิดดินแดนถัดไป • ค่ายพักฟื้นพลังและเป็นจุดเกิดใหม่ • กด 🗺️ วาร์ปเพื่อเดินทางเร็ว' },
             { icon: '💾', t: '8. บันทึกอัตโนมัติ', d: 'เกมบันทึกเองทุกครั้งที่จบการต่อสู้ ซื้อของ หรือพัฒนาร่าง เปิดเกมครั้งหน้ากด "เล่นต่อจากเดิม" ได้เลย' }
           ]
         : [
             { icon: '🌍', t: '1. Exploring the Open World', d: 'Press & drag anywhere: a joystick appears under your finger for 360° movement (drag further = faster). Quick tap walks to a spot. Tap 🖐️ bottom-right to interact (WASD/Arrows + Space on desktop).' },
-            { icon: '📘', t: '2. 100% Guaranteed Monster Catch', d: 'Tap 📘 (costs ✒️ ink: 1–3 drops by stage • each species has one 6-page book) to open the Seal Equation: new cards and a 🔒 seal number, 20 s • exact 80%, very close 50%, close 30%, off 10% • low enemy HP adds a bonus • stage 2/3 monsters need 3/4 cards • a failed seal costs the orb and the monster strikes back' },
+            { icon: '📘', t: '2. Catching Monsters', d: 'Tap 📘 (costs ✒️ ink: 1–3 drops by stage • each species has one 6-page book) to open the Seal Equation: new cards and a 🔒 seal number, 20 s • exact 80%, very close 50%, close 30%, off 10% • low enemy HP adds a bonus • stage 2/3 monsters need 3/4 cards • a failed seal costs the ink and the monster strikes back' },
             { icon: '🛡️', t: '2.1 Monster Armor', d: '🛡️3🃏 under the target = use at least 3 cards (bosses also need an operator, e.g. 🛡️4🃏 ÷) • Meet it: armor breaks 💔 full hit • Miss it: half damage • The badge turns green when your card qualifies' },
             { icon: '⚗️', t: '3. Fusion, Levels & Evolution', d: 'Catch a second monster of the same kind and tap ⚗️ Fuse on the team page: 3 quick sums add +15% each • success = big level jump • fail = 2 🍬 candies • fights give companions less EXP now • Stage 2 at Lv.5, Stage 3 at Lv.10 (or a 🧬 crystal)' },
             { icon: '👹', t: '3.1 Roaming Fiends & Achievements', d: 'One roaming fiend per realm wanders around (👹 on the map) • cannot be caught, but drops 🪙 🧬 ✒️ 🍬 • respawns every 4 minutes • the 🏆 tab in Quests holds 🥉🥈🥇 medals' },
@@ -11948,8 +12315,8 @@
             { icon: '➖', t: '5. Negative Integers (purple cards)', d: 'In the Twilight Ruins, small minus big makes a purple negative card: 3 − 8 = −5 • neg × neg = pos' },
             { icon: '🃏', t: '6. Combining Cards', d: 'Card → operator → card makes a new gold card; keep combining • Exact hits hardest, close still hits • 3/4/5 cards = +10/20/30%' },
             { icon: '⚡', t: '7. Quick Shield & Side Buttons', d: 'Answer within 5s (timer shows ⚡) to block the next enemy hit • Side orbs: 🌟 Ultimate, 🔍 Hint, 📘 Catch and the stage-3 companion skill • At 0 HP you wake at the fountain and drop 10% gold.' },
-            { icon: '🐾', t: '9. Levels, Elements & Skills', d: 'Far zones have higher-level monsters; new zones unlock at Lv.3, 5, 6 • 💧>🔥 🔥>🌿 🌿>💧 deals +30% • Each species has a passive, plus an active skill at stage 3 • Lv.5 unlocks a 🤝 support slot.' },
-            { icon: '📖', t: '10. Monster Book & Candies', d: 'Collect 4, 8, 12, 18, 24 forms for rewards • Release spare monsters for 🍬 power candies (+60 EXP each).' },
+            { icon: '🐾', t: '9. Levels, Elements & Skills', d: 'Far zones have higher-level monsters; new zones unlock at Lv.3, 6, 8, 12, 14, 15, 17 • 💧>🔥 🔥>🌿 🌿>💧: advantage ×1.5, disadvantage ×0.7 (both ways) • Each species has a passive, plus an active skill at stage 3 • Team slot 2 at Lv.3, slot 3 at Lv.6 🐾' },
+            { icon: '📖', t: '10. Monster Book & Candies', d: 'Collect 4, 8, 12, 18, 24 forms for rewards • Release spare monsters for 🍬 power candies (each fills about a third of the level bar).' },
             { icon: '🗺️', t: '11. Three Realms', d: 'Lower Primary → Upper Primary → Lower Secondary • Beat both bosses of a realm to open the next • Camps heal you and become your respawn point • Tap 🗺️ Warp to travel fast.' },
             { icon: '💾', t: '8. Autosave', d: 'The game saves after battles, purchases and evolutions. Tap "Continue" next time you open it.' }
           ];
@@ -13138,7 +13505,7 @@
         <div class="rp-actions">
           <button type="button" class="btn-portal-action rp-adapt ${adaptiveOn() ? 'on' : ''}" onclick="toggleAdaptive()">⚖️ ${isTh ? 'ปรับความยากอัตโนมัติ' : 'Auto difficulty'}: <b>${adaptiveOn() ? (isTh ? 'เปิด' : 'ON') : (isTh ? 'ปิด' : 'OFF')}</b></button>
           <button type="button" class="btn-portal-action" onclick="copyReport()">📋 ${isTh ? 'คัดลอกสรุป' : 'Copy summary'}</button>
-          <button type="button" class="btn-portal-action" onclick="printReport()">🖨️ ${isTh ? 'พิมพ์ / PDF' : 'Print / PDF'}</button>
+          <button type="button" class="btn-portal-action rp-print" onclick="printReport()">🖨️ ${isTh ? 'พิมพ์ / PDF' : 'Print / PDF'}</button>
           <button type="button" class="btn-portal-action" onclick="openSaveBox()">💾 ${isTh ? 'สำรอง / กู้เซฟ' : 'Backup / restore'}</button>
           <button type="button" class="btn-portal-action" onclick="closeReport(); openDaily()" ${dailyInfo().done ? 'disabled' : ''}>📅 ${isTh ? (dailyInfo().done ? 'อุ่นเครื่องวันนี้แล้ว' : 'อุ่นเครื่องประจำวัน') : (dailyInfo().done ? 'Warm-up done today' : 'Daily warm-up')}</button>
         </div>`;
@@ -13470,6 +13837,10 @@
     function saveFileName() { const d = new Date(); return `Mathamon_save_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.json`; }
     function saveDownload() {
       const d = currentSaveData(); if (!d) return;
+      if (IS_ANDROID_APP) {
+        try { androidSaveFile(saveFileName(), JSON.stringify(d), 'application/json'); renderSaveBox(state.lang === 'th' ? '✅ บันทึกไฟล์แล้ว • อยู่ในโฟลเดอร์ Download ของเครื่อง' : '✅ Saved to the Download folder'); return; }
+        catch (e) { saveCopyCode(); return; }
+      }
       try {
         const blob = new Blob([JSON.stringify(d)], { type: 'application/json' });
         const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = saveFileName();
@@ -13613,10 +13984,11 @@
     function grantCharm(id, why) {
       if (!CHARMS[id]) return;
       state.charms = state.charms || {}; state.charms[id] = (state.charms[id] || 0) + 1;
+      maybeTip('charm');
       const c = CHARMS[id], isTh = state.lang === 'th';
       setTimeout(() => showLevelUpBannerCustom(isTh ? `🎒 ได้ของติดตัว: ${c.icon} ${c.th}` : `🎒 New charm: ${c.icon} ${c.en}`, (isTh ? c.dTh : c.dEn) + (isTh ? ' • ใส่ให้คู่หูที่ชั้นหนังสือ' : ' • equip it on the Bookshelf')), why === 'boss' ? 3200 : 1800);
     }
-    function inkCap() { return heldCharm() === 'charm_ink' ? 3 : 2; }
+    function inkCap() { return heldCharm() === 'charm_ink' ? 2 : 1; }
     function openCharmPicker(uid) {
       soundCtrl.playSfx('tap');
       state.charmPick = uid;
@@ -13776,16 +14148,16 @@
       const next = alive[0];
       if (!next) return false;
       const isTh = state.lang === 'th', a = getMonsterStageData(front), b2 = getMonsterStageData(next);
+      updateHudUI();
+      showStageFeedback(isTh ? `😵 ${a.nameTh} สลบ!` : `😵 ${a.nameEn} fainted!`);
+      const comp = document.getElementById('battleCompanionSlot');
       if (alive.length > 1) {
-        updateHudUI();
-        showStageFeedback(isTh ? `😵 ${a.nameTh} สลบ! เลือกตัวที่จะออกไปสู้` : `😵 ${a.nameEn} fainted! Choose who goes next`);
-        openSwitchPicker('faint');
+        comp?.classList.add('mon-ko');
+        state.battle.animLock = true;
+        setTimeout(() => { state.battle.animLock = false; openSwitchPicker('faint'); }, 700);
         return true;
       }
-      swapFront(next.uid);
-      renderHeroChibi(); updateHudUI(); updateTeamSwitchBtn();
-      triggerOneShotClass('battleCompanionSlot', 'mon-swap-in');
-      showStageFeedback(isTh ? `😵 ${a.nameTh} สลบ! 🔄 ${b2.nameTh} ออกมาสู้ต่อ!` : `😵 ${a.nameEn} fainted! 🔄 ${b2.nameEn} jumps in!`);
+      playSwitchFx(next.uid, { fainted: true });
       return true;
     }
     function teamSwitch() {
@@ -13808,13 +14180,13 @@
     function renderSwitchPicker() {
       const box = document.getElementById('switchBody'); if (!box) return;
       const isTh = state.lang === 'th', b = state.battle, faint = state.switchPick === 'faint';
-      const hasEl = b && !b.isBoss && b.roamer == null && b.towerArt == null;
+      const hasEl = !!battleFoeSpecies(), foe = battleFoeSpecies();
       box.innerHTML = `<div class="sw-note">${faint ? (isTh ? 'มอนตัวหน้าสลบ • เลือกตัวที่จะออกไปสู้ต่อ' : 'Your front monster fainted • pick who goes next')
           : (isTh ? 'เลือกตัวที่จะออกไปสู้ • ศัตรูจะได้ตีฟรี 1 ที' : 'Pick who goes out • the enemy gets one free hit')}</div>` +
         getTeam().map(m => {
           const st = getMonsterStageData(m), el = ELEMENT_INFO[SPECIES_ELEMENT[m.speciesId]] || { icon: '' };
           const hp = monHp(m), mx = monMaxHp(m), front = m.uid === state.activeMonsterUid, ko = hp <= 0;
-          const adv = hasEl ? elementMultiplier(m.speciesId, b.speciesId) : 1, risk = hasEl ? elementMultiplier(b.speciesId, m.speciesId) : 1;
+          const adv = hasEl ? elementMultiplier(m.speciesId, foe) : 1, risk = hasEl ? elementMultiplier(foe, m.speciesId) : 1;
           const tag = !hasEl ? '' : (adv > 1 ? `<b class="sw-adv up">▲ ${isTh ? 'ได้เปรียบ' : 'strong'}</b>` : (risk > 1 ? `<b class="sw-adv down">▼ ${isTh ? 'เสียเปรียบ' : 'weak'}</b>` : `<b class="sw-adv eq">= ${isTh ? 'เท่ากัน' : 'even'}</b>`));
           return `<button type="button" class="sw-row ${ko ? 'ko' : ''} ${front ? 'front' : ''}" ${ko || front ? 'disabled' : ''} onclick="pickSwitch('${m.uid}')">
             <span class="sw-art ${m.shiny ? 'shiny-mon' : ''}">${buildMonsterStageSvg(m.speciesId, m.stage, '')}</span>
@@ -13829,22 +14201,10 @@
       const mon = state.monsters.find(m => m.uid === uid); if (!mon || monHp(mon) <= 0) return;
       const faint = state.switchPick === 'faint', isTh = state.lang === 'th';
       state.switchPick = null; document.getElementById('switchOverlay')?.classList.remove('open');
-      const next = mon;
-      swapFront(next.uid);
-      if (faint) {
-        soundCtrl.playSfx('tap');
-        renderHeroChibi(); updateHudUI(); updateTeamSwitchBtn();
-        triggerOneShotClass('battleCompanionSlot', 'mon-swap-in');
-        const st = getMonsterStageData(next);
-        showStageFeedback(isTh ? `🔄 ${st.nameTh} ออกมาสู้ต่อ!` : `🔄 ${st.nameEn} jumps in!`);
-        return;
-      }
+      document.getElementById('battleCompanionSlot')?.classList.remove('mon-ko');
       soundCtrl.playSfx('tap');
-      state.bossTimer = Math.min(state.bossTimer, 1);   // the enemy gets a free hit while we switch
-      renderHeroChibi(); updateHudUI(); updateTeamSwitchBtn();
-      triggerOneShotClass('battleCompanionSlot', 'mon-swap-in');
-      const st = getMonsterStageData(next), em = elementMultiplier(next.speciesId, state.battle.speciesId);
-      showStageFeedback((isTh ? `🔄 ${st.nameTh} ออกสู้! ศัตรูได้จังหวะตี 1 ที` : `🔄 ${st.nameEn} steps in! The enemy gets a free hit`) + (em > 1 ? ' • ▲' : em < 1 ? ' • ▼' : ''));
+      playSwitchFx(mon.uid, faint ? { fainted: true } : { freeHit: true });
+      if (!faint) showStageFeedback(isTh ? '🔄 สลับตัว! ศัตรูได้จังหวะตี 1 ที' : '🔄 Switching! The enemy gets a free hit');
     }
     function updateTeamSwitchBtn() {
       const b = document.getElementById('btnTeamSwitch'); if (!b) return;
@@ -13864,11 +14224,11 @@
     }
     // element hint when a wild battle starts
     function elementHint() {
-      const b = state.battle; if (!b || b.isBoss || b.roamer != null || b.towerArt != null) return;
-      const enemyEl = SPECIES_ELEMENT[b.speciesId], ei = ELEMENT_INFO[enemyEl]; if (!ei) return;
+      const b = state.battle, foe = battleFoeSpecies(); if (!b || !foe) return;
+      const enemyEl = SPECIES_ELEMENT[foe], ei = ELEMENT_INFO[enemyEl]; if (!ei) return;
       const isTh = state.lang === 'th', front = getActiveMonster(), team = getTeam();
-      const fm = front ? elementMultiplier(front.speciesId, b.speciesId) : 1, hurt = front ? elementMultiplier(b.speciesId, front.speciesId) : 1;
-      const good = team.find(m => elementMultiplier(m.speciesId, b.speciesId) > 1);
+      const fm = front ? elementMultiplier(front.speciesId, foe) : 1, hurt = front ? elementMultiplier(foe, front.speciesId) : 1;
+      const good = team.find(m => elementMultiplier(m.speciesId, foe) > 1);
       let msg = '';
       if (fm > 1) msg = isTh ? `▲ ได้เปรียบธาตุ! ตีแรง ×1.5` : `▲ Element advantage! ×1.5 damage`;
       else if (hurt > 1 && good) msg = isTh ? `⚠️ ศัตรู${ei.icon}ตีเราแรง • กด 🔄 ส่ง${ELEMENT_INFO[SPECIES_ELEMENT[good.speciesId]].icon}ออกไปดีกว่า` : `⚠️ ${ei.icon} hits you hard • switch to ${ELEMENT_INFO[SPECIES_ELEMENT[good.speciesId]].icon}`;
@@ -13881,12 +14241,921 @@
       }
     }
 
+    // ================= 🔄 SWITCH / FAINT EFFECTS (p58) =================
+    function playSwitchFx(newUid, opts = {}) {
+      const isTh = state.lang === 'th';
+      const comp = document.getElementById('battleCompanionSlot');
+      const lite = fxLite();
+      state.battle.animLock = true;
+      battleVfx.recallFx(lite);
+      comp?.classList.add(opts.fainted ? 'mon-faint-out' : 'mon-recall');
+      setTimeout(() => {
+        comp?.classList.remove('mon-recall', 'mon-faint-out');
+        swapFront(newUid);
+        renderHeroChibi(); updateHudUI(); updateTeamSwitchBtn();
+        const mon = getActiveMonster(), st = getMonsterStageData(mon);
+        battleVfx.summonFx(CAPTURE_GLOW[SPECIES_ELEMENT[mon.speciesId]] || '#C084FC', lite);
+        triggerOneShotClass('battleCompanionSlot', 'mon-summon');
+        soundCtrl.playSfx('spell');
+        const foe = battleFoeSpecies(), hasEl = !!foe;
+        const adv = hasEl ? elementMultiplier(mon.speciesId, foe) : 1, risk = hasEl ? elementMultiplier(foe, mon.speciesId) : 1;
+        const tag = adv > 1 ? `<b class="sb-up">▲ ${isTh ? 'ได้เปรียบ' : 'strong'}</b>` : (risk > 1 ? `<b class="sb-down">▼ ${isTh ? 'เสียเปรียบ' : 'weak'}</b>` : '');
+        const banner = document.getElementById('swapBanner');
+        if (banner) {
+          banner.innerHTML = `${isTh ? 'ไปเลย!' : 'Go!'} <span>${isTh ? st.nameTh : st.nameEn}!</span> ${tag}`;
+          banner.classList.remove('show'); void banner.offsetWidth; banner.classList.add('show');
+          clearTimeout(playSwitchFx._t); playSwitchFx._t = setTimeout(() => banner.classList.remove('show'), 1500);
+        }
+      }, opts.fainted ? 520 : 380);
+      setTimeout(() => {
+        state.battle.animLock = false;
+        if (opts.freeHit) state.bossTimer = Math.min(state.bossTimer, 1);
+        if (opts.after) opts.after();
+      }, opts.fainted ? 1250 : 1150);
+    }
+
+    // ================= 🎓 FIRST-TIME TIPS FOR THE NEW SYSTEMS (p60) — shown once each, in the lesson card =================
+    const FEATURE_TIPS = {
+      ink: { icon: '📘', th: 'จับมอนด้วยหนังสือเลขเวท', en: 'Catch with the Spell Book',
+        sTh: ['กด 📘 จับมอน แล้วต่อการ์ดให้ได้เป้าหมาย ยิ่งใกล้เป้า ยิ่งมีโอกาสติด', 'ใช้หมึก ✒️: ร่าง 1 = 1 หยด • ร่าง 2 = 2 หยด • ร่าง 3 = 3 หยด (มอน ✨ +1)', 'ได้หมึกจากการคิดเลขเป๊ะ 🎯 (1 หยดต่อการต่อสู้) ร้านค้า และเควส'],
+        sEn: ['Tap 📘 Catch, then build the target number — the closer, the better the chance', 'Costs ✒️ ink: stage 1 = 1 drop • stage 2 = 2 • stage 3 = 3 (✨ shiny +1)', 'Get ink from exact equations 🎯 (1 per battle), the shop and quests'] },
+      book: { icon: '📚', th: 'ชั้นหนังสือมอน', en: 'The Monster Bookshelf',
+        sTh: ['มอนแต่ละชนิดมีหนังสือของตัวเอง 1 เล่ม 6 หน้า (1 หน้า = 1 ตัว)', 'เล่มเต็ม → ⚗️ รวมร่าง หรือ 🍃 ปล่อย เพื่อได้หน้าว่างคืน', 'บันทึกครบ 2 ร่าง = ปกเงิน +3% • ครบ 3 ร่าง = ปกทอง +6%'],
+        sEn: ['Each species has its own 6-page book (1 page = 1 monster)', 'Book full → ⚗️ fuse or 🍃 release to free a page', '2 forms recorded = silver cover +3% • 3 forms = gold cover +6%'] },
+      team: { icon: '🐾', th: 'ทีมมอน 3 ตัว', en: 'Your Team of 3',
+        sTh: ['ศัตรูตีมอนตัวหน้า ตัวละครเราไม่เสียเลือด', 'จัดทีมที่ชั้นหนังสือ: ➕ เข้าทีม (ช่อง 2 ปลดที่ Lv.3 • ช่อง 3 ที่ Lv.6)', 'ในการต่อสู้กด 🔄 เลือกตัวที่จะออก (ศัตรูได้ตีฟรี 1 ที) • ตัวไหนสลบ เลือกตัวถัดไปได้', 'ฟื้นเลือดทั้งทีมที่น้ำพุ ค่ายพัก หรือยืนในเขตปลอดภัย 🛡️'],
+        sEn: ['Enemies hit your front monster — you, the trainer, take no damage', 'Build the team on the Bookshelf: ➕ Join team (slot 2 at Lv.3 • slot 3 at Lv.6)', 'In battle tap 🔄 to choose who goes out (the enemy gets a free hit) • pick the next one when someone faints', 'Heal the whole team at the fountain, camps or inside safe zones 🛡️'] },
+      element: { icon: '🔥', th: 'ธาตุชนะ-แพ้', en: 'Elements',
+        sTh: ['💧ชนะ🔥 • 🔥ชนะ🌿 • 🌿ชนะ💧 • ✨ไม่ชนะไม่แพ้ใคร', 'ได้เปรียบ ตีแรง ×1.5 • เสียเปรียบ ตีเบา ×0.7 — ศัตรูตีเราก็คิดแบบนี้!', 'บอสและอสูรพเนจรก็มีธาตุ ดูไอคอนข้างชื่อ แล้วจัดทีมให้มีหลายธาตุนะ'],
+        sEn: ['💧 beats 🔥 • 🔥 beats 🌿 • 🌿 beats 💧 • ✨ is neutral', 'Advantage ×1.5 damage • disadvantage ×0.7 — enemies follow the same rule!', 'Bosses and roaming fiends have elements too — check the icon and bring a mixed team'] },
+      charm: { icon: '🎒', th: 'ของติดตัว', en: 'Charms',
+        sTh: ['ใส่ของติดตัวให้มอนที่ชั้นหนังสือ (ปุ่ม 🎒)', 'ทำงานตอนมอนตัวนั้นเป็นตัวหน้า', 'ได้จากชนะบอสครั้งแรก อสูรพเนจร หรือร้านค้า'],
+        sEn: ['Give charms to monsters on the Bookshelf (🎒 button)', 'A charm works while that monster is at the front', 'Get them from first boss wins, roaming fiends or the shop'] },
+      village: { icon: '🏘️', th: 'ในหมู่บ้านมีอะไรบ้าง', en: 'What\'s in the village',
+        sTh: ['🍭 ร้านขนมคิดเงิน (หน้าแผงขายของ): ทอนเงินให้ถูก ได้เหรียญ', '📅 อุ่นเครื่องคิดเลข 5 ข้อทุกวัน ได้หมึกและรางวัล ยิ่งเล่นต่อเนื่องยิ่งได้มาก', '💾 สำรองเซฟได้ที่หน้าแรกของเกม'],
+        sEn: ['🍭 Candy shop (by the stall): give the right change, earn coins', '📅 A 5-question warm-up every day: ink and rewards, more for streaks', '💾 Back up your save from the title screen'] },
+      shiny: { icon: '✨', th: 'มอนสีพิเศษ!', en: 'A Shiny Monster!',
+        sTh: ['เจอยากมาก ประมาณ 1 ใน 60 ตัว', 'จับใช้หมึกเพิ่ม 1 หยด และจะได้หน้าทองในหนังสือ'],
+        sEn: ['Very rare — about 1 in 60', 'Catching it costs 1 extra ink and gives a gold page in its book'] }
+    };
+    const tipQueue = [];
+    function maybeTip(id) {
+      if (TEST_NO_LESSONS || !FEATURE_TIPS[id]) return;
+      state.seenTips = state.seenTips || {};
+      if (state.seenTips[id] || tipQueue.includes(id)) return;
+      tipQueue.push(id);
+    }
+    function openTip(id) {
+      const L = FEATURE_TIPS[id], isTh = state.lang === 'th';
+      state.seenTips[id] = true;
+      setTxt('lessonTitle', `${L.icon} ${isTh ? L.th : L.en}`);
+      document.getElementById('lessonBody').innerHTML = (isTh ? L.sTh : L.sEn).map((t, i) => `<div class="lesson-step"><b>${i + 1}.</b> ${t}</div>`).join('');
+      document.getElementById('modalLesson').classList.add('open');
+      if (state.world) { state.world.keys = { up: false, down: false, left: false, right: false }; state.world.targetX = null; state.world.targetY = null; }
+      try { resetJoystick(); } catch (e) {}
+      saveGame();
+    }
+    setInterval(() => {
+      if (!tipQueue.length || !gameStarted) return;
+      if (state.currentView !== 'viewWorld' && state.currentView !== 'viewBattle') return;
+      if (isAnyOverlayBusy()) return;
+      if (state.currentView === 'viewBattle' && state.battle && (state.battle.isCatchingAnim || state.battle.animLock || state.battleOver)) return;
+      const i = tipQueue.findIndex(id => id !== 'village' || state.currentView === 'viewWorld');
+      if (i < 0) return;
+      openTip(tipQueue.splice(i, 1)[0]);
+    }, 600);
+    function tipsAtBattleStart() {
+      const b = state.battle; if (!b) return;
+      const wild = !b.isBoss && b.roamer == null && b.towerArt == null;
+      if (wild && (state.seenTutorial || {}).deal) maybeTip('ink');
+      if (b.shiny) maybeTip('shiny');
+      if (getTeam().length >= 2) maybeTip('team');
+      if (battleFoeSpecies() && (getTeam().length >= 2 || state.playerLevel >= 3)) maybeTip('element');
+    }
+
+    // ================= 🎵 PROCEDURAL MUSIC PER ZONE / BATTLE / BOSS (p62) — WebAudio, no files =================
+    const MUSIC_THEMES = {
+      village: { bpm: 92, root: 60, scale: [0, 2, 4, 7, 9], chords: [0, 5, 3, 4], lead: 'triangle', pad: 'sine', drums: 0, density: 0.55, seed: 11 },
+      meadow: { bpm: 104, root: 62, scale: [0, 2, 4, 7, 9], chords: [0, 3, 4, 0], lead: 'square', pad: 'triangle', drums: 1, density: 0.6, seed: 23 },
+      crystal: { bpm: 84, root: 64, scale: [0, 2, 4, 6, 7, 11], chords: [0, 4, 5, 3], lead: 'sine', pad: 'triangle', drums: 0, density: 0.45, seed: 37, bell: 1 },
+      ember: { bpm: 112, root: 57, scale: [0, 2, 3, 5, 7, 8, 10], chords: [0, 5, 6, 4], lead: 'square', pad: 'sawtooth', drums: 1, density: 0.6, seed: 41 },
+      harbor: { bpm: 96, root: 65, scale: [0, 2, 4, 5, 7, 9, 10], chords: [0, 3, 6, 4], lead: 'triangle', pad: 'sine', drums: 1, density: 0.5, seed: 53 },
+      ruins: { bpm: 78, root: 55, scale: [0, 1, 3, 5, 7, 8, 10], chords: [0, 5, 1, 4], lead: 'sine', pad: 'sawtooth', drums: 0, density: 0.4, seed: 67 },
+      peaks: { bpm: 88, root: 59, scale: [0, 2, 3, 5, 7, 9, 10], chords: [0, 3, 4, 6], lead: 'triangle', pad: 'sine', drums: 0, density: 0.5, seed: 71, bell: 1 },
+      battle: { bpm: 138, root: 62, scale: [0, 2, 3, 5, 7, 9, 10], chords: [0, 6, 5, 4], lead: 'square', pad: 'sawtooth', drums: 2, density: 0.7, seed: 83 },
+      boss: { bpm: 150, root: 57, scale: [0, 1, 3, 5, 7, 8, 10], chords: [0, 5, 6, 4], lead: 'sawtooth', pad: 'sawtooth', drums: 3, density: 0.75, seed: 97 }
+    };
+    const ZONE_MUSIC = { village: 'village', meadow: 'meadow', grove: 'meadow', crystal: 'crystal', boss: 'ruins', ember: 'ember', fracvalley: 'ember', harbor: 'harbor', ruins: 'ruins', power: 'peaks', root: 'ruins', summit: 'peaks' };
+    const music = {
+      theme: null, timer: null, step: 0, nextT: 0, out: null, mel: null,
+      rng(seed) { let x = seed * 9301 + 49297; return () => { x = (x * 9301 + 49297) % 233280; return x / 233280; }; },
+      build(th) {   // a 4-bar melody, the same every loop (8th notes)
+        const r = this.rng(th.seed), n = th.scale.length, mel = [];
+        let idx = Math.floor(n / 2);
+        for (let i = 0; i < 32; i++) {
+          if (r() > th.density && i % 4 !== 0) { mel.push(null); continue; }
+          idx = Math.max(0, Math.min(n * 2 - 1, idx + Math.round((r() - 0.5) * 3.2)));
+          mel.push(th.scale[idx % n] + 12 * Math.floor(idx / n));
+        }
+        return mel;
+      },
+      start(name) {
+        const sc = soundCtrl; if (!sc.ctx || soundMode !== 'all') return;
+        if (this.theme === name && this.timer) return;
+        const ctx = sc.ctx;
+        if (this.out) { const old = this.out; old.gain.setTargetAtTime(0, ctx.currentTime, 0.25); setTimeout(() => { try { old.disconnect(); } catch (e) {} }, 1200); }
+        this.out = ctx.createGain(); this.out.gain.value = 0; this.out.connect(ctx.destination);
+        this.out.gain.setTargetAtTime(0.055, ctx.currentTime + 0.1, 0.5);
+        this.theme = name; this.th = MUSIC_THEMES[name]; this.mel = this.build(this.th); this.step = 0; this.nextT = ctx.currentTime + 0.12;
+        if (!this.timer) this.timer = setInterval(() => this.tick(), 60);
+      },
+      stop() {
+        if (this.timer) { clearInterval(this.timer); this.timer = null; }
+        const sc = soundCtrl;
+        if (this.out && sc.ctx) { const old = this.out; old.gain.setTargetAtTime(0, sc.ctx.currentTime, 0.2); setTimeout(() => { try { old.disconnect(); } catch (e) {} }, 900); }
+        this.out = null; this.theme = null;
+      },
+      note(midi, t, dur, wave, vol, cutoff) {
+        const ctx = soundCtrl.ctx, o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = wave; o.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        if (cutoff) { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = cutoff; o.connect(f); f.connect(g); } else o.connect(g);
+        g.connect(this.out); o.start(t); o.stop(t + dur + 0.05);
+      },
+      hit(t, kind) {
+        const ctx = soundCtrl.ctx, g = ctx.createGain(); g.connect(this.out);
+        if (kind === 'kick') {
+          const o = ctx.createOscillator(); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.12);
+          g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.16); o.connect(g); o.start(t); o.stop(t + 0.18);
+        } else {
+          if (!this.noise) { const len = ctx.sampleRate * 0.3; this.noise = ctx.createBuffer(1, len, ctx.sampleRate); const d = this.noise.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; }
+          const src = ctx.createBufferSource(); src.buffer = this.noise; const f = ctx.createBiquadFilter();
+          f.type = kind === 'hat' ? 'highpass' : 'bandpass'; f.frequency.value = kind === 'hat' ? 7000 : 1800;
+          const v = kind === 'hat' ? 0.18 : 0.45, d = kind === 'hat' ? 0.04 : 0.12;
+          g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+          src.connect(f); f.connect(g); src.start(t); src.stop(t + d + 0.02);
+        }
+      },
+      tick() {
+        const ctx = soundCtrl.ctx; if (!ctx || !this.out || !this.th) return;
+        const th = this.th, s16 = 60 / th.bpm / 4;
+        while (this.nextT < ctx.currentTime + 0.25) {
+          const st = this.step % 64, bar = Math.floor(st / 16), inBar = st % 16, t = this.nextT;
+          const chordRoot = th.root + th.scale[th.chords[bar] % th.scale.length];
+          if (inBar === 0) {   // pad chord for the bar
+            [0, 2, 4].forEach(k => { const deg = (th.chords[bar] + k) % th.scale.length, oct = th.chords[bar] + k >= th.scale.length ? 12 : 0;
+              this.note(th.root + th.scale[deg] + oct - 12, t, s16 * 16 * 0.95, th.pad, 0.07, 900); });
+          }
+          if (inBar % 8 === 0 || (th.drums >= 2 && inBar % 4 === 2 && inBar !== 2)) this.note(chordRoot - 24, t, s16 * 3.5, 'triangle', 0.32, 600);
+          if (inBar % 2 === 0) {
+            const m = this.mel[st / 2];
+            if (m != null) this.note(th.root + m + 12, t, s16 * (th.bell ? 3 : 1.8), th.lead, th.lead === 'sine' ? 0.16 : 0.07, th.lead === 'sine' ? 0 : 2600);
+            if (m != null && th.bell) this.note(th.root + m + 24, t + 0.01, s16 * 4, 'sine', 0.035);
+          }
+          if (th.drums) {
+            if (inBar % 8 === 0 || (th.drums >= 3 && inBar % 4 === 0)) this.hit(t, 'kick');
+            if (th.drums >= 2 && (inBar === 4 || inBar === 12)) this.hit(t, 'snare');
+            if (inBar % 2 === 0) this.hit(t, 'hat');
+          }
+          this.nextT += s16; this.step++;
+        }
+      }
+    };
+    let soundMode = (() => { try { return localStorage.getItem('mathamon_sound') || 'off'; } catch (e) { return 'off'; } })();
+    function wantedMusic() {
+      if (typeof pvp !== 'undefined' && pvp && pvp.view === 'battle') return 'boss';
+      if (state.currentView === 'viewBattle' && state.battle) return state.battle.isBoss || state.battle.roamer != null || state.battle.towerArt != null ? 'boss' : 'battle';
+      if (state.currentView === 'viewWorld' && state.world) return ZONE_MUSIC[zoneAt(state.world.px, state.world.py)] || 'village';
+      if (state.currentView === 'viewBossRoom') return 'ruins';
+      return 'village';
+    }
+    setInterval(() => {
+      if (soundMode !== 'all' || !soundCtrl.ctx || document.hidden) { if (music.timer) music.stop(); return; }
+      const want = wantedMusic();
+      if (want !== music.theme) music.start(want);
+    }, 700);
+    document.addEventListener('visibilitychange', () => { try { if (!soundCtrl.ctx) return; if (document.hidden) soundCtrl.ctx.suspend(); else if (soundMode !== 'off') soundCtrl.ctx.resume(); } catch (e) {} });
+    function applySoundMode() {
+      soundCtrl.isMuted = soundMode === 'off';
+      const t = document.getElementById('soundBtnText');
+      if (t) t.textContent = soundMode === 'all' ? '🔊' : (soundMode === 'sfx' ? '🔈' : '🔇');
+      document.getElementById('soundToggleBtn')?.classList.toggle('sound-on', soundMode !== 'off');
+      if (soundMode !== 'all') music.stop();
+    }
+
+    // ================= p63 — Android app hooks (KruBoy APK WebView) =================
+    const IS_ANDROID_APP = !!(window.Android && typeof window.Android.toast === 'function');
+    window._appAway = false;
+    function appWake() {
+      if (!window._appAway) return;
+      window._appAway = false;
+      try { if (soundCtrl.ctx && soundMode !== 'off') soundCtrl.ctx.resume(); } catch (e) {}
+    }
+    document.addEventListener('pointerdown', appWake, { capture: true });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) appWake(); });
+    window.onAndroidPause = () => {
+      window._appAway = true;
+      try { if (gameStarted) saveGame(); } catch (e) {}
+      try { music.stop(); } catch (e) {}
+      try { if (soundCtrl.ctx) soundCtrl.ctx.suspend(); } catch (e) {}
+    };
+    // Back button: close the top-most open panel; on the plain map, press twice to leave.
+    let _backArmedAt = 0;
+    function androidCloseTop() {
+      const cands = [...document.querySelectorAll('.open[id]')].filter(el =>
+        (/Overlay$/.test(el.id) || /^modal[A-Z]/.test(el.id)) && el.id !== 'cutsceneOverlay');
+      if (!cands.length) return false;
+      cands.sort((a, b) => (parseInt(getComputedStyle(b).zIndex) || 0) - (parseInt(getComputedStyle(a).zIndex) || 0));
+      for (const el of cands) {
+        if (el.id === 'bigMapOverlay' && typeof closeBigMap === 'function') { closeBigMap(); return true; }
+        const btn = el.querySelector('.modal-close-btn') || [...el.querySelectorAll('button')].find(b => /^[✖✕×❌]$/.test(b.textContent.trim()));
+        if (btn) { btn.click(); return true; }
+        if (el.getAttribute('onclick')) { el.dispatchEvent(new MouseEvent('click', { bubbles: true })); if (!el.classList.contains('open')) return true; }
+      }
+      return true;   // something blocking is open (daily warm-up, trial…) — just stay in the app
+    }
+    window.onAndroidBack = () => {
+      if (androidCloseTop()) return true;
+      const v = state.currentView;
+      if (v === 'viewBattle' || v === 'viewBossRoom') {
+        try { window.Android.toast(state.lang === 'th' ? 'กำลังต่อสู้อยู่ • ใช้ปุ่มในเกมนะ' : 'In battle • use the in-game buttons'); } catch (e) {}
+        return true;
+      }
+      const now = Date.now();
+      if (now - _backArmedAt < 2200) { try { if (gameStarted) saveGame(); } catch (e) {} return false; }
+      _backArmedAt = now;
+      try { window.Android.toast(state.lang === 'th' ? 'กดย้อนกลับอีกครั้งเพื่อออกจากเกม' : 'Press back again to exit'); } catch (e) {}
+      return true;
+    };
+    // Save file → Download folder via the app bridge (blob downloads do nothing inside WebView)
+    function androidSaveFile(name, text, mime) {
+      const A = window.Android, b64 = btoa(unescape(encodeURIComponent(text)));
+      A.begin(name);
+      for (let i = 0; i < b64.length; i += 60000) A.chunk(name, b64.slice(i, i + 60000));
+      A.finish(name, mime);
+    }
+    if (IS_ANDROID_APP) document.documentElement.classList.add('android-app');
+
+
+    // ================= p66 — ⚔️ online 1v1 duel (PeerJS, host-authoritative) =================
+    // Room host deals cards / targets, checks every equation and owns HP; the guest only sends picks.
+    const PVP_VER = 3, PVP_PREFIX = 'mthm-v3-', PVP_HP = 100, PVP_ROUND_MS = 45000, PVP_SWITCH_LOCK = 3000, PVP_DAILY_REWARDS = 5;
+    const PVP_CODE_CH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    const PVP_LIBS = ['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js', 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'];
+    const PVP_ICE = [
+      { urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' },
+      { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
+      { urls: 'turn:openrelay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' },
+      { urls: 'turn:openrelay.metered.ca:443?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' }
+    ];
+    const PVP_NICK_A = [['นินจา', 'Ninja'], ['อัศวิน', 'Knight'], ['พ่อมด', 'Wizard'], ['นักบิน', 'Pilot'], ['โจรสลัด', 'Pirate'], ['นักสืบ', 'Detective'], ['นักบินอวกาศ', 'Astronaut'], ['ซามูไร', 'Samurai'], ['นักวิทย์', 'Scientist'], ['ราชา', 'King']];
+    const PVP_NICK_B = [['ส้ม', 'Orange', '🍊'], ['ฟ้า', 'Sky', '🌤️'], ['สายฟ้า', 'Thunder', '⚡'], ['ดาว', 'Star', '⭐'], ['มังกร', 'Dragon', '🐉'], ['แมว', 'Cat', '🐱'], ['จิ้งจอก', 'Fox', '🦊'], ['แพนด้า', 'Panda', '🐼'], ['จรวด', 'Rocket', '🚀'], ['ไดโน', 'Dino', '🦖']];
+    const PVP_MODES = {
+      primary: { th: 'ประถม', en: 'Primary', sub: '+ − × ÷', ops: ['+', '-', '×', '÷'], card: [1, 10], tgt: [5, 100] },
+      secondary: { th: 'มัธยม', en: 'Secondary', sub: '+ − × ÷ ^ √', ops: ['+', '-', '×', '÷', '^', '√'], card: [1, 12], tgt: [5, 200], adv: true }
+    };
+    const pvpIsSq = n => n > 1 && Number.isInteger(Math.sqrt(n));
+    const PVP_EMOTES = ['👍', '😮', '🎉', '😅', '🔥'];
+    let pvp = null;   // live session: { role, peer, conn, code, mode, view, M (host match), S (last snapshot), sel, ... }
+    const pvT = (th, en) => state.lang === 'th' ? th : en;
+
+    function pvpStats() {
+      if (!state.pvp || typeof state.pvp !== 'object') state.pvp = { nick: null, wins: 0, losses: 0, day: '', rewards: 0 };
+      const p = state.pvp;
+      if (!Array.isArray(p.nick)) p.nick = [Math.floor(Math.random() * PVP_NICK_A.length), Math.floor(Math.random() * PVP_NICK_B.length)];
+      return p;
+    }
+    function pvpNickText(n) {
+      const a = PVP_NICK_A[n?.[0]] || PVP_NICK_A[0], b = PVP_NICK_B[n?.[1]] || PVP_NICK_B[0];
+      return state.lang === 'th' ? `${a[0]}${b[0]} ${b[2]}` : `${b[1]} ${a[1]} ${b[2]}`;
+    }
+    function pvpRerollNick() { const p = pvpStats(); p.nick = [Math.floor(Math.random() * PVP_NICK_A.length), Math.floor(Math.random() * PVP_NICK_B.length)]; soundCtrl.playSfx('tap'); pvpRender(); }
+    function pvpMyTeam() { return getTeam().map(m => ({ s: m.speciesId, st: Math.max(1, Math.min(3, m.stage || 1)), sh: !!m.shiny })); }
+    function pvpMonSvg(t) { try { return buildMonsterStageSvg(t.s, t.st, 'pvp-mon-svg'); } catch (e) { return '❓'; } }
+
+    // ---------- math (shared by host check + local preview) ----------
+    function pvpRand(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+    function pvpApply(a, op, b) {
+      if (op === '+') return a + b;
+      if (op === '-') return a - b >= 0 ? a - b : null;
+      if (op === '×') return a * b;
+      if (op === '÷') return b !== 0 && a % b === 0 ? a / b : null;
+      if (op === '^') { if (b < 0 || b > 4) return null; const v = Math.pow(a, b); return v <= 100000 ? v : null; }
+      return null;
+    }
+    // sub = { c: [card indices], o: [ops], r: [√ on that card?] } evaluated left to right → number | null
+    function pvpEval(deal, sub) {
+      if (!deal || !sub || !Array.isArray(sub.c) || !Array.isArray(sub.o)) return null;
+      if (!sub.c.length || sub.o.length !== sub.c.length - 1) return null;
+      if (new Set(sub.c).size !== sub.c.length) return null;
+      if (sub.c.some(i => !Number.isInteger(i) || i < 0 || i >= deal.cards.length)) return null;
+      if (sub.o.some(o => o === '√' || !deal.ops.includes(o))) return null;
+      const r = Array.isArray(sub.r) ? sub.r : [];
+      if (r.some(Boolean) && !deal.ops.includes('√')) return null;
+      const cv = i => { const n = deal.cards[sub.c[i]]; if (!r[i]) return n; return pvpIsSq(n) ? Math.sqrt(n) : null; };
+      let v = cv(0); if (v == null) return null;
+      for (let i = 1; i < sub.c.length; i++) { const b = cv(i); if (b == null) return null; v = pvpApply(v, sub.o[i - 1], b); if (v == null) return null; }
+      return v;
+    }
+    function pvpMakeDeal(modeId) {
+      const M = PVP_MODES[modeId] || PVP_MODES.primary;
+      if (M.adv) return pvpMakeAdvDeal(M);
+      if (Math.random() < 0.35) { const d = pvpBracketDeal(M); if (d) return d; }
+      for (let tries = 0; tries < 500; tries++) {
+        const k = pvpRand(2, 3), used = [pvpRand(M.card[0], M.card[1])];
+        let v = used[0], bad = false;
+        for (let i = 1; i < k; i++) {
+          const op = M.need && i === 1 ? M.need[pvpRand(0, M.need.length - 1)] : M.ops[pvpRand(0, M.ops.length - 1)];
+          let c;
+          if (op === '÷') {
+            const ds = []; for (let d = 2; d <= M.card[1]; d++) if (v % d === 0 && v / d >= 1) ds.push(d);
+            if (!ds.length) { bad = true; break; }
+            c = ds[pvpRand(0, ds.length - 1)];
+          } else c = pvpRand(M.card[0], M.card[1]);
+          const nv = pvpApply(v, op, c);
+          if (nv == null) { bad = true; break; }
+          v = nv; used.push(c);
+        }
+        if (bad || v < M.tgt[0] || v > M.tgt[1]) continue;
+        const cards = used.slice(); while (cards.length < 5) cards.push(pvpRand(M.card[0], M.card[1]));
+        shuffleArray(cards);
+        return { id: Math.random().toString(36).slice(2, 8), cards, target: v, ops: M.ops.slice() };
+      }
+      return { id: 'fb' + Date.now(), cards: [4, 5, 2, 7, 1], target: 9, ops: M.ops.slice() };
+    }
+    // (a ○ b) ○ (c ○ d) — needs merging two pairs first
+    function pvpBracketDeal(M) {
+      const bin = M.ops.filter(o => o !== '^' && o !== '√');
+      for (let t = 0; t < 300; t++) {
+        const c = [0, 0, 0, 0].map(() => pvpRand(M.card[0], M.card[1]));
+        const x = pvpApply(c[0], bin[pvpRand(0, bin.length - 1)], c[1]), y = pvpApply(c[2], bin[pvpRand(0, bin.length - 1)], c[3]);
+        if (x == null || y == null || x < 2 || y < 2) continue;
+        const v = pvpApply(x, ['×', '+', '-', '×'][pvpRand(0, 3)], y);
+        if (v == null || v < M.tgt[0] || v > M.tgt[1]) continue;
+        const cards = c.concat([pvpRand(M.card[0], M.card[1])]); shuffleArray(cards);
+        return { id: Math.random().toString(36).slice(2, 8), cards, target: v, ops: M.ops.slice() };
+      }
+      return null;
+    }
+    // √(a + b) ○ c — root of a merged card
+    function pvpRootSumDeal(M) {
+      for (let t = 0; t < 300; t++) {
+        const r = pvpRand(2, 7), sq = r * r, a = pvpRand(1, Math.min(M.card[1], sq - 1)), b = sq - a;
+        if (b < 1 || b > M.card[1] || pvpIsSq(a) && pvpIsSq(b)) continue;
+        const c = pvpRand(M.card[0], M.card[1]), op = ['+', '×', '-'][pvpRand(0, 2)], v = pvpApply(r, op, c);
+        if (v == null || v < M.tgt[0] || v > M.tgt[1]) continue;
+        const cards = [a, b, c, pvpRand(M.card[0], M.card[1]), pvpRand(M.card[0], M.card[1])]; shuffleArray(cards);
+        return { id: Math.random().toString(36).slice(2, 8), cards, target: v, ops: M.ops.slice() };
+      }
+      return null;
+    }
+    function pvpMakeAdvDeal(M) {
+      if (Math.random() < 0.3) { const d = pvpRootSumDeal(M); if (d) return d; }
+      const bin = ['+', '-', '×', '÷'];
+      for (let tries = 0; tries < 800; tries++) {
+        const k = pvpRand(2, 3), cards = [];
+        const useRoot = Math.random() < 0.5, rootAt = useRoot ? pvpRand(0, k - 1) : -1, powAt = useRoot ? -1 : pvpRand(1, k - 1);
+        let v = null, bad = false;
+        for (let i = 0; i < k; i++) {
+          let card, val;
+          if (i === rootAt) { val = pvpRand(2, 10); card = val * val; }
+          else if (i === powAt) { card = val = pvpRand(2, 3); }
+          else card = val = pvpRand(M.card[0], M.card[1]);
+          if (i === 0) { v = val; cards.push(card); continue; }
+          let op;
+          if (i === powAt) { if (v > 12 || v < 2) { bad = true; break; } op = '^'; }
+          else {
+            op = bin[pvpRand(0, bin.length - 1)];
+            if (op === '÷' && !(val > 1 && v % val === 0)) op = Math.random() < 0.5 ? '+' : '×';
+          }
+          const nv = pvpApply(v, op, val);
+          if (nv == null) { bad = true; break; }
+          v = nv; cards.push(card);
+        }
+        if (bad || v < M.tgt[0] || v > M.tgt[1]) continue;
+        while (cards.length < 5) cards.push(Math.random() < 0.25 ? pvpRand(2, 9) ** 2 : pvpRand(M.card[0], M.card[1]));
+        shuffleArray(cards);
+        return { id: Math.random().toString(36).slice(2, 8), cards, target: v, ops: M.ops.slice() };
+      }
+      return { id: 'fb' + Date.now(), cards: [3, 2, 16, 5, 7], target: 13, ops: M.ops.slice() };   // 3^2 + √16
+    }
+
+    // ---------- networking ----------
+    function pvpLoadLib() {
+      if (window.Peer) return Promise.resolve();
+      if (pvpLoadLib._p) return pvpLoadLib._p;
+      pvpLoadLib._p = new Promise((res, rej) => {
+        let i = 0;
+        const next = () => {
+          if (i >= PVP_LIBS.length) { pvpLoadLib._p = null; rej(new Error('lib')); return; }
+          const s = document.createElement('script'); s.src = PVP_LIBS[i++]; s.async = true;
+          const to = setTimeout(() => { s.remove(); next(); }, 9000);
+          s.onload = () => { clearTimeout(to); window.Peer ? res() : next(); };
+          s.onerror = () => { clearTimeout(to); s.remove(); next(); };
+          document.head.appendChild(s);
+        };
+        next();
+      });
+      return pvpLoadLib._p;
+    }
+    function pvpNewCode() { let c = ''; for (let i = 0; i < 4; i++) c += PVP_CODE_CH[Math.floor(Math.random() * PVP_CODE_CH.length)]; return c; }
+    function pvpPeerOpts() { return { debug: 0, config: { iceServers: PVP_ICE } }; }
+    function pvpStatus(txt, err) { if (!pvp) return; pvp.status = txt; pvp.err = !!err; pvpRender(); }
+    function pvpTeardown() {
+      if (!pvp) return;
+      clearInterval(pvp.tick);
+      try { pvp.conn && pvp.conn.close(); } catch (e) {}
+      try { pvp.peer && pvp.peer.destroy(); } catch (e) {}
+      pvp.conn = null; pvp.peer = null;
+    }
+    function pvpSend(msg) { try { if (pvp && pvp.conn && pvp.conn.open) pvp.conn.send(msg); } catch (e) {} }
+
+    async function pvpCreateRoom(attempt = 0) {
+      if (!pvp) return;
+      pvpTeardown(); pvp.role = 'host'; pvp.view = 'wait';
+      pvpStatus(pvT('กำลังเชื่อมต่อ…', 'Connecting…'));
+      try { await pvpLoadLib(); } catch (e) { pvpStatus(pvT('ต่ออินเทอร์เน็ตไม่ได้ ลองใหม่อีกครั้งนะ', 'No internet connection. Please try again.'), true); pvp.view = 'lobby'; pvpRender(); return; }
+      if (!pvp) return;
+      const code = pvpNewCode(), peer = new window.Peer(PVP_PREFIX + code.toLowerCase(), pvpPeerOpts());
+      pvp.peer = peer; pvp.code = code;
+      peer.on('open', () => { if (pvp && pvp.peer === peer) pvpStatus(pvT('ส่งรหัสห้องให้เพื่อน แล้วรอเพื่อนเข้ามา', 'Give this code to your friend and wait')); });
+      peer.on('connection', conn => {
+        if (!pvp || pvp.peer !== peer) return;
+        if (pvp.conn && pvp.conn.open) { conn.on('open', () => { try { conn.send({ t: 'reject', why: 'full' }); } catch (e) {} setTimeout(() => conn.close(), 300); }); return; }
+        pvp.conn = conn; pvpWire(conn);
+      });
+      peer.on('error', e => {
+        if (!pvp || pvp.peer !== peer) return;
+        if (e && e.type === 'unavailable-id' && attempt < 4) { pvpCreateRoom(attempt + 1); return; }
+        pvpNetError(e);
+      });
+      peer.on('disconnected', () => { try { if (pvp && pvp.peer === peer && !peer.destroyed) peer.reconnect(); } catch (e) {} });
+    }
+    async function pvpJoinRoom() {
+      if (!pvp) return;
+      const code = (document.getElementById('pvpCodeInput')?.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+      if (code.length !== 4) { pvpStatus(pvT('กรอกรหัสห้อง 4 ตัวนะ', 'Type the 4-character room code'), true); return; }
+      pvpTeardown(); pvp.role = 'guest'; pvp.code = code; pvp.view = 'wait';
+      pvpStatus(pvT('กำลังเข้าห้อง ' + code + '…', 'Joining room ' + code + '…'));
+      try { await pvpLoadLib(); } catch (e) { pvp.view = 'lobby'; pvpStatus(pvT('ต่ออินเทอร์เน็ตไม่ได้ ลองใหม่อีกครั้งนะ', 'No internet connection. Please try again.'), true); return; }
+      if (!pvp) return;
+      const peer = new window.Peer(undefined, pvpPeerOpts());
+      pvp.peer = peer;
+      peer.on('open', () => {
+        if (!pvp || pvp.peer !== peer) return;
+        const conn = peer.connect(PVP_PREFIX + code.toLowerCase(), { reliable: true, serialization: 'json' });
+        pvp.conn = conn; pvpWire(conn);
+        pvp.joinTimer = setTimeout(() => { if (pvp && pvp.view === 'wait' && pvp.role === 'guest') { pvp.view = 'lobby'; pvpTeardown(); pvpStatus(pvT('เชื่อมต่อไม่สำเร็จ ลองใหม่ หรือเปลี่ยนไปใช้ Wi-Fi เดียวกัน', 'Could not connect. Try again, or use the same Wi-Fi.'), true); } }, 20000);
+      });
+      peer.on('error', e => {
+        if (!pvp || pvp.peer !== peer) return;
+        if (e && e.type === 'peer-unavailable') { pvp.view = 'lobby'; pvpTeardown(); pvpStatus(pvT('ไม่พบห้อง ' + code + ' ลองเช็กรหัสอีกครั้งนะ', 'Room ' + code + ' not found. Check the code.'), true); return; }
+        pvpNetError(e);
+      });
+    }
+    function pvpNetError(e) {
+      if (!pvp) return;
+      const wasPlaying = pvp.view === 'battle' && !(pvp.S && pvp.S.over);
+      pvpTeardown();
+      if (wasPlaying) { pvp.view = 'gone'; pvpRender(); return; }
+      pvp.view = 'lobby';
+      pvpStatus(pvT('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้งนะ', 'Could not reach the server. Please try again.') + (e && e.type ? ` (${e.type})` : ''), true);
+    }
+    function pvpWire(conn) {
+      conn.on('open', () => {
+        if (!pvp || pvp.conn !== conn) return;
+        if (pvp.role === 'guest') pvpSend({ t: 'hello', v: PVP_VER, nick: pvpStats().nick, team: pvpMyTeam() });
+      });
+      conn.on('data', d => { if (pvp && pvp.conn === conn) pvpOnData(d); });
+      conn.on('close', () => {
+        if (!pvp || pvp.conn !== conn) return;
+        pvp.conn = null;
+        if (pvp.view === 'battle' || pvp.view === 'wait' && pvp.role === 'guest') {
+          clearInterval(pvp.tick);
+          if (!(pvp.S && pvp.S.over)) { pvp.view = 'gone'; pvpRender(); }
+          else { pvp.S.oppLeft = true; pvpRender(); }
+        } else if (pvp.role === 'host') pvpStatus(pvT('เพื่อนออกไปแล้ว รอคนใหม่ได้เลย', 'Your friend left. Waiting for someone new.'));
+      });
+      conn.on('error', () => {});
+    }
+    function pvpOnData(d) {
+      if (!d || typeof d !== 'object') return;
+      if (pvp.role === 'host') {
+        if (d.t === 'hello') {
+          if (d.v !== PVP_VER) { pvpSend({ t: 'reject', why: 'version' }); return; }
+          pvpHostStart({ nick: d.nick, team: pvpCleanTeam(d.team) });
+        } else if (d.t === 'submit') pvpHostSubmit(1, d.sub);
+        else if (d.t === 'switch') pvpHostSwitch(1, d.to);
+        else if (d.t === 'emote') pvpHostEmote(1, d.e);
+        else if (d.t === 'rematch') pvpHostRematch(1);
+        return;
+      }
+      // guest
+      if (d.t === 'reject') {
+        pvp.view = 'lobby'; pvpTeardown();
+        pvpStatus(d.why === 'version' ? pvT('เวอร์ชันเกมไม่ตรงกัน ให้ทั้งสองเครื่องอัปเดตเกมก่อนนะ', 'Game versions differ — update both devices.') : pvT('ห้องนี้เต็มแล้ว', 'That room is full.'), true);
+      } else if (d.t === 'state') { clearTimeout(pvp.joinTimer); pvpOnSnapshot(d.s); }
+    }
+    function pvpCleanTeam(team) {
+      const ok = (Array.isArray(team) ? team : []).slice(0, 3).filter(t => t && MONSTER_SPECIES[t.s]).map(t => ({ s: t.s, st: Math.max(1, Math.min(3, t.st | 0 || 1)), sh: !!t.sh }));
+      return ok.length ? ok : [{ s: 'sprout', st: 1, sh: false }];
+    }
+
+    // ---------- host: the match ----------
+    function pvpHostStart(guest) {
+      const M = {
+        mode: pvp.mode, round: 0, deal: null, deadline: 0, pauseUntil: 0, seq: 0, last: null, over: null, rematch: [false, false],
+        players: [
+          { nick: pvpStats().nick, team: pvpMyTeam().map(t => Object.assign(t, { hp: PVP_HP })), front: 0, lockUntil: 0, hits: 0 },
+          { nick: guest.nick, team: guest.team.map(t => Object.assign(t, { hp: PVP_HP })), front: 0, lockUntil: 0, hits: 0 }
+        ]
+      };
+      pvp.M = M; pvp.guest = guest; pvp.view = 'battle';
+      pvpHostNewDeal(true);
+      clearInterval(pvp.tick);
+      pvp.tick = setInterval(pvpHostTick, 250);
+    }
+    function pvpHostNewDeal(first) {
+      const M = pvp.M;
+      M.round++; M.deal = pvpMakeDeal(M.mode); M.deadline = Date.now() + PVP_ROUND_MS; M.pauseUntil = 0;
+      if (first) { M.seq++; M.last = { kind: 'start', seq: M.seq }; }
+      pvpHostBroadcast();
+    }
+    function pvpHostTick() {
+      const M = pvp && pvp.M; if (!M || M.over) return;
+      const now = Date.now();
+      if (M.pauseUntil && now >= M.pauseUntil) { pvpHostNewDeal(); return; }
+      if (!M.pauseUntil && now >= M.deadline) { M.seq++; M.last = { kind: 'timeout', seq: M.seq }; M.pauseUntil = now + 1200; pvpHostBroadcast(); }
+    }
+    function pvpDamage(att, def, nCards, adv) {
+      const mult = elementMultiplier(att.s, def.s);
+      return { dmg: Math.round((34 + 8 * Math.max(0, nCards - 2)) * mult * (adv ? 1.5 : 1)), mult };
+    }
+    function pvpHostSubmit(pi, sub) {
+      const M = pvp && pvp.M; if (!M || M.over || M.pauseUntil) return;
+      const me = M.players[pi], op = M.players[1 - pi];
+      if (Date.now() < me.lockUntil) return;
+      const fin = pvpReplay(M.deal, sub);
+      if (!fin) return;                                        // only exact answers count (the client never sends others)
+      const att = me.team[me.front], def = op.team[op.front];
+      const adv = fin.adv;
+      const { dmg, mult } = pvpDamage(att, def, fin.n, adv);
+      def.hp = Math.max(0, def.hp - dmg); me.hits++;
+      const expr = fin.e + ' = ' + fin.v;
+      let faint = false;
+      if (def.hp <= 0) {
+        faint = true;
+        const nxt = op.team.findIndex(t => t.hp > 0);
+        if (nxt < 0) M.over = { winner: pi };
+        else op.front = nxt;
+      }
+      M.seq++; M.last = { kind: 'hit', seq: M.seq, by: pi, dmg, mult, adv, faint, expr, att: att.s, def: def.s };
+      M.pauseUntil = Date.now() + (faint ? 1900 : 1300);
+      if (M.over) { M.pauseUntil = 0; clearInterval(pvp.tick); }
+      pvpHostBroadcast();
+    }
+    function pvpHostSwitch(pi, to) {
+      const M = pvp && pvp.M; if (!M || M.over) return;
+      const me = M.players[pi];
+      if (!Number.isInteger(to) || to === me.front || !me.team[to] || me.team[to].hp <= 0) return;
+      me.front = to; me.lockUntil = Date.now() + PVP_SWITCH_LOCK;
+      M.seq++; M.last = { kind: 'switch', seq: M.seq, by: pi };
+      pvpHostBroadcast();
+    }
+    function pvpHostEmote(pi, e) {
+      const M = pvp && pvp.M; if (!M || !PVP_EMOTES.includes(e)) return;
+      const now = Date.now(); M.emoteAt = M.emoteAt || [0, 0];
+      if (now - M.emoteAt[pi] < 1200) return;
+      M.emoteAt[pi] = now; M.seq++; M.last = { kind: 'emote', seq: M.seq, by: pi, e };
+      pvpHostBroadcast();
+    }
+    function pvpHostRematch(pi) {
+      const M = pvp && pvp.M; if (!M || !M.over) return;
+      M.rematch[pi] = true;
+      if (M.rematch[0] && M.rematch[1]) { pvp.rewarded = false; pvpHostStart(pvp.guest); return; }
+      pvpHostBroadcast();
+    }
+    function pvpSnapshotFor(viewer) {
+      const M = pvp.M, now = Date.now();
+      const P = i => { const p = M.players[i]; return { nick: p.nick, team: p.team.map(t => ({ s: t.s, st: t.st, sh: t.sh, hp: t.hp })), front: p.front, lock: Math.max(0, p.lockUntil - now), hits: p.hits }; };
+      return {
+        you: viewer, mode: M.mode, round: M.round, deal: M.deal, left: Math.max(0, M.deadline - now), paused: !!M.pauseUntil,
+        last: M.last, over: M.over, rematch: M.rematch.slice(), players: [P(0), P(1)], code: pvp.code
+      };
+    }
+    function pvpHostBroadcast() {
+      pvpSend({ t: 'state', s: pvpSnapshotFor(1) });
+      pvpOnSnapshot(pvpSnapshotFor(0));
+    }
+
+    // ---------- both sides: show a snapshot ----------
+    function pvpOnSnapshot(S) {
+      if (!pvp) return;
+      const prev = pvp.S;
+      pvp.S = S; pvp.Sat = performance.now();
+      if (pvp.view !== 'battle') { pvp.view = 'battle'; pvp.built = false; }
+      if (!prev || !prev.deal || prev.deal.id !== S.deal.id) pvp.sel = null;
+      if (!prev || prev.over && !S.over) { pvp.built = false; pvp.rewarded = false; }
+      pvpRender();
+      if (S.last && (!prev || !prev.last || prev.last.seq !== S.last.seq)) pvpPlayEvent(S.last, S);
+      if (S.over && !pvp.rewarded) { pvp.rewarded = true; pvpGrant(S.over.winner === S.you); }
+    }
+    function pvpGrant(won) {
+      const p = pvpStats(), today = new Date().toDateString();
+      if (p.day !== today) { p.day = today; p.rewards = 0; }
+      if (won) p.wins++; else p.losses++;
+      pvp.reward = null;
+      if (p.rewards < PVP_DAILY_REWARDS) {
+        p.rewards++;
+        if (won) { state.gold += 40; state.captureOrbs = Math.min(99, (state.captureOrbs || 0) + 1); pvp.reward = { gold: 40, ink: 1 }; }
+        else { state.gold += 15; pvp.reward = { gold: 15, ink: 0 }; }
+      }
+      try { updateHudUI(); saveGame(); } catch (e) {}
+      soundCtrl.playSfx(won ? 'levelup' : 'defend');
+      pvpRender();
+    }
+    function pvpPlayEvent(ev, S) {
+      const mine = ev.by === S.you;
+      if (ev.kind === 'hit') {
+        soundCtrl.playSfx(mine ? 'attack' : 'monsterAtk');
+        setTimeout(() => soundCtrl.playSfx('fxHit'), 180);
+        pvpAnim(mine ? 'pvpMeMon' : 'pvpOppMon', mine ? 'pvp-lunge-up' : 'pvp-lunge-down');
+        setTimeout(() => pvpAnim(mine ? 'pvpOppMon' : 'pvpMeMon', 'pvp-hit'), 200);
+        const tag = ev.mult > 1 ? pvT(' ได้เปรียบ!', ' Super!') : ev.mult < 1 ? pvT(' เสียเปรียบ', ' Weak') : '';
+        pvpFloat(mine ? 'pvpOppFloat' : 'pvpMeFloat', `-${ev.dmg}${tag}`, mine ? '#FDE047' : '#FCA5A5');
+        pvpBanner((ev.adv ? pvT('💥 พลังยกกำลัง/รูท ×1.5! ', '💥 Power/root ×1.5! ') : '') + (mine ? pvT('คุณตอบก่อน! ', 'You got it first! ') : pvT('อีกฝ่ายตอบก่อน ', 'They got it first ')) + ev.expr);
+      } else if (ev.kind === 'timeout') { soundCtrl.playSfx('wrong'); pvpBanner(pvT('⏰ หมดเวลา เปลี่ยนโจทย์ใหม่', '⏰ Time up — new puzzle')); }
+      else if (ev.kind === 'switch') { soundCtrl.playSfx('spell'); pvpBanner(mine ? pvT('🔄 สลับมอนแล้ว', '🔄 Switched') : pvT('🔄 อีกฝ่ายสลับมอน', '🔄 They switched')); }
+      else if (ev.kind === 'emote') pvpEmoteBubble(mine ? 'pvpMeEmote' : 'pvpOppEmote', ev.e);
+      else if (ev.kind === 'start') { soundCtrl.playSfx('encounter'); pvpBanner(pvT('⚔️ เริ่มดวล! ทำเลขให้ตรงเป้าก่อนอีกฝ่าย', '⚔️ Duel! Hit the target before they do')); }
+    }
+    function pvpAnim(id, cls) { const el = document.getElementById(id); if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 700); }
+    function pvpFloat(id, txt, col) { const el = document.getElementById(id); if (!el) return; el.textContent = txt; el.style.color = col; pvpAnim(id, 'pvp-float-go'); }
+    function pvpBanner(txt) { const el = document.getElementById('pvpBanner'); if (!el) return; el.textContent = txt; pvpAnim('pvpBanner', 'pvp-banner-go'); }
+    function pvpEmoteBubble(id, e) { const el = document.getElementById(id); if (!el) return; el.textContent = e; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 1600); }
+
+    // ---------- player input (p68: merge cards like the main game) ----------
+    // pool items: { v, n (cards inside), adv (used ^/√), e (text), h (html) }. Steps: {a, o, b} merge or {r} root.
+    function pvpBaseItems(deal) { return deal.cards.map(v => ({ v, n: 1, adv: false, e: String(v), h: String(v) })); }
+    function pvpNewSel(deal) { return { pool: deal ? pvpBaseItems(deal) : [], steps: [], hist: [], a: null, op: null, root: false }; }
+    const pvpOpTxt = o => o === '-' ? '−' : o;
+    function pvpWrapE(x) { return x.n > 1 && !x.rooted ? `(${x.e})` : x.e; }
+    function pvpWrapH(x) { return x.n > 1 && !x.rooted ? `(${x.h})` : x.h; }
+    function pvpMergeItems(A, op, B) {
+      const v = pvpApply(A.v, op, B.v);
+      if (v == null) return null;
+      const e = op === '^' ? `${pvpWrapE(A)}^${pvpWrapE(B)}` : `${pvpWrapE(A)} ${pvpOpTxt(op)} ${pvpWrapE(B)}`;
+      const h = op === '^' ? `${pvpWrapH(A)}<sup>${B.h}</sup>` : `${pvpWrapH(A)} <em>${pvpOpTxt(op)}</em> ${pvpWrapH(B)}`;
+      return { v, n: A.n + B.n, adv: A.adv || B.adv || op === '^', e, h };
+    }
+    function pvpRootItem(A) {
+      if (!pvpIsSq(A.v)) return null;
+      return { v: Math.sqrt(A.v), n: A.n, adv: true, rooted: true, e: A.n > 1 ? `√(${A.e})` : `√${A.e}`, h: A.n > 1 ? `√(${A.h})` : `√${A.h}` };
+    }
+    // apply one step to a pool (returns false if illegal). Same rule on both devices: result takes A's place, B is removed.
+    function pvpStep(deal, pool, st) {
+      if (!st || typeof st !== 'object') return false;
+      if (st.r != null) {
+        if (!deal.ops.includes('√') || !Number.isInteger(st.r) || !pool[st.r]) return false;
+        const R = pvpRootItem(pool[st.r]); if (!R) return false;
+        pool[st.r] = R; return true;
+      }
+      const { a, b, o } = st;
+      if (!Number.isInteger(a) || !Number.isInteger(b) || a === b || !pool[a] || !pool[b] || o === '√' || !deal.ops.includes(o)) return false;
+      const M = pvpMergeItems(pool[a], o, pool[b]); if (!M) return false;
+      pool[a] = M; pool.splice(b, 1); return true;
+    }
+    // host check: replay the steps, the final item must equal the target and use ≥ 2 cards
+    function pvpReplay(deal, sub) {
+      if (!deal || !sub || !Array.isArray(sub.s) || sub.s.length > 16) return null;
+      const pool = pvpBaseItems(deal);
+      for (const st of sub.s) if (!pvpStep(deal, pool, st)) return null;
+      const f = pool[sub.f];
+      return f && f.n >= 2 && f.v === deal.target ? f : null;
+    }
+    function pvpSelSnap(sel) { return { pool: sel.pool.map(x => Object.assign({}, x)), steps: sel.steps.slice(), a: sel.a }; }
+    function pvpInputOk() { const S = pvp && pvp.S; return !!(S && !S.over && !S.paused && pvp.sel && pvp.sel.pool.length); }
+    function pvpDoStep(st, selectAfter) {
+      const S = pvp.S, sel = pvp.sel, snap = pvpSelSnap(sel);
+      if (!pvpStep(S.deal, sel.pool, st)) return false;
+      sel.hist.push(snap); sel.steps.push(st);
+      sel.a = selectAfter; sel.op = null; sel.root = false; sel.fx = selectAfter;
+      return true;
+    }
+    function pvpStepFailMsg(A, op, B) {
+      if (op === '-') return pvT('ลบแล้วติดลบ ใช้ไม่ได้นะ', "That goes below zero");
+      if (op === '÷') return pvT(`${A.v} ÷ ${B.v} หารไม่ลงตัว`, `${A.v} ÷ ${B.v} isn't whole`);
+      if (op === '^') return pvT('ยกกำลังได้ถึง 4 และผลไม่เกิน 100,000', 'Powers up to 4, result ≤ 100,000');
+      return '';
+    }
+    function pvpPickCard(i) {
+      if (!pvpInputOk()) return;
+      const sel = pvp.sel, it = sel.pool[i]; if (!it) return;
+      if (sel.root && sel.a == null) {          // √ was pressed first → root this card
+        if (!pvpRootItem(it)) { soundCtrl.playSfx('wrong'); pvpBanner(pvT(`√${it.v} ไม่ลงตัว ลองใบอื่นนะ`, `√${it.v} isn't whole — try another`)); return; }
+        pvpDoStep({ r: i }, i); soundCtrl.playSfx('spell'); pvpRenderInput(); return;
+      }
+      if (sel.a == null || sel.a === i || sel.op == null) {   // select / deselect / change selection
+        sel.a = sel.a === i ? null : i; sel.op = null; soundCtrl.playSfx('tap'); pvpRenderInput(); return;
+      }
+      const A = sel.pool[sel.a], op = sel.op;
+      const newA = i < sel.a ? sel.a - 1 : sel.a;
+      if (!pvpDoStep({ a: sel.a, o: op, b: i }, newA)) { soundCtrl.playSfx('wrong'); pvpBanner(pvpStepFailMsg(A, op, it)); return; }
+      soundCtrl.playSfx('spell'); pvpRenderInput();
+    }
+    function pvpPickOp(o) {
+      if (!pvpInputOk()) return;
+      const S = pvp.S, sel = pvp.sel;
+      if (!S.deal.ops.includes(o)) return;
+      if (o === '√') {
+        if (sel.a != null && sel.op == null) {
+          const it = sel.pool[sel.a];
+          if (!pvpRootItem(it)) { soundCtrl.playSfx('wrong'); pvpBanner(pvT(`√${it.v} ไม่ลงตัว`, `√${it.v} isn't whole`)); return; }
+          pvpDoStep({ r: sel.a }, sel.a); soundCtrl.playSfx('spell'); pvpRenderInput(); return;
+        }
+        if (sel.a == null) { sel.root = !sel.root; soundCtrl.playSfx('tap'); pvpRenderInput(); }
+        return;
+      }
+      if (sel.a == null) { pvpBanner(pvT('แตะไพ่ใบแรกก่อนนะ', 'Tap a card first')); return; }
+      sel.op = sel.op === o ? null : o; soundCtrl.playSfx('tap'); pvpRenderInput();
+    }
+    function pvpBack() {
+      const sel = pvp && pvp.sel; if (!sel) return;
+      if (sel.op) sel.op = null;
+      else if (sel.root) sel.root = false;
+      else if (sel.hist.length) { const h = sel.hist.pop(); sel.pool = h.pool; sel.steps = h.steps; sel.a = h.a; }
+      else sel.a = null;
+      soundCtrl.playSfx('tap'); pvpRenderInput();
+    }
+    function pvpClear() { if (!pvp || !pvp.S) return; pvp.sel = pvpNewSel(pvp.S.deal); pvpRenderInput(); }
+    function pvpWinningIdx() {
+      const S = pvp.S, sel = pvp.sel, ok = i => sel.pool[i] && sel.pool[i].n >= 2 && sel.pool[i].v === S.deal.target;
+      if (sel.a != null && ok(sel.a)) return sel.a;
+      return sel.pool.findIndex((_, i) => ok(i));
+    }
+    function pvpFire() {
+      if (!pvpInputOk()) return;
+      const S = pvp.S, f = pvpWinningIdx(); if (f < 0) return;
+      if (S.players[S.you].lock > 0 && performance.now() - pvp.Sat < S.players[S.you].lock) return;
+      const sub = { s: pvp.sel.steps.slice(), f };
+      if (pvp.role === 'host') pvpHostSubmit(0, sub); else pvpSend({ t: 'submit', sub });
+    }
+    function pvpSwitchTo(i) { if (!pvp || !pvp.S || pvp.S.over) return; pvp.switchOpen = false; if (pvp.role === 'host') pvpHostSwitch(0, i); else pvpSend({ t: 'switch', to: i }); pvpRender(); }
+    function pvpEmote(e) { if (!pvp || !pvp.S) return; if (pvp.role === 'host') pvpHostEmote(0, e); else pvpSend({ t: 'emote', e }); }
+    function pvpRematch() { if (!pvp || !pvp.S || !pvp.S.over) return; if (pvp.role === 'host') pvpHostRematch(0); else { pvpSend({ t: 'rematch' }); pvp.S.rematch[1] = true; pvpRender(); } }
+
+    // ---------- open / close ----------
+    function openPvp() {
+      if (!gameStarted || !state.monsters || !state.monsters.length) { soundCtrl.playSfx('wrong'); return; }
+      if (state.currentView !== 'viewWorld') return;
+      pvpStats();
+      pvp = { role: null, view: 'lobby', mode: PVP_MODES[pvp?.mode] ? pvp.mode : 'primary', status: '', err: false, sel: null };
+      document.getElementById('pvpOverlay').classList.add('open');
+      soundCtrl.playSfx('tap'); pvpRender();
+      clearInterval(pvp.clock); pvp.clock = setInterval(pvpClockTick, 250);
+    }
+    function closePvp() {
+      if (!pvp) return;
+      if (pvp.view === 'battle' && pvp.S && !pvp.S.over && !pvp.confirmLeave) { pvp.confirmLeave = true; pvpRender(); setTimeout(() => { if (pvp) { pvp.confirmLeave = false; pvpRender(); } }, 3000); return; }
+      pvpTeardown(); clearInterval(pvp.clock); pvp = null;
+      document.getElementById('pvpOverlay').classList.remove('open');
+    }
+    function pvpClockTick() {
+      const S = pvp && pvp.S, el = document.getElementById('pvpClock');
+      if (!S || !el || pvp.view !== 'battle') return;
+      const left = S.paused || S.over ? Math.ceil(S.left / 1000) : Math.max(0, Math.ceil((S.left - (performance.now() - pvp.Sat)) / 1000));
+      el.textContent = '⏱ ' + left; el.classList.toggle('pvp-clock-low', left <= 10 && !S.paused);
+      const me = S.players[S.you], lk = Math.max(0, me.lock - (performance.now() - pvp.Sat));
+      const fire = document.getElementById('pvpFire');
+      if (fire) fire.classList.toggle('pvp-locked', lk > 0);
+    }
+
+    // ---------- rendering ----------
+    function pvpRender() {
+      const box = document.getElementById('pvpBox'); if (!box || !pvp) return;
+      if (pvp.view === 'battle' && pvp.S) { pvpRenderBattle(box); return; }
+      pvp.built = false;
+      const p = pvpStats(), team = pvpMyTeam();
+      const head = `<div class="pvp-head"><b>⚔️ ${pvT('ดวลออนไลน์', 'Online Duel')}</b><button type="button" class="modal-close-btn pvp-x" onclick="closePvp()">✖</button></div>`;
+      const status = pvp.status ? `<div class="pvp-status ${pvp.err ? 'err' : ''}">${pvp.status}</div>` : '';
+      if (pvp.view === 'gone') {
+        box.innerHTML = head + `<div class="pvp-center"><div class="pvp-big">📡</div><p>${pvT('การเชื่อมต่อหลุด หรืออีกฝ่ายออกจากเกม', 'Connection lost or the other player left')}</p>
+          <button type="button" class="pvp-btn" onclick="pvp.view='lobby';pvp.status='';pvp.S=null;pvpRender()">${pvT('กลับหน้าห้อง', 'Back to lobby')}</button></div>`;
+        return;
+      }
+      if (pvp.view === 'wait') {
+        const hostWait = pvp.role === 'host' && pvp.peer && pvp.peer.open;
+        box.innerHTML = head + `<div class="pvp-center">
+          ${hostWait ? `<div class="pvp-code-label">${pvT('รหัสห้อง', 'Room code')}</div><div class="pvp-code" id="pvpCodeShow">${pvp.code}</div>
+            <div class="pvp-mode-tag">${pvT('ระดับ', 'Level')}: ${pvT(PVP_MODES[pvp.mode].th, PVP_MODES[pvp.mode].en)} (${PVP_MODES[pvp.mode].sub})</div>` : `<div class="pvp-big pvp-spin">⏳</div>`}
+          ${status}
+          <button type="button" class="pvp-btn ghost" onclick="pvpTeardown();pvp.view='lobby';pvp.status='';pvpRender()">${pvT('ยกเลิก', 'Cancel')}</button></div>`;
+        return;
+      }
+      box.innerHTML = head + `
+        <div class="pvp-me-card">
+          <div class="pvp-nick">${pvpNickText(p.nick)} <button type="button" class="pvp-mini" onclick="pvpRerollNick()" title="${pvT('สุ่มชื่อใหม่', 'New name')}">🎲</button></div>
+          <div class="pvp-team-row">${team.map(t => `<div class="pvp-team-mon">${pvpMonSvg(t)}</div>`).join('')}</div>
+          <div class="pvp-record">🏆 ${p.wins} ${pvT('ชนะ', 'W')} · ${p.losses} ${pvT('แพ้', 'L')}</div>
+          <div class="pvp-note">${pvT('มอนทุกตัวมีพลังเท่ากันในการดวล • ธาตุยังมีผล', 'All monsters are equal in duels • elements still count')}</div>
+        </div>
+        <div class="pvp-sec">${pvT('สร้างห้อง', 'Create a room')}</div>
+        <div class="pvp-modes">${Object.keys(PVP_MODES).map(k => `<button type="button" class="pvp-chip ${pvp.mode === k ? 'on' : ''}" onclick="pvp.mode='${k}';pvpRender()">${pvT(PVP_MODES[k].th, PVP_MODES[k].en)}<small>${PVP_MODES[k].sub}</small></button>`).join('')}</div>
+        <button type="button" class="pvp-btn" id="pvpCreateBtn" onclick="pvpCreateRoom()">🏠 ${pvT('สร้างห้อง', 'Create room')}</button>
+        <div class="pvp-sec">${pvT('เข้าห้องเพื่อน', "Join a friend's room")}</div>
+        <div class="pvp-join"><input id="pvpCodeInput" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD" value="${pvp.code && pvp.role === 'guest' ? pvp.code : ''}">
+          <button type="button" class="pvp-btn" id="pvpJoinBtn" onclick="pvpJoinRoom()">🚪 ${pvT('เข้าห้อง', 'Join')}</button></div>
+        ${status}
+        <div class="pvp-note">${pvT('ไม่มีแชต เห็นกันแค่ชื่อเล่นสุ่มกับสติกเกอร์ • รางวัลได้วันละ ' + PVP_DAILY_REWARDS + ' ครั้ง', 'No chat — only random nicknames and stickers • rewards ' + PVP_DAILY_REWARDS + '×/day')}</div>`;
+    }
+    function pvpTeamDots(P) {
+      return P.team.map((t, i) => `<span class="pvp-dot ${t.hp <= 0 ? 'ko' : ''} ${i === P.front ? 'front' : ''}" style="--hp:${t.hp / PVP_HP}">${ELEMENT_INFO[SPECIES_ELEMENT[t.s]]?.icon || '•'}</span>`).join('');
+    }
+    function pvpRenderBattle(box) {
+      const S = pvp.S, me = S.players[S.you], op = S.players[1 - S.you];
+      const key = `${S.round}|${me.front}|${op.front}|${!!S.over}|${S.over ? S.rematch.join() : ''}|${pvp.switchOpen ? 1 : 0}|${pvp.confirmLeave ? 1 : 0}|${state.lang}|${S.oppLeft ? 1 : 0}|${pvp.rewarded ? 1 : 0}`;
+      if (pvp.built && pvp.builtKey === key) { pvpUpdateBars(); pvpRenderInput(); return; }
+      pvp.built = true; pvp.builtKey = key;
+      const mf = me.team[me.front], of = op.team[op.front];
+      let overHtml = '';
+      if (S.over) {
+        const won = S.over.winner === S.you, r = pvp.reward;
+        const waitingMe = S.rematch[S.you], waitingOp = S.rematch[1 - S.you];
+        overHtml = `<div class="pvp-over"><div class="pvp-over-card">
+          <div class="pvp-big">${won ? '🏆' : '💪'}</div><h3>${won ? pvT('ชนะแล้ว!', 'You win!') : pvT('แพ้ไม่เป็นไร ฝึกต่อนะ!', 'Good try — keep practising!')}</h3>
+          <p>${pvT('ตอบถูกก่อน', 'First answers')}: ${me.hits} – ${op.hits}</p>
+          ${r ? `<p class="pvp-reward">+${r.gold} 🪙${r.ink ? ` +${r.ink} ✒️` : ''}</p>` : `<p class="pvp-note">${pvT('วันนี้รับรางวัลครบแล้ว', 'Daily rewards used up')}</p>`}
+          ${S.oppLeft ? `<p class="pvp-note">${pvT('อีกฝ่ายออกไปแล้ว', 'The other player left')}</p>` : `<button type="button" class="pvp-btn" onclick="pvpRematch()" ${waitingMe ? 'disabled' : ''}>${waitingMe ? pvT('รออีกฝ่าย…', 'Waiting…') : pvT('🔁 ดวลอีกครั้ง', '🔁 Rematch')}${waitingOp && !waitingMe ? ' ✋' : ''}</button>`}
+          <button type="button" class="pvp-btn ghost" onclick="closePvp()">${pvT('ออก', 'Leave')}</button></div></div>`;
+      }
+      const switchHtml = pvp.switchOpen ? `<div class="pvp-switch-pop">${me.team.map((t, i) => i === me.front ? '' :
+        `<button type="button" class="pvp-switch-opt" ${t.hp <= 0 ? 'disabled' : ''} onclick="pvpSwitchTo(${i})">${pvpMonSvg(t)}<span>${t.hp}/${PVP_HP} ${elementMultiplier(t.s, of.s) > 1 ? '▲' : elementMultiplier(t.s, of.s) < 1 ? '▼' : ''}</span></button>`).join('')}
+        <button type="button" class="pvp-mini" onclick="pvp.switchOpen=false;pvpRender()">✖</button></div>` : '';
+      const canSwitch = me.team.some((t, i) => i !== me.front && t.hp > 0);
+      box.innerHTML = `
+        <div class="pvp-bar"><span>${pvT('ห้อง', 'Room')} ${S.code || ''} · ${PVP_MODES[S.mode] ? pvT(PVP_MODES[S.mode].th, PVP_MODES[S.mode].en) : ''} · ${pvT('รอบ', 'Round')} ${S.round}</span><span id="pvpClock" class="pvp-clock">⏱</span>
+          <button type="button" class="modal-close-btn pvp-x" onclick="closePvp()">${pvp.confirmLeave ? pvT('กดอีกครั้งเพื่อออก', 'Tap again to leave') : '✖'}</button></div>
+        <div class="pvp-side opp">
+          <div class="pvp-who">${pvpNickText(op.nick)} <span class="pvp-dots">${pvpTeamDots(op)}</span></div>
+          <div class="pvp-arena"><div class="pvp-mon" id="pvpOppMon">${pvpMonSvg(of)}</div><div class="pvp-emote" id="pvpOppEmote"></div><div class="pvp-float" id="pvpOppFloat"></div></div>
+          <div class="pvp-hp"><i id="pvpOppHp"></i><b id="pvpOppHpTxt"></b></div>
+        </div>
+        <div class="pvp-target"><small>${pvT('เป้าหมาย', 'Target')}</small><b id="pvpTarget">${S.deal.target}</b></div>
+        <div class="pvp-banner" id="pvpBanner"></div>
+        <div class="pvp-side me">
+          <div class="pvp-hp"><i id="pvpMeHp"></i><b id="pvpMeHpTxt"></b></div>
+          <div class="pvp-arena"><div class="pvp-mon" id="pvpMeMon">${pvpMonSvg(mf)}</div><div class="pvp-emote" id="pvpMeEmote"></div><div class="pvp-float" id="pvpMeFloat"></div>
+            <button type="button" class="pvp-swap" onclick="pvp.switchOpen=!pvp.switchOpen;pvpRender()" ${canSwitch && !S.over ? '' : 'disabled'}>🔄</button></div>
+          <div class="pvp-who">${pvpNickText(me.nick)} <span class="pvp-dots">${pvpTeamDots(me)}</span></div>
+          ${switchHtml}
+        </div>
+        <div class="pvp-expr" id="pvpExpr"></div>
+        <div class="pvp-cards" id="pvpCards"></div>
+        <div class="pvp-ops">${S.deal.ops.map(o => `<button type="button" class="pvp-op ${o === '√' ? 'root' : ''}" data-op="${o}" onclick="pvpPickOp('${o}')">${o === '-' ? '−' : o === '^' ? 'xⁿ' : o}</button>`).join('')}
+          <button type="button" class="pvp-op small" onclick="pvpBack()">⌫</button><button type="button" class="pvp-op small" onclick="pvpClear()">${pvT('ล้าง', 'CLR')}</button></div>
+        <button type="button" class="pvp-fire" id="pvpFire" onclick="pvpFire()">⚔️ ${pvT('โจมตี!', 'Attack!')}</button>
+        <div class="pvp-emotes">${PVP_EMOTES.map(e => `<button type="button" onclick="pvpEmote('${e}')">${e}</button>`).join('')}</div>
+        ${overHtml}`;
+      pvpUpdateBars(); pvpRenderInput(); pvpClockTick();
+    }
+    function pvpUpdateBars() {
+      const S = pvp.S, me = S.players[S.you], op = S.players[1 - S.you];
+      const set = (id, t) => { const el = document.getElementById(id); if (el) { el.style.width = (100 * t.hp / PVP_HP) + '%'; el.className = t.hp <= 30 ? 'low' : ''; } const tx = document.getElementById(id + 'Txt'); if (tx) tx.textContent = `${t.hp}/${PVP_HP}`; };
+      set('pvpMeHp', me.team[me.front]); set('pvpOppHp', op.team[op.front]);
+      const tgt = document.getElementById('pvpTarget'); if (tgt) tgt.textContent = S.deal.target;
+      document.querySelectorAll('.pvp-side.me .pvp-dots').forEach(el => el.innerHTML = pvpTeamDots(me));
+      document.querySelectorAll('.pvp-side.opp .pvp-dots').forEach(el => el.innerHTML = pvpTeamDots(op));
+    }
+    function pvpRenderInput() {
+      const S = pvp && pvp.S; if (!S) return;
+      if (!pvp.sel || !pvp.sel.pool || pvp.sel.dealId !== S.deal.id) { pvp.sel = pvpNewSel(S.deal); pvp.sel.dealId = S.deal.id; }
+      const sel = pvp.sel, cardsEl = document.getElementById('pvpCards'), exprEl = document.getElementById('pvpExpr');
+      const win = pvpWinningIdx(), fx = sel.fx; sel.fx = null;
+      if (cardsEl) cardsEl.innerHTML = sel.pool.map((it, i) => `<button type="button" class="pvp-card ${it.n > 1 || it.rooted ? 'combo' : ''} ${sel.a === i ? 'sel' : ''} ${i === win ? 'win' : ''} ${i === fx ? 'pvp-fuse' : ''}" onclick="pvpPickCard(${i})"><b>${it.v}</b>${it.n > 1 || it.rooted ? `<small>${it.h}</small>` : ''}</button>`).join('');
+      if (exprEl) {
+        let html;
+        if (sel.a != null) {
+          const A = sel.pool[sel.a];
+          html = sel.op ? `<span>${pvpWrapH(A)}</span>` + (sel.op === '^' ? `<sup class="q">?</sup>` : ` <em>${pvpOpTxt(sel.op)}</em> <span class="q">?</span>`)
+            : `<span>${A.h}</span>` + (A.n > 1 || A.rooted ? ` <strong class="${A.v === S.deal.target && A.n >= 2 ? 'ok' : ''}">= ${A.v}</strong>` : '');
+        } else if (sel.root) html = `<span class="q">√?</span>`;
+        else html = `<span class="pvp-hint">${S.paused ? '…' : pvT('แตะไพ่ → เครื่องหมาย → ไพ่อีกใบ เพื่อรวมการ์ด ให้ได้เลขเป้าหมาย', 'Card → sign → card to merge. Make the target!')}</span>`;
+        exprEl.innerHTML = html;
+      }
+      const fire = document.getElementById('pvpFire'); if (fire) { const ready = win >= 0 && !S.paused && !S.over; fire.disabled = !ready; fire.classList.toggle('ready', ready); }
+      document.querySelectorAll('.pvp-op[data-op]').forEach(b => {
+        const o = b.dataset.op, isRoot = o === '√';
+        b.disabled = S.paused || (isRoot ? sel.op != null : sel.a == null);
+        b.classList.toggle('on', isRoot ? !!sel.root : sel.op === o);
+      });
+    }
+
     const PERSIST_KEYS = [
       'lang', 'characterGender', 'characterName', 'playerLevel', 'playerHp', 'maxPlayerHp',
       'playerXp', 'maxXp', 'gold', 'captureOrbs', 'evoStones', 'hintCharges', 'ultCharge',
       'monsters', 'activeMonsterUid', 'bossesCleared', 'equipment', 'inventory', 'quests', 'dailyDate',
-      'controlMode', 'supportMonsterUid', 'supportMonsterUid2', 'candies', 'bestiary', 'bookClaims', 'gradeStart', 'seenLessons', 'respawnPoint', 'seenTutorial',
-      'stats', 'achv', 'roamerState', 'speedBest', 'towerBest', 'towerRecords', 'learn', 'adaptiveOn', 'trialPassed', 'daily', 'charms', 'candyDay'
+      'controlMode', 'supportMonsterUid', 'supportMonsterUid2', 'candies', 'bestiary', 'bookClaims', 'gradeStart', 'seenLessons', 'respawnPoint', 'seenTutorial', 'seenTips',
+      'stats', 'achv', 'roamerState', 'speedBest', 'towerBest', 'towerRecords', 'learn', 'adaptiveOn', 'trialPassed', 'daily', 'charms', 'candyDay', 'pvp'
     ];
     let DEFAULT_SNAPSHOT = null;
     let gameStarted = false;
@@ -14126,12 +15395,17 @@
 
     function toggleSoundBgm() {
       soundCtrl.init();
-      soundCtrl.isMuted = !soundCtrl.isMuted;
-      document.getElementById('soundBtnText').textContent = !soundCtrl.isMuted ? '🔊' : '🔇';
-      document.getElementById('soundToggleBtn').classList.toggle('sound-on', !soundCtrl.isMuted);
-      if (!soundCtrl.isMuted) soundCtrl.startBgm();
-      else soundCtrl.stopBgm();
+      soundMode = soundMode === 'off' ? 'all' : (soundMode === 'all' ? 'sfx' : 'off');
+      try { localStorage.setItem('mathamon_sound', soundMode); } catch (e) {}
+      applySoundMode();
+      soundCtrl.stopBgm();
+      const isTh = state.lang === 'th', msg = soundMode === 'all' ? (isTh ? '🔊 เพลง + เสียงเอฟเฟกต์' : '🔊 Music + sound effects') : (soundMode === 'sfx' ? (isTh ? '🔈 เสียงเอฟเฟกต์อย่างเดียว' : '🔈 Sound effects only') : (isTh ? '🔇 ปิดเสียง' : '🔇 Sound off'));
+      if (state.currentView === 'viewWorld') showStageFeedbackWorld(msg); else if (state.currentView === 'viewBattle') showStageFeedback(msg);
+      if (soundMode !== 'off') soundCtrl.playSfx('tap');
     }
+    // the remembered sound mode needs a user gesture before audio can start
+    applySoundMode();
+    document.addEventListener('pointerdown', function firstGesture() { if (soundMode !== 'off') soundCtrl.init(); document.removeEventListener('pointerdown', firstGesture, true); }, true);
 
     function updateBilingualTexts() {
       const d = TRANSLATIONS[state.lang];
@@ -14188,6 +15462,18 @@
       if (!el) return;
       el.textContent = txt; el.style.color = col;
       triggerOneShotClass('floatingDmg', 'pop-dmg');
+    }
+    // ✒️ +N pops up from the HUD ink counter (kept off the battle's shared damage text)
+    function inkGainPop(n) {
+      const pill = document.getElementById('orbCountText')?.parentElement;
+      if (!pill) return;
+      const r = pill.getBoundingClientRect(); if (!r.width) return;
+      const el = document.createElement('div');
+      el.className = 'ink-gain-pop'; el.textContent = `+${n} ✒️`;
+      el.style.left = (r.left + r.width / 2) + 'px'; el.style.top = (r.bottom + 2) + 'px';
+      document.body.appendChild(el);
+      pill.classList.remove('ink-pill-bump'); void pill.offsetWidth; pill.classList.add('ink-pill-bump');
+      setTimeout(() => { el.remove(); pill.classList.remove('ink-pill-bump'); }, 1300);
     }
     function spawnHeroFloatingText(txt, col = '#FCA5A5') {
       const el = document.getElementById('floatingHeroTxt');
