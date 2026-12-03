@@ -1230,6 +1230,34 @@
     @keyframes monConfused { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-14deg); } 40% { transform: rotate(12deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(5deg); } }
     .pet-move-line { font-size: 10.5px; color: #B45309; font-weight: 700; }
     .battle-companion-svg { width: 62px !important; height: 62px !important; }
+    /* p69 — bigger every stage */
+    #bossSvgContainer .battle-boss-svg[data-stage="1"] { width: 88px; height: 88px; }
+    #bossSvgContainer .battle-boss-svg[data-stage="2"] { width: 112px; height: 112px; }
+    #bossSvgContainer .battle-boss-svg[data-stage="3"] { width: 136px; height: 136px; }
+    #bossSvgContainer .battle-boss-svg.is-grand-boss { width: 140px; height: 140px; }
+    #battleCompanionSlot[data-stage="1"] { width: 54px !important; height: 54px !important; }
+    #battleCompanionSlot[data-stage="2"] { width: 66px !important; height: 66px !important; }
+    #battleCompanionSlot[data-stage="3"] { width: 80px !important; height: 80px !important; }
+    #battleCompanionSlot > svg { width: 100% !important; height: 100% !important; margin: 0 !important; }
+    #battleCompanionSlot { position: relative; }
+    #battleCompanionSlot[data-stage="2"] { left: -6px; }
+    #battleCompanionSlot[data-stage="3"] { left: -14px; }
+    @media (max-width: 380px), (max-height: 640px) and (orientation: portrait) {
+      #bossSvgContainer .battle-boss-svg[data-stage="2"] { width: 104px; height: 104px; }
+      #bossSvgContainer .battle-boss-svg[data-stage="3"] { width: 118px; height: 118px; }
+      #battleCompanionSlot[data-stage="1"] { left: -4px; }
+      #battleCompanionSlot[data-stage="2"] { width: 62px !important; height: 62px !important; left: -8px; }
+      #battleCompanionSlot[data-stage="3"] { width: 70px !important; height: 70px !important; left: -12px; }
+    }
+    @media (orientation: landscape) and (max-height: 480px) {
+      #bossSvgContainer .battle-boss-svg[data-stage="1"] { width: 66px; height: 66px; }
+      #bossSvgContainer .battle-boss-svg[data-stage="2"] { width: 78px; height: 78px; }
+      #bossSvgContainer .battle-boss-svg[data-stage="3"] { width: 92px; height: 92px; }
+    }
+    #bossActorBox .mon-rays, #battleCompanionSlot .mon-rays { transform-box: view-box; transform-origin: 70px 72px; animation: monRaysSpin 14s linear infinite; }
+    @keyframes monRaysSpin { to { transform: rotate(360deg); } }
+    html.fx-lite .mon-rays { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) { .mon-rays { animation: none !important; } }
 
     .hero-cast-anim { animation: heroCastLunge 0.46s ease both !important; }
     /* 🧢 trainer limbs (battle) — --dir makes "raise" the same for left/right arms */
@@ -3746,7 +3774,9 @@
       const dx = 12 * s, r = 5.6 * s, L = cx - dx, R = cx + dx, O = MON_O;
       const patchEye = (x) => `<circle cx="${x}" cy="${cy}" r="${r * 1.35}" fill="#111"/><path d="M${cx - dx - 9 * s},${cy - 9 * s} L${x + 9 * s},${cy - 3 * s}" stroke="#111" stroke-width="${2.2 * s}"/>`;
       const eye = (x) => opt.patch && x > cx ? patchEye(x)
-        : `<circle cx="${x}" cy="${cy}" r="${r}" fill="#2B140A"/><circle cx="${x - 1.8 * s}" cy="${cy - 2 * s}" r="${2.1 * s}" fill="#FFF"/><circle cx="${x + 1.9 * s}" cy="${cy + 2 * s}" r="${0.9 * s}" fill="#FFF"/>`;
+        : `<circle cx="${x}" cy="${cy}" r="${r}" fill="#2B140A"/><circle cx="${x + 0.3 * s}" cy="${cy + 1.4 * s}" r="${r * 0.62}" fill="#8A4B22" opacity="0.75"/><circle cx="${x + 0.3 * s}" cy="${cy + 1.2 * s}" r="${r * 0.34}" fill="#170A04"/>`
+          + `<path d="M${x - r * 0.95},${cy - r * 0.2} A${r},${r} 0 0 1 ${x + r * 0.95},${cy - r * 0.2}" fill="none" stroke="#000" stroke-opacity="0.35" stroke-width="${1.3 * s}"/>`
+          + `<circle cx="${x - 1.8 * s}" cy="${cy - 2 * s}" r="${2.1 * s}" fill="#FFF"/><circle cx="${x + 1.9 * s}" cy="${cy + 2 * s}" r="${0.9 * s}" fill="#FFF"/><circle cx="${x + 2.6 * s}" cy="${cy - 2.4 * s}" r="${0.6 * s}" fill="#FFF" opacity="0.85"/>`;
       const alt = (x, f) => opt.patch && x > cx ? patchEye(x) : f(x);
       const cheeks = opt.noCheeks ? '' : `<ellipse cx="${cx - dx - 8 * s}" cy="${cy + 8 * s}" rx="${5.5 * s}" ry="${2.8 * s}" fill="#FB7185" opacity="0.55"/>
         <ellipse cx="${cx + dx + 8 * s}" cy="${cy + 8 * s}" rx="${5.5 * s}" ry="${2.8 * s}" fill="#FB7185" opacity="0.55"/>`;
@@ -3979,12 +4009,44 @@
           ${monFace(70, 90, 0.8)}`
       ]
     };
-    const MON_STAGE_SCALE = [0.82, 0.92, 1];
+    const MON_STAGE_SCALE = [0.74, 0.87, 1];          // galleries (shelf, book, fuse…): stage size inside a fixed box
+    const MON_STAGE_PX = { foe: [88, 112, 136], comp: [54, 66, 80], wild: [46, 58, 72], pet: [44, 56, 70] };
 
     // ---------- 🎨 shared detail layer ----------
     // toon shade (lower-right band) + rim light (upper-left band), both kept inside the outline by eroding the alpha first
+    // p69 element textures: noise → band/threshold → tint, kept inside the body
+    const MON_TEX = {
+      plant: { f: '0.08', o: 2, seed: 4, tab: '0 0 0 0 0 0.7 1', col: '#ECFCCB', op: 0.4 },              // leafy dapples
+      fire:  { f: '0.12 0.03', o: 2, seed: 6, tab: '0 0 0.25 1', col: '#FFF7AE', op: 0.42 },              // flame streaks
+      water: { f: '0.16', o: 1, seed: 8, tab: '0 0 0 0 0 0 0 0 1', col: '#FFFFFF', op: 0.5 },            // bubbles
+      star:  { f: '0.05', o: 2, seed: 5, tab: '0 0 0 0 0 0 0.6 1', col: '#FFFFFF', op: 0.3 },            // shimmer
+      rock:  { f: '0.045', o: 3, seed: 9, tab: '0 0 0 0 1 0 0 0 0', col: '#292524', op: 0.3 }            // cracks
+    };
     function toonFilterDefs(id, opt = {}) {
       const sh = opt.shade || '#3B1D0E', erode = opt.erode || 2.2;
+      const lv = opt.lvl || 0, lk = [0, 0.55, 0.8, 1][lv] || 0;
+      const T = lv ? MON_TEX[opt.tex] : null;
+      // soft bottom occlusion + painterly mottling + element texture
+      const detail = lv ? `
+          <feOffset in="inner" dx="0" dy="-15" result="aoO"/>
+          <feComposite in="inner" in2="aoO" operator="out" result="aoM"/>
+          <feGaussianBlur in="aoM" stdDeviation="4" result="aoB"/>
+          <feComposite in="aoB" in2="inner" operator="in" result="aoC"/>
+          <feFlood flood-color="${sh}" flood-opacity="0.2"/>
+          <feComposite in2="aoC" operator="in" result="ao"/>
+          <feMorphology in="SourceAlpha" operator="erode" radius="${erode + 2.6}" result="in3"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="${(opt.seed || 3) + 11}" result="mn"/>
+          <feColorMatrix in="mn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.4 0 0 0 -0.62" result="mnA"/>
+          <feComposite in="mnA" in2="in3" operator="in" result="mnIn"/>
+          <feFlood flood-color="${sh}" flood-opacity="${(0.1 + 0.05 * lv).toFixed(2)}"/>
+          <feComposite in2="mnIn" operator="in" result="mottle"/>${T ? `
+          <feTurbulence type="${opt.tex === 'water' ? 'fractalNoise' : 'turbulence'}" baseFrequency="${T.f}" numOctaves="${T.o}" seed="${T.seed + lv}" result="tx"/>
+          <feColorMatrix in="tx" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="txA"/>
+          <feComponentTransfer in="txA" result="txB"><feFuncA type="table" tableValues="${T.tab}"/></feComponentTransfer>
+          <feComposite in="txB" in2="in3" operator="in" result="txIn"/>
+          <feFlood flood-color="${T.col}" flood-opacity="${(T.op * lk).toFixed(2)}"/>
+          <feComposite in2="txIn" operator="in" result="tex"/>` : ''}` : '';
+      const detailNodes = lv ? `<feMergeNode in="mottle"/>${T ? '<feMergeNode in="tex"/>' : ''}<feMergeNode in="ao"/>` : '';
       const speckle = opt.speckle ? `
           <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="${opt.seed || 3}" result="noise"/>
           <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 5" result="dots"/>
@@ -4015,12 +4077,22 @@
           <feGaussianBlur in="rmM" stdDeviation="0.7" result="rmB"/>
           <feComposite in="rmB" in2="inner" operator="in" result="rmC"/>
           <feFlood flood-color="#FFFFFF" flood-opacity="0.36"/>
-          <feComposite in2="rmC" operator="in" result="rim"/>${speckle}${gloss}${glitter}
-          <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/>${opt.speckle ? '<feMergeNode in="speck"/>' : ''}<feMergeNode in="rim"/>${opt.gloss ? '<feMergeNode in="gloss"/>' : ''}${opt.glitter ? '<feMergeNode in="glit"/>' : ''}</feMerge>
+          <feComposite in2="rmC" operator="in" result="rim"/>${speckle}${gloss}${glitter}${detail}
+          <feMerge><feMergeNode in="SourceGraphic"/>${detailNodes}<feMergeNode in="shade"/>${opt.speckle ? '<feMergeNode in="speck"/>' : ''}<feMergeNode in="rim"/>${opt.gloss ? '<feMergeNode in="gloss"/>' : ''}${opt.glitter ? '<feMergeNode in="glit"/>' : ''}</feMerge>
         </filter>`;
     }
+    // stage-3 halo: soft rays behind the monster (spins slowly in battle)
+    function monRays(col, uid) {
+      let d = '';
+      for (let i = 0; i < 14; i++) {
+        const a = i / 14 * Math.PI * 2, a1 = a - 0.09, a2 = a + 0.09, R = 66, r = 22;
+        d += `M${(70 + Math.cos(a1) * r).toFixed(1)},${(72 + Math.sin(a1) * r).toFixed(1)} L${(70 + Math.cos(a) * R).toFixed(1)},${(72 + Math.sin(a) * R * 0.86).toFixed(1)} L${(70 + Math.cos(a2) * r).toFixed(1)},${(72 + Math.sin(a2) * r).toFixed(1)} Z `;
+      }
+      return `<radialGradient id="${uid}h"><stop offset="0.25" stop-color="${col}" stop-opacity="0.75"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>
+          <g class="mon-rays"><path d="${d}" fill="url(#${uid}h)"/></g>`;
+    }
     // little element particles drifting around a monster (battle only; animated by CSS)
-    function elemParticles(elem, species) {
+    function elemParticles(elem, species, st = 1) {
       const P = {
         plant: (x, y) => `<path d="M${x},${y} c4,-6 10,-6 12,-2 c-4,5 -9,6 -12,2 Z" fill="#86EFAC" stroke="#14532D" stroke-width="1.2"/>`,
         water: (x, y) => `<circle cx="${x}" cy="${y}" r="4" fill="rgba(186,230,253,0.55)" stroke="#0369A1" stroke-width="1.2"/><circle cx="${x - 1.3}" cy="${y - 1.3}" r="1.1" fill="#FFF"/>`,
@@ -4029,7 +4101,8 @@
         rock: (x, y) => `<path d="M${x - 4},${y + 2} L${x - 2},${y - 3} L${x + 3},${y - 3} L${x + 5},${y + 1} L${x + 1},${y + 4} Z" fill="#A8A29E" stroke="#44403C" stroke-width="1.1"/>`
       };
       const f = P[species === 'rock' ? 'rock' : elem] || P.star;
-      return [[16, 46], [124, 38], [118, 98], [22, 96]].map(([x, y], i) => `<g class="mon-fx fx${i}">${f(x, y)}</g>`).join('');
+      const pts = [[16, 46], [124, 38], [118, 98], [22, 96]].concat(st >= 3 ? [[70, 10], [132, 70]] : []);
+      return pts.map(([x, y], i) => `<g class="mon-fx fx${i % 4}"${i >= 4 ? ` style="animation-delay:${-0.9 * i}s"` : ''}>${f(x, y)}</g>`).join('');
     }
     function buildMonsterStageSvg(speciesId, stageNum, extraClass = 'battle-boss-svg') {
       const sp = MONSTER_SPECIES[speciesId] || MONSTER_SPECIES.sprout;
@@ -4039,19 +4112,21 @@
       const elem = SPECIES_ELEMENT[sp.id] || 'plant';
       const aura = MON_AURA[elem] || '#FDE047';
       const isBoss = String(extraClass).includes('is-grand-boss');
-      const sc = MON_STAGE_SCALE[st - 1];
-      const defs = monGrad(`${uid}a`, '#FFFFFF', sp.colorPrimary, sp.colorDark) + monGrad(`${uid}b`, '#FEF08A', '#FB923C', '#DC2626')
-        + toonFilterDefs(`${uid}t`, { shade: sp.colorDark, speckle: sp.id === 'rock', gloss: elem === 'water', glitter: sp.id === 'mirror', seed: st + 2 });
       const inBattle = /battle-/.test(String(extraClass));
-      const back = (st === 3 ? `<ellipse cx="70" cy="74" rx="62" ry="52" fill="${aura}" opacity="0.28"/>
-          <ellipse cx="70" cy="74" rx="62" ry="52" fill="none" stroke="${aura}" stroke-width="3" stroke-dasharray="7 6"/>` : '')
+      const fullFrame = inBattle || extraClass === 'w';   // battle + world size the box per stage instead
+      const sc = fullFrame ? 1 : MON_STAGE_SCALE[st - 1];
+      const defs = monGrad(`${uid}a`, '#FFFFFF', sp.colorPrimary, sp.colorDark) + monGrad(`${uid}b`, '#FEF08A', '#FB923C', '#DC2626')
+        + toonFilterDefs(`${uid}t`, { shade: sp.colorDark, speckle: sp.id === 'rock', gloss: elem === 'water', glitter: sp.id === 'mirror', seed: st + 2, tex: sp.id === 'rock' ? 'rock' : elem, lvl: st });
+      const back = (st === 3 ? monRays(aura, uid) + `<ellipse cx="70" cy="74" rx="62" ry="52" fill="${aura}" opacity="0.28"/>
+          <ellipse cx="70" cy="74" rx="62" ry="52" fill="none" stroke="${aura}" stroke-width="3" stroke-dasharray="7 6"/>`
+          : st === 2 ? `<ellipse cx="70" cy="80" rx="${52 * sc}" ry="${40 * sc}" fill="url(#${uid}r)" opacity="0.9"/>` : '')
         + (isBoss ? `<ellipse cx="70" cy="74" rx="68" ry="58" fill="none" stroke="#EF4444" stroke-width="4" stroke-dasharray="10 6" opacity="0.85"/>` : '');
       return `
         <svg class="${extraClass}" viewBox="0 0 140 130" data-species="${sp.id}" data-stage="${st}" data-elem="${elem}">
-          <defs>${defs}</defs>
+          <defs>${defs}<radialGradient id="${uid}r"><stop offset="0" stop-color="${aura}" stop-opacity="0.45"/><stop offset="1" stop-color="${aura}" stop-opacity="0"/></radialGradient></defs>
           ${back}
           <ellipse cx="70" cy="121" rx="${38 * sc}" ry="5" fill="#000" opacity="0.12"/>
-          ${inBattle ? elemParticles(elem, sp.id) : ''}
+          ${inBattle ? elemParticles(elem, sp.id, st) : ''}
           <g transform="translate(70 122) scale(${sc}) translate(-70 -122)"><g class="mon-body"><g class="mon-art" filter="url(#${uid}t)">${art[st - 1](uid)}</g></g></g>
         </svg>
       `;
@@ -5218,6 +5293,7 @@
       const activeMon = getActiveMonster();
       if (compEl && activeMon) {
         compEl.innerHTML = buildMonsterStageSvg(activeMon.speciesId, activeMon.stage, 'battle-companion-svg');
+        compEl.dataset.stage = Math.max(1, Math.min(3, activeMon.stage || 1));
         compEl.classList.toggle('shiny-mon', !!activeMon.shiny);
       }
     }
@@ -6392,7 +6468,7 @@
         img = new Image();
         img.onload = () => {
           try {
-            const k = key.startsWith('roamer_') ? 1.3 : 1;
+            const k = /^(mon_|hero_|roamer_)/.test(key) ? 1.6 : 1;   // p69: crisper characters
             const c = document.createElement('canvas');
             c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
             c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
@@ -7396,7 +7472,8 @@
           const sp = d.mon;
           const near = Math.hypot(w.px - sp.x, w.py - sp.y) < 130;
           const moving = Math.abs(sp.vx || 0) + Math.abs(sp.vy || 0) > 0.15;
-          sp._lift = drawMonWorld(ctx, sp.x, sp.y, sp.speciesId, sp.stage || 1, 54, 50, near ? (w.px < sp.x ? -1 : 1) : sp.facing, t, sp.homeX % 97, moving, near ? 'angry' : null, !!sp.shiny);
+          const wpx = MON_STAGE_PX.wild[Math.max(1, Math.min(3, sp.stage || 1)) - 1];
+          sp._lift = drawMonWorld(ctx, sp.x, sp.y, sp.speciesId, sp.stage || 1, wpx, wpx * 0.93, near ? (w.px < sp.x ? -1 : 1) : sp.facing, t, sp.homeX % 97, moving, near ? 'angry' : null, !!sp.shiny);
         } else if (d.roamer) {
           drawRoamer(ctx, d.roamer, t);
         } else if (d.npc) {
@@ -7417,7 +7494,7 @@
         } else if (d.pet) {
           const mon = getActiveMonster();
           if (mon) {
-            const size = 40 + mon.stage * 6;
+            const size = MON_STAGE_PX.pet[Math.max(1, Math.min(3, mon.stage || 1)) - 1];
             const nowP = performance.now();
             if (w.isMoving) w.petIdleSince = nowP; else if (!w.petIdleSince) w.petIdleSince = nowP;
             const idleFor = nowP - w.petIdleSince;
@@ -7455,9 +7532,9 @@
         if (sp.respawnAt > nowMs || sp.x < vx0 || sp.x > vx1 || sp.y < vy0 || sp.y > vy1) continue;
         const bounce = sp._lift || 0;
         const alert = Math.hypot(w.px - sp.x, w.py - sp.y) < 130;
-        drawSpeechBubble(ctx, sp.x, sp.y - 52 - bounce, alert ? '❗' : sp.bubble, { single: true, font: '700 13px Fredoka, sans-serif' });
+        drawSpeechBubble(ctx, sp.x, sp.y - 8 - MON_STAGE_PX.wild[Math.max(1, Math.min(3, sp.stage || 1)) - 1] * 0.93 - bounce, alert ? '❗' : sp.bubble, { single: true, font: '700 13px Fredoka, sans-serif' });
         const strong = (sp.level || 1) > state.playerLevel + 1;
-        drawNamePlate(ctx, sp.x, sp.y + 14, `${sp.stage === 2 ? '★ ' : ''}Lv.${sp.level || 1}`, 1, !strong);
+        drawNamePlate(ctx, sp.x, sp.y + 14, `${sp.stage === 3 ? '★★ ' : sp.stage === 2 ? '★ ' : ''}Lv.${sp.level || 1}`, 1, !strong);
       }
       for (const v of villagerRuntime) {
         if (v.x < vx0 || v.x > vx1 || v.y < vy0 || v.y > vy1) continue;
