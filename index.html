@@ -2998,6 +2998,9 @@
     .calc-op { font-weight: 800; }
     .calc-bad { animation: calcBad 0.5s ease; }
     @keyframes calcBad { 0%,100% { transform: translateX(0); box-shadow: none; } 15%,55% { transform: translateX(-6px); box-shadow: 0 0 0 3px #EF4444; } 35%,75% { transform: translateX(6px); box-shadow: 0 0 0 3px #EF4444; } }
+    .ma-emo { display: inline-block; vertical-align: -0.2em; object-fit: contain; pointer-events: none; filter: drop-shadow(0 1px 0 rgba(70,40,22,0.35)); }
+    .portal-arch-ico .ma-emo { vertical-align: middle; }
+    .ma-emo-run { display: contents; }
   </style>
 </head>
 <body>
@@ -3718,7 +3721,7 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
           ${row('🧬', th ? 'ผ่านแบบทดสอบวิวัฒนาการ' : 'Evolution quizzes passed', evo.pass || 0)}
           ${row('🪙', th ? 'เหรียญ' : 'Gold', state.gold)}
           ${endFirst ? `<div class="end-rew">${maIcon('ico_title_conqueror', 40) || '🏆'} ${th ? 'ฉายา "ผู้พิชิตสมการ 🏆" (สวมให้แล้ว)' : 'Title "Equation Conqueror 🏆" (equipped)'}</div>
-          <div class="end-rew">${maIcon('ico_cover_gold', 40) || '📙'} ${th ? 'ปกทอง +4 ATK (ร้านค้า › ปกหนังสือ)' : 'Golden Cover +4 ATK (Shop › Covers)'}</div>
+          <div class="end-rew">${maIcon('ico_cover_gold', 40) || '📙'} ${th ? 'ปกทอง +10 ATK (ร้านค้า › ปกหนังสือ)' : 'Golden Cover +10 ATK (Shop › Covers)'}</div>
           <div class="end-rew">🔥 ${th ? 'โหมดหลังจบเกม: บอสผู้พิทักษ์กลับมาแข็งแกร่งขึ้น +10 เลเวล' : 'Postgame: the guardians return at +10 levels'}</div>` : ''}</div>`;
       } else {
         body = `<div class="end-text">${p.t}</div>`;
@@ -3941,6 +3944,60 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
       const t = TITLES[state.equipment && state.equipment.decor];
       if (!t || state.equipment.decor === 'none_decor') return;
       try { drawNamePlate(ctx, w.px, w.py - 92, state.lang === 'th' ? t.th : t.en, 1, true); } catch (e) {}
+    }
+    // ================= p78 — painted icons in the UI (emoji → ico_* images) =================
+    const ICO_SWAPS = [
+      ['.hud-pets-btn', { '🐾': 'menu_pets' }, 22],
+      ['.pill-coin-ico', { '🪙': 'coins' }, 18],
+      ['.pill-hp-wrap', { '🐾': 'btl_heart' }, 14],
+      ['.four-doors-dock', { '🏪': 'menu_shop', '📋': 'menu_quest', '📖': 'menu_grimoire', '🏟️': 'trophy', '🏟': 'trophy' }, 30],
+      ['#t_warpMenu', { '🗺️': 'menu_warp', '🗺': 'menu_warp' }, 18],
+      ['#btnPvp', { '⚔️': 'menu_arena', '⚔': 'menu_arena' }, 20],
+      ['#miniMapIcon', { '🗺️': 'menu_map', '🗺': 'menu_map' }, 26],
+      ['#btnUltimate', { '🌟': 'btl_ult' }, 26],
+      ['#btnBattleHint', { '🔍': 'magnifier' }, 24],
+      ['#btnTeamSwitch', { '🔄': 'btl_switch' }, 24],
+      ['#btnAttack', { '⚔️': 'btl_attack', '⚔': 'btl_attack' }, 22],
+      ['#armorBadge', { '🛡️': 'btl_shield', '🛡': 'btl_shield' }, 15],
+      ['#skillOrbIco', { '🌿': 'elem_plant', '💧': 'elem_water', '🔥': 'elem_fire', '✨': 'elem_star' }, 26],
+      ['#elemHintPill', { '🌿': 'elem_plant', '💧': 'elem_water', '🔥': 'elem_fire', '✨': 'elem_star', '🛡️': 'btl_shield' }, 15],
+      ['#bossAltarsGrid', { '🌿': 'elem_plant', '💧': 'elem_water', '🔥': 'elem_fire', '✨': 'elem_star', '🧬': 'evo_stone', '🪙': 'coins', '🏆': 'trophy' }, 14],
+      ['.modal-title', { '🏪': 'menu_shop', '📖': 'menu_grimoire', '📋': 'menu_quest', '📚': 'menu_shelf' }, 24],
+      ['#petTabTeam', { '📚': 'menu_shelf' }, 18],
+      ['#tabBtnPot', { '🧪': 'potion' }, 18],
+      ['#shopItemGrid', { '🪙': 'coins', '➕': 'charm_add', '✖️': 'charm_mul', '✖': 'charm_mul', '⏳': 'charm_time', '🪶': 'charm_ink', '💚': 'charm_heal', '🧬': 'evo_stone', '🧪': 'potion', '🔍': 'magnifier', '🍬': 'candy' }, 16],
+      ['#charmOverlay', { '➕': 'charm_add', '✖️': 'charm_mul', '✖': 'charm_mul', '⏳': 'charm_time', '🪶': 'charm_ink', '💚': 'charm_heal' }, 22],
+      ['#evoOverlay', { '🧬': 'evo_stone' }, 18],
+      ['#petModalOrbs', { '✒️': 'ink_bottle', '✒': 'ink_bottle', '🧬': 'evo_stone', '🍬': 'candy' }, 16, true],
+    ];
+    function icoImg(k, px) { return `<img class="ma-emo" src="${MA['ico_' + k].u}" width="${px}" height="${px}" alt="" draggable="false">`; }
+    function iconizeEl(el, map, px) {
+      const keys = Object.keys(map).filter(e => maHas('ico_' + map[e])).sort((a, b) => b.length - a.length);
+      if (!keys.length) return;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), hits = [];
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) if (keys.some(e => n.nodeValue.includes(e))) hits.push(n);
+      hits.forEach(n => {
+        const frag = document.createElement('span'); frag.className = 'ma-emo-run';
+        let html = n.nodeValue.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+        keys.forEach(e => { html = html.split(e).join(icoImg(map[e], px)); });
+        frag.innerHTML = html;
+        n.parentNode.replaceChild(frag, n);
+      });
+    }
+    const _icoObserved = new WeakSet();
+    function iconizeAll() {
+      ICO_SWAPS.forEach(([sel, map, px, useParent]) => {
+        document.querySelectorAll(sel).forEach(el0 => {
+          const el = useParent ? el0.parentElement : el0; if (!el) return;
+          iconizeEl(el, map, px);
+          if (!_icoObserved.has(el)) {
+            _icoObserved.add(el);
+            let queued = false;
+            new MutationObserver(() => { if (queued) return; queued = true; queueMicrotask(() => { queued = false; iconizeEl(el, map, px); }); })
+              .observe(el, { childList: true, subtree: true, characterData: true });
+          }
+        });
+      });
     }
     // ================= p75 — smoothness: staged image decode, canvas fast paths, idle pre-warm =================
     const MA_LAZY = /^(bg_|boss_|end|fiend_)/;          // big pictures used only in battle / ending → load on first use
@@ -5403,9 +5460,15 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
       ]
     };
 
-    BOOK_COVERS.cover_gold = { k: 'ico_cover_gold', c: ['#FDE047', '#A16207'], atk: 4, th: 'ปกทองผู้พิชิต (+4 ATK)', en: 'Conqueror Gold Cover (+4 ATK)', price: 0, reward: true };
+    BOOK_COVERS.cover_gold = { k: 'ico_cover_gold', c: ['#FDE047', '#A16207'], atk: 10, th: 'ปกทองผู้พิชิต (+10 ATK)', en: 'Conqueror Gold Cover (+10 ATK)', price: 0, reward: true };
     TITLES.title_conqueror = { th: 'ผู้พิชิตสมการ 🏆', en: 'Equation Conqueror 🏆', price: 0, icon: '🏆', reward: true };
     p72ApplyShop();
+    setTimeout(() => { try { iconizeAll(); } catch (e) {} }, 0);
+    document.addEventListener('click', () => setTimeout(() => { try { iconizeAll(); } catch (e) {} }, 60), true);
+    (SHOP_ITEMS.potions || []).forEach(it => {
+      const k = { heal_potion: 'ico_potion', evo_stone: 'ico_evo_stone', capture_orb_pack: 'ico_ink_bottle', hint_goggles: 'ico_magnifier', charm_add: 'ico_charm_add', charm_mul: 'ico_charm_mul', charm_time: 'ico_charm_time', charm_ink: 'ico_charm_ink', charm_heal: 'ico_charm_heal' }[it.id];
+      if (k && maHas(k)) it.icon = maIcon(k, 38, 'shop-ico');
+    });
     ['wands', 'decor'].forEach(t => (SHOP_ITEMS[t] || []).forEach(it => { if ((BOOK_COVERS[it.id] || TITLES[it.id] || {}).reward) { it.reward = true; if (maHas(it.id === 'cover_gold' ? 'ico_cover_gold' : 'ico_title_conqueror')) it.icon = maIcon(it.id === 'cover_gold' ? 'ico_cover_gold' : 'ico_title_conqueror', 38, 'shop-ico'); } }));
     const INGREDIENT_ICONS = ['💎', '🍄', '🌺', '🔥', '💧', '⭐'];
 
@@ -8403,20 +8466,20 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
         const a = MA.prop_fountain, sc = Math.min(200 / a.w, 136 / a.h), dw = a.w * sc, dh = a.h * sc;
         const cx = o.x, poolY = o.y - dh * 0.69, spoutY = o.y - dh * 0.93;
         ctx.save();
-        ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 1.6;
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 2.4;
         for (let k = 0; k < 3; k++) {            // ripples
           const ph = (t * 0.55 + k / 3) % 1;
           ctx.globalAlpha = (1 - ph) * 0.8;
-          ctx.beginPath(); ctx.ellipse(cx, poolY, 8 + ph * dw * 0.24, 3 + ph * dh * 0.075, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(cx, poolY, 10 + ph * dw * 0.27, 4 + ph * dh * 0.09, 0, 0, Math.PI * 2); ctx.stroke();
         }
         ctx.fillStyle = 'rgba(224,242,254,0.95)';
-        for (let i = 0; i < 9; i++) {            // droplets arcing from the spout into the pool
-          const ph = (t * 0.9 + i / 9) % 1, side = i % 2 ? 1 : -1, spread = 0.35 + (i % 3) * 0.22;
-          const x = cx + side * ph * dw * 0.2 * spread * 2.2, y = spoutY + (poolY - spoutY) * ph * ph - Math.sin(ph * Math.PI) * dh * 0.12;
+        for (let i = 0; i < 16; i++) {           // droplets arcing from the spout into the pool
+          const ph = (t * 0.9 + i / 16) % 1, side = i % 2 ? 1 : -1, spread = 0.35 + (i % 4) * 0.2;
+          const x = cx + side * ph * dw * 0.2 * spread * 2.2, y = spoutY + (poolY - spoutY) * ph * ph - Math.sin(ph * Math.PI) * dh * 0.2;
           ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.95;
-          ctx.beginPath(); ctx.arc(x, y, 2.8 - ph * 1.0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x, y, 3.8 - ph * 1.3, 0, Math.PI * 2); ctx.fill();
         }
-        if (Math.sin(t * 3.1) > 0.6) { ctx.globalAlpha = 0.9; ctx.fillStyle = '#fff'; ctx.font = '700 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('✦', cx + Math.sin(t * 1.7) * dw * 0.18, poolY - 4); }
+        if (Math.sin(t * 3.1) > 0.6) { ctx.globalAlpha = 0.9; ctx.fillStyle = '#fff'; ctx.font = '700 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('✦', cx + Math.sin(t * 1.7) * dw * 0.18, poolY - 4); }
         ctx.restore();
       } else if (o.kind === 'fountain') {
         const cx = o.x, top = o.y - 126 + 92;
@@ -13472,7 +13535,7 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
           const nextT = a.tiers[Math.min(claimed, 2)];
           const full = claimed >= 3;
           const pct = full ? 100 : Math.min(100, Math.round(v / nextT * 100));
-          const medals = a.tiers.map((t, i) => `<span class="achv-medal ${i < claimed ? 'got' : (i < reached ? 'ready' : '')}" title="${t}">${ACHV_TIER_ICON[i]}</span>`).join('');
+          const medals = a.tiers.map((t, i) => `<span class="achv-medal ${i < claimed ? 'got' : (i < reached ? 'ready' : '')}" title="${t}">${maHas(['ico_medal_bronze', 'ico_medal_silver', 'ico_medal_gold'][i]) ? icoImg(['medal_bronze', 'medal_silver', 'medal_gold'][i], 22) : ACHV_TIER_ICON[i]}</span>`).join('');
           const btn = full ? `<span class="achv-done">✅</span>`
             : (reached > claimed
               ? `<button type="button" class="btn-portal-action achv-claim" onclick="claimAchievement('${a.id}')">${isTh ? 'รับ' : 'Claim'} ${ACHV_TIER_ICON[claimed]}</button>`
@@ -15505,19 +15568,7 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
       return null;
     }
     // sub = { c: [card indices], o: [ops], r: [√ on that card?] } evaluated left to right → number | null
-    function pvpEval(deal, sub) {
-      if (!deal || !sub || !Array.isArray(sub.c) || !Array.isArray(sub.o)) return null;
-      if (!sub.c.length || sub.o.length !== sub.c.length - 1) return null;
-      if (new Set(sub.c).size !== sub.c.length) return null;
-      if (sub.c.some(i => !Number.isInteger(i) || i < 0 || i >= deal.cards.length)) return null;
-      if (sub.o.some(o => o === '√' || !deal.ops.includes(o))) return null;
-      const r = Array.isArray(sub.r) ? sub.r : [];
-      if (r.some(Boolean) && !deal.ops.includes('√')) return null;
-      const cv = i => { const n = deal.cards[sub.c[i]]; if (!r[i]) return n; return pvpIsSq(n) ? Math.sqrt(n) : null; };
-      let v = cv(0); if (v == null) return null;
-      for (let i = 1; i < sub.c.length; i++) { const b = cv(i); if (b == null) return null; v = pvpApply(v, sub.o[i - 1], b); if (v == null) return null; }
-      return v;
-    }
+    // pvpEval removed in p78 (unused since p68: the host replays merge steps with pvpReplay)
     function pvpMakeDeal(modeId) {
       const M = PVP_MODES[modeId] || PVP_MODES.primary;
       if (M.adv) return pvpMakeAdvDeal(M);
@@ -16431,7 +16482,7 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
       if (!pill) return;
       const r = pill.getBoundingClientRect(); if (!r.width) return;
       const el = document.createElement('div');
-      el.className = 'ink-gain-pop'; el.textContent = `+${n} ✒️`;
+      el.className = 'ink-gain-pop'; if (maHas('ico_ink_drop')) el.innerHTML = `+${n} ${icoImg('ink_drop', 16)}`; else el.textContent = `+${n} ✒️`;
       el.style.left = (r.left + r.width / 2) + 'px'; el.style.top = (r.bottom + 2) + 'px';
       document.body.appendChild(el);
       pill.classList.remove('ink-pill-bump'); void pill.offsetWidth; pill.classList.add('ink-pill-bump');
