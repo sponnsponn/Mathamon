@@ -8398,7 +8398,27 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
 
     // Per-object animated details drawn right after the cached sprite
     function drawObjectAnimations(ctx, o, t) {
-      if (o.kind === 'fountain') {
+      if (o.kind === 'fountain' && maImg('prop_fountain')) {
+        // p77: painted fountain → spray from its spout, ripples on its pool (image sits bottom-centred on o.y)
+        const a = MA.prop_fountain, sc = Math.min(200 / a.w, 136 / a.h), dw = a.w * sc, dh = a.h * sc;
+        const cx = o.x, poolY = o.y - dh * 0.69, spoutY = o.y - dh * 0.93;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 1.6;
+        for (let k = 0; k < 3; k++) {            // ripples
+          const ph = (t * 0.55 + k / 3) % 1;
+          ctx.globalAlpha = (1 - ph) * 0.8;
+          ctx.beginPath(); ctx.ellipse(cx, poolY, 8 + ph * dw * 0.24, 3 + ph * dh * 0.075, 0, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.fillStyle = 'rgba(224,242,254,0.95)';
+        for (let i = 0; i < 9; i++) {            // droplets arcing from the spout into the pool
+          const ph = (t * 0.9 + i / 9) % 1, side = i % 2 ? 1 : -1, spread = 0.35 + (i % 3) * 0.22;
+          const x = cx + side * ph * dw * 0.2 * spread * 2.2, y = spoutY + (poolY - spoutY) * ph * ph - Math.sin(ph * Math.PI) * dh * 0.12;
+          ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.95;
+          ctx.beginPath(); ctx.arc(x, y, 2.8 - ph * 1.0, 0, Math.PI * 2); ctx.fill();
+        }
+        if (Math.sin(t * 3.1) > 0.6) { ctx.globalAlpha = 0.9; ctx.fillStyle = '#fff'; ctx.font = '700 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('✦', cx + Math.sin(t * 1.7) * dw * 0.18, poolY - 4); }
+        ctx.restore();
+      } else if (o.kind === 'fountain') {
         const cx = o.x, top = o.y - 126 + 92;
         ctx.strokeStyle = 'rgba(186,230,253,0.9)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
         for (let i = 0; i < 6; i++) {
