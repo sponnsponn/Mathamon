@@ -3001,6 +3001,54 @@
     .ma-emo { display: inline-block; vertical-align: -0.2em; object-fit: contain; pointer-events: none; filter: drop-shadow(0 1px 0 rgba(70,40,22,0.35)); }
     .portal-arch-ico .ma-emo { vertical-align: middle; }
     .ma-emo-run { display: contents; }
+    /* p79 level-up + evolution FX */
+    #lvFx { position: fixed; left: 50%; top: 22%; transform: translate(-50%, -10px) scale(0.6); z-index: 9300; pointer-events: none; opacity: 0; text-align: center; width: 260px; transition: opacity 0.25s, transform 0.35s cubic-bezier(.3,1.6,.5,1); }
+    #lvFx.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    #lvFx .lvfx-rays { position: absolute; left: 50%; top: 70px; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%;
+      background: repeating-conic-gradient(rgba(253,224,71,0.55) 0 10deg, transparent 10deg 24deg); animation: lvSpin 3s linear infinite; mask: radial-gradient(circle, #000 30%, transparent 70%); -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%); }
+    #lvFx .lvfx-mon svg { width: 140px; height: 130px; position: relative; filter: drop-shadow(0 0 10px #FDE047); animation: lvHop 0.6s ease 2; }
+    #lvFx .lvfx-title { position: relative; font: 800 34px/1 var(--font-display); color: #FDE047; -webkit-text-stroke: 2px #7C2D12; paint-order: stroke fill; text-shadow: 0 3px 0 #7C2D12; }
+    #lvFx .lvfx-line { position: relative; margin-top: 6px; display: inline-block; padding: 4px 12px; border-radius: 99px; background: #FFF8EC; border: 2px solid #462816; font-size: 13px; }
+    @keyframes lvSpin { to { transform: rotate(360deg); } }
+    @keyframes lvHop { 50% { transform: translateY(-12px); } }
+    #evoCut { position: fixed; inset: 0; z-index: 9400; display: none; align-items: center; justify-content: center; flex-direction: column; background: radial-gradient(circle at 50% 42%, #3B1C6B, #0B0618 70%); color: #FFF7E6; }
+    #evoCut.play { display: flex; }
+    #evoCut .ec-rays { position: absolute; left: 50%; top: 42%; width: 700px; height: 700px; margin: -350px 0 0 -350px; background: repeating-conic-gradient(rgba(250,204,21,0.22) 0 8deg, transparent 8deg 20deg); border-radius: 50%; animation: lvSpin 6s linear infinite; opacity: 0; }
+    #evoCut.play .ec-rays { animation: lvSpin 6s linear infinite, ecRays 3s ease 2.8s forwards; }
+    #evoCut .ec-stage { position: relative; width: 240px; height: 222px; }
+    #evoCut .ec-stage > div { position: absolute; inset: 0; }
+    #evoCut .ec-svg, #evoCut .ec-stage svg { width: 240px; height: 222px; }
+    #evoCut .ec-old { animation: ecOld 2.9s linear forwards; }
+    #evoCut .ec-new { opacity: 0; filter: brightness(0) invert(1); animation: ecNew 2.9s linear forwards, ecReveal 0.6s ease 2.9s forwards; }
+    #evoCut .ec-flash { border-radius: 50%; background: radial-gradient(circle, #FFF 0, rgba(255,255,255,0.8) 30%, transparent 70%); opacity: 0; transform: scale(0.2); animation: ecFlash 0.9s ease 2.75s forwards; }
+    #evoCut .ec-t1 { margin-top: 18px; font-size: 16px; font-weight: 700; animation: ecT1 3s linear forwards; }
+    #evoCut .ec-t2 { position: absolute; top: calc(42% + 140px); text-align: center; font: 800 28px/1.2 var(--font-display); color: #FDE047; -webkit-text-stroke: 1px #7C2D12; opacity: 0; animation: ecT2 0.5s ease 3.1s forwards; }
+    #evoCut .ec-t2 small { display: block; font: 700 14px/1.4 sans-serif; color: #FFF7E6; -webkit-text-stroke: 0; }
+    #evoCut .ec-skip { position: absolute; bottom: 8%; font-size: 12px; opacity: 0.6; }
+    #evoCut.done .ec-old, #evoCut.done .ec-new, #evoCut.done .ec-flash, #evoCut.done .ec-t1, #evoCut.done .ec-t2, #evoCut.done .ec-rays { animation-duration: 0.01s !important; animation-delay: 0s !important; }
+    @keyframes ecOld { 0% { filter: none; opacity: 1; } 18% { filter: brightness(0) invert(1); opacity: 1; }
+      24% { opacity: 0; } 32% { opacity: 1; } 40% { opacity: 0; } 47% { opacity: 1; } 54% { opacity: 0; } 60% { opacity: 1; } 66% { opacity: 0; } 71% { opacity: 1; } 76% { opacity: 0; } 80% { opacity: 1; } 84% { opacity: 0; } 87% { opacity: 1; } 90% { opacity: 0; } 92% { opacity: 1; } 94%, 100% { opacity: 0; filter: brightness(0) invert(1); } }
+    @keyframes ecNew { 0%, 23% { opacity: 0; } 24% { opacity: 1; } 32% { opacity: 0; } 40% { opacity: 1; } 47% { opacity: 0; } 54% { opacity: 1; } 60% { opacity: 0; } 66% { opacity: 1; } 71% { opacity: 0; } 76% { opacity: 1; } 80% { opacity: 0; } 84% { opacity: 1; } 87% { opacity: 0; } 90% { opacity: 1; } 92% { opacity: 0; } 94%, 100% { opacity: 1; } }
+    @keyframes ecReveal { from { filter: brightness(0) invert(1); } to { filter: drop-shadow(0 0 16px #FDE047); transform: scale(1.08); } }
+    @keyframes ecFlash { 0% { opacity: 0; transform: scale(0.2); } 30% { opacity: 1; transform: scale(2.4); } 100% { opacity: 0; transform: scale(3.2); } }
+    @keyframes ecRays { to { opacity: 1; } }
+    @keyframes ecT1 { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes ecT2 { from { opacity: 0; transform: translateY(10px) scale(0.8); } to { opacity: 1; transform: none; } }
+    /* p79 repel button */
+    #btnRepel { position: relative; font-size: 16px; line-height: 1; }
+    #btnRepel small { display: block; font-size: 9px; font-weight: 800; }
+    #btnRepel.on { background: linear-gradient(180deg, #A7F3D0, #34D399); box-shadow: 0 0 10px #34D399; }
+    /* p79 dock hides while walking */
+    .four-doors-dock { transition: transform 0.28s ease, opacity 0.28s ease; }
+    body.dock-hide .four-doors-dock { transform: scale(0.92); opacity: 0; pointer-events: none; }   /* fade, no translate: a translated dock made the page scrollable and touch drags got cancelled */
+    /* p79 leaner battle UI */
+    body[data-view="viewBattle"] .hud-bar .hud-left-pills, body[data-view="viewBattle"] .hud-bar .cocoa-pill, body[data-view="viewBattle"] .hud-bar .sq-wood-btn:not(#soundToggleBtn) { visibility: hidden; }
+    body:not(.newbie) .cauldron-vial-badge { display: none; }
+    #t_inventoryHeader { display: none; }
+    #viewBattle .stone-op-lbl { display: none; }
+    #viewBattle .stone-op-btn > span:first-child { font-size: 24px; line-height: 1; }
+    #dealLegendBtn { position: absolute; right: 8px; top: 6px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #462816; background: #FFF8EC; font: 800 13px/18px sans-serif; color: #462816; z-index: 5; padding: 0; }
+    .wooden-inventory-box { position: relative; }
   </style>
 </head>
 <body>
@@ -3171,7 +3219,7 @@
             <div class="ow-zone-pill" id="owZoneBanner">🏡 หมู่บ้านนูเมเรีย</div>
             <div class="ow-warp-group">
               <button type="button" class="ow-warp-btn" onclick="openModal('warp')" id="t_warpMenu">🗺️ วาร์ป</button>
-              <button type="button" class="ow-warp-btn" id="btnPvp" onclick="openPvp()" title="Online duel">⚔️</button>
+              <button type="button" class="ow-warp-btn" id="btnPvp" onclick="openPvp()" title="Online duel">⚔️</button><button type="button" class="ow-warp-btn" id="btnRepel" onclick="toggleRepel()" title="Repel" style="display:none">🧂</button>
               <button type="button" class="ow-warp-btn ow-fx-btn" id="btnWorldFx" onclick="if (!this._lp) toggleFxMode(); this._lp = false;" title="ภาพ: แตะ = สวย/ลื่น • กดค้าง = วัดความลื่น">✨</button>
             </div>
           </div>
@@ -3415,7 +3463,7 @@
             </div>
 
             <div class="wooden-inventory-box">
-              <div class="inventory-header-tab" id="t_inventoryHeader">ไพ่ในมือ</div>
+              <div class="inventory-header-tab" id="t_inventoryHeader">ไพ่ในมือ</div><button type="button" id="dealLegendBtn" onclick="showDealLegend()" title="Bonus">i</button>
               <div id="CompareFractionHint" style="font-size:10px; font-weight:700; color:#FEF9C3; text-align:center; min-height:12px; text-shadow:0 1px 0 var(--outline);"></div>
               <div id="ingredientTray" class="inv-ingredients-grid"></div>
               <div class="inv-stone-ops-grid">
@@ -3945,6 +3993,83 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
       if (!t || state.equipment.decor === 'none_decor') return;
       try { drawNamePlate(ctx, w.px, w.py - 92, state.lang === 'th' ? t.th : t.en, 1, true); } catch (e) {}
     }
+    // ================= p79 — coin-feed nerf, level-up / evolution FX, repel, more wild monsters =================
+    const FEED_DAILY = 5;
+    function feedCost(mon) { return 20 + mon.level * 10; }
+    function feedLeft(mon) { const d = new Date().toISOString().slice(0, 10); if (!mon.feedDay || mon.feedDay.d !== d) mon.feedDay = { d, n: 0 }; return FEED_DAILY - mon.feedDay.n; }
+    // ---- level-up burst (queued so several level-ups play one after another)
+    const lvFxQ = []; let lvFxBusy = false;
+    function monLevelFx(mon, from) { lvFxQ.push({ sp: mon.speciesId, st: mon.stage, from, to: mon.level }); if (!lvFxBusy) lvFxNext(); }
+    function lvFxNext() {
+      const it = lvFxQ.shift(); if (!it) { lvFxBusy = false; return; }
+      lvFxBusy = true;
+      let el = document.getElementById('lvFx');
+      if (!el) { el = document.createElement('div'); el.id = 'lvFx'; document.body.appendChild(el); }
+      const nm = (getMonsterStageData({ speciesId: it.sp, stage: it.st }) || {})[state.lang === 'th' ? 'nameTh' : 'nameEn'] || '';
+      el.innerHTML = `<div class="lvfx-rays"></div><div class="lvfx-mon">${buildMonsterStageSvg(it.sp, it.st, 'lvfx-svg')}</div>
+        <div class="lvfx-title">LEVEL UP!</div><div class="lvfx-line">${nm} <b>Lv.${it.from} → Lv.${it.to}</b></div>`;
+      el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+      soundCtrl.playSfx('levelup');
+      setTimeout(() => { el.classList.remove('show'); setTimeout(lvFxNext, 260); }, 1700);
+    }
+    // ---- evolution cut-scene
+    function playEvoCutscene(mon, from) {
+      let el = document.getElementById('evoCut');
+      if (!el) { el = document.createElement('div'); el.id = 'evoCut'; document.body.appendChild(el); }
+      const th = state.lang === 'th', d0 = getMonsterStageData({ speciesId: mon.speciesId, stage: from }), d1 = getMonsterStageData(mon);
+      el.innerHTML = `<div class="ec-rays"></div><div class="ec-stage">
+          <div class="ec-old">${buildMonsterStageSvg(mon.speciesId, from, 'ec-svg')}</div>
+          <div class="ec-new">${buildMonsterStageSvg(mon.speciesId, mon.stage, 'ec-svg')}</div>
+          <div class="ec-flash"></div></div>
+        <div class="ec-t1">${th ? `${d0.nameTh} กำลังพัฒนาร่าง...` : `${d0.nameEn} is evolving...`}</div>
+        <div class="ec-t2">${th ? 'พัฒนาร่างสำเร็จ!' : 'Evolution complete!'}<small>${th ? d1.nameTh : d1.nameEn} • ${th ? 'ร่าง' : 'Stage'} ${from} → ${mon.stage}</small></div>
+        <div class="ec-skip">${th ? 'แตะเพื่อไปต่อ' : 'Tap to continue'}</div>`;
+      el.className = ''; void el.offsetWidth; el.className = 'play';
+      soundCtrl.playSfx('evolve');
+      const t1 = setTimeout(() => { try { playVictoryJingle(); } catch (e) {} }, 2900);
+      const close = () => { clearTimeout(t1); clearTimeout(t2); el.className = ''; el.onclick = null; };
+      const t2 = setTimeout(close, 6200);
+      el.onclick = () => { if (el.classList.contains('done') || Date.now() - el._t0 > 3200) close(); else { el.classList.add('done'); } };
+      el._t0 = Date.now();
+    }
+    // ---- repel
+    function repelOn() { return !!(state.repel && state.repel.on && state.repel.sec > 0); }
+    function toggleRepel() {
+      if (!state.repel || state.repel.sec <= 0) return;
+      state.repel.on = !state.repel.on; soundCtrl.playSfx('tap'); updateRepelBtn(); saveGame();
+      showStageFeedbackWorld(state.lang === 'th' ? (state.repel.on ? '🧂 เปิดผงกันมอน: มอนป่าจะไม่เข้าใกล้' : '🧂 ปิดผงกันมอน (เวลาที่เหลือเก็บไว้)') : (state.repel.on ? '🧂 Repel ON' : '🧂 Repel OFF (time saved)'));
+    }
+    function updateRepelBtn() {
+      const b = document.getElementById('btnRepel'); if (!b) return;
+      const r = state.repel, has = r && r.sec > 0;
+      b.style.display = has ? '' : 'none'; if (!has) return;
+      b.classList.toggle('on', !!r.on);
+      b.innerHTML = `🧂<small>${Math.floor(r.sec / 60)}:${String(r.sec % 60).padStart(2, '0')}</small>`;
+    }
+    setInterval(() => {
+      const r = state.repel; if (!r || !r.on || r.sec <= 0) return;
+      if (state.currentView !== 'viewWorld' || document.hidden) return;
+      r.sec -= 1;
+      if (r.sec <= 0) { r.sec = 0; r.on = false; showStageFeedbackWorld(state.lang === 'th' ? '🧂 ผงกันมอนหมดแล้ว' : '🧂 Repel wore off'); saveGame(); }
+      updateRepelBtn();
+    }, 1000);
+    // ---- extra wild homes: a sibling next to most homes, kept in the same zone
+    let _homesP79 = null;
+    function monsterHomesP79() {
+      if (_homesP79) return _homesP79;
+      const out = MONSTER_HOMES.slice();
+      MONSTER_HOMES.forEach((h, i) => {
+        if (i % 2 === 1) return;   // every other home gets a sibling → ~45 spawns
+        const z = zoneAt(h.x, h.y);
+        for (let k = 0; k < 10; k++) {
+          const a = (i * 2.399 + k * 0.7) % (Math.PI * 2), r = 170 + k * 18;
+          const x = h.x + Math.cos(a) * r, y = h.y + Math.sin(a) * r;
+          if (zoneAt(x, y) === z && !safeZoneAt(x, y, 160) && !isBlocked(x, y, 16)) { out.push(Object.assign({}, h, { x, y })); break; }
+        }
+      });
+      return (_homesP79 = out);
+    }
+    function showDealLegend() { showStageFeedback(state.lang === 'th' ? '🎯 ตรงเป้า • ใช้ไพ่ 3 ใบ +10% • 4 ใบ +20% • 5 ใบ +30%' : '🎯 Exact • 3 cards +10% • 4 +20% • 5 +30%'); }
     // ================= p78 — painted icons in the UI (emoji → ico_* images) =================
     const ICO_SWAPS = [
       ['.hud-pets-btn', { '🐾': 'menu_pets' }, 22],
@@ -5462,8 +5587,9 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
 
     BOOK_COVERS.cover_gold = { k: 'ico_cover_gold', c: ['#FDE047', '#A16207'], atk: 10, th: 'ปกทองผู้พิชิต (+10 ATK)', en: 'Conqueror Gold Cover (+10 ATK)', price: 0, reward: true };
     TITLES.title_conqueror = { th: 'ผู้พิชิตสมการ 🏆', en: 'Equation Conqueror 🏆', price: 0, icon: '🏆', reward: true };
+    SHOP_ITEMS.potions.push({ id: 'repel', icon: '🧂', nameTh: 'ผงกันมอน (3 นาที)', nameEn: 'Monster Repel (3 min)', descTh: 'มอนป่าจะหลบและไม่เข้ามาสู้ • กดปุ่ม 🧂 บนแผนที่เพื่อเปิด/ปิด เวลานับเฉพาะตอนเปิด', descEn: 'Wild monsters keep away • tap 🧂 on the map to switch it on/off; time only runs while on', price: 40 });
     p72ApplyShop();
-    setTimeout(() => { try { iconizeAll(); } catch (e) {} }, 0);
+    setTimeout(() => { try { iconizeAll(); } catch (e) {} try { updateRepelBtn(); } catch (e) {} }, 0);
     document.addEventListener('click', () => setTimeout(() => { try { iconizeAll(); } catch (e) {} }, 60), true);
     (SHOP_ITEMS.potions || []).forEach(it => {
       const k = { heal_potion: 'ico_potion', evo_stone: 'ico_evo_stone', capture_orb_pack: 'ico_ink_bottle', hint_goggles: 'ico_magnifier', charm_add: 'ico_charm_add', charm_mul: 'ico_charm_mul', charm_time: 'ico_charm_time', charm_ink: 'ico_charm_ink', charm_heal: 'ico_charm_heal' }[it.id];
@@ -5605,7 +5731,7 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
       ],
       activeMonsterUid: 'm_starter',
       bossesCleared: { 0: false, 1: false, 2: false, 3: false, 4: false, 5: false },
-      finalCleared: false,
+      finalCleared: false, repel: null, fightsSeen: 0,
       // Open World Coordinates & Entities (1500 x 1100 world)
       world: {
         width: 2400,
@@ -6549,7 +6675,7 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
           const s = 0.85 + rnd() * 0.45;
           const pal = ZONE_STYLE[z].tree;
           const variant = Math.floor(rnd() * 4);
-          addObj({ kind: 'tree', pal, s, variant, x, y, w: 120 * s, h: 156 * s, ax: 60 * s, ay: 144 * s, col: { t: 'c', x, y: y - 4, r: 13 * s } });
+          addObj({ kind: 'tree', pal, s, variant, x, y, w: 120 * s, h: 156 * s, ax: 60 * s, ay: 144 * s, col: { t: 'c', x, y: y - 3, r: 7 * s } });
         }
       }
       // Bushes (no collision) & rocks
@@ -6561,7 +6687,7 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
           addObj({ kind: 'bush', pal: ZONE_STYLE[z].tree, flower: rnd() < 0.4 ? ZONE_STYLE[z].flowers[Math.floor(rnd() * ZONE_STYLE[z].flowers.length)] : null, s: 0.8 + rnd() * 0.5, x, y, w: 80, h: 58, ax: 40, ay: 50 });
         } else {
           const s = 0.8 + rnd() * 0.5;
-          addObj({ kind: 'rock', z, s, x, y, w: 60 * s, h: 48 * s, ax: 30 * s, ay: 40 * s, col: { t: 'c', x, y: y - 6, r: 14 * s } });
+          addObj({ kind: 'rock', z, s, x, y, w: 60 * s, h: 48 * s, ax: 30 * s, ay: 40 * s, col: { t: 'c', x, y: y - 5, r: 10 * s } });
         }
       }
       // Zone landmarks: crystals, ruin pillars, stumps, mushrooms
@@ -7499,7 +7625,7 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
           default: return pickOne(['3²+4²', '√36×7', '2⁵÷4', '(−5)²−9']);
         }
       };
-      state.world.wildSpawns = MONSTER_HOMES.map((m0, idx) => {
+      state.world.wildSpawns = monsterHomesP79().map((m0, idx) => {
         const m = Object.assign({}, m0);
         const z0 = zoneAt(m0.x, m0.y);   // p73: the zone this monster belongs to
         const sz = safeZoneAt(m.x, m.y, 130);
@@ -7676,6 +7802,14 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
     }
     function moveHero(dx, dy) {
       const w = state.world;
+      if (hitsCollider(w.px, w.py, 14)) {   // p79: stuck inside a collider → slide out to the nearest free spot
+        let best = null;
+        for (let r = 4; r <= 48 && !best; r += 4) for (let k = 0; k < 16 && !best; k++) {
+          const x = w.px + Math.cos(k / 16 * Math.PI * 2) * r, y = w.py + Math.sin(k / 16 * Math.PI * 2) * r;
+          if (!isBlocked(x, y, 14)) best = [x, y];
+        }
+        if (best) { w.px = best[0]; w.py = best[1]; }
+      }
       const moved = moveWithCollision(w, 'px', 'py', dx, dy, 14, heroZoneBlock);
       if (!isZoneLockedAt(w.px, w.py)) w.lastSafe = { x: w.px, y: w.py };
       return moved;
@@ -7820,6 +7954,8 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
           }
         }
       }
+      { const mv = !!w.isMoving; if (mv) w._mvT = (w._mvT || 0) + 1; else w._mvT = 0;
+        const hide = w._mvT > 12; if (hide !== document.body.classList.contains('dock-hide')) document.body.classList.toggle('dock-hide', hide); }
       if (updateRoamers(w)) return;
       // Wild monsters roam near home & trigger battles on touch
       const nowMs = Date.now();
@@ -7833,8 +7969,9 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
           if (!sp.zone) sp.zone = zoneAt(sp.homeX, sp.homeY);
           if (zoneAt(sp.x, sp.y) !== sp.zone) { sp.x = sp.homeX; sp.y = sp.homeY; }
           if (!moveWithCollision(sp, 'x', 'y', sp.vx, sp.vy, 12) || safeZoneAt(sp.x, sp.y, 24) || zoneAt(sp.x, sp.y) !== sp.zone) { sp.x = ox; sp.y = oy; sp.vx = -sp.vx; sp.vy = -sp.vy; } }
+        if (repelOn()) { const dx = sp.x - w.px, dy = sp.y - w.py, dd = Math.hypot(dx, dy); if (dd < 150 && dd > 1) { sp.vx = dx / dd * 1.2; sp.vy = dy / dd * 1.2; } }
         if (Math.abs(sp.vx) > 0.05) sp.facing = sp.vx > 0 ? 1 : -1;
-        if (w.encounterCooldown === 0 && Math.hypot(w.px - sp.x, w.py - sp.y) < 40 && !safeZoneAt(w.px, w.py)) {
+        if (w.encounterCooldown === 0 && !repelOn() && Math.hypot(w.px - sp.x, w.py - sp.y) < 40 && !safeZoneAt(w.px, w.py)) {
           w.targetX = null; w.targetY = null;
           w.keys = { up: false, down: false, left: false, right: false };
           resetJoystick();
@@ -10053,6 +10190,7 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
     function setupBattleArena(hpVal) {
       document.getElementById('heroActorBox')?.classList.remove('hero-holding-ball', 'hero-throw-anim', 'hero-win-anim', 'hero-defeat-pose');
       (state.monsters || []).forEach(m => { if (m.evoWait) m.evoWait = false; });
+      state.fightsSeen = (state.fightsSeen || 0) + 1; document.body.classList.toggle('newbie', state.fightsSeen <= 3);
       document.getElementById('bossActorBox')?.classList.remove('boss-enraged', 'mon-faint');
       { const ch = document.getElementById('sealChance'); if (ch) { ch.classList.remove('pop'); ch.textContent = ''; } }
       if (state.seal) { state.seal = null; document.getElementById('combatArenaViewport')?.classList.remove('seal-mode'); document.getElementById('btnAttack')?.classList.remove('seal-btn'); setTxt('t_btnAtk', TRANSLATIONS[state.lang].btnAtk); }
@@ -11138,7 +11276,7 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
       const h = state.puzzleHint;
       if (!h) return;
       const L = state.lang === 'th' ? 0 : 1;
-      let txt = h.method[L];
+      let txt = (state.deal && !state.hintLevel) ? '' : h.method[L];   // p79: bonus legend lives behind the ⓘ button
       if (state.deal && state.hintLevel >= 2) {
         const f = findHintStep(), ing = state.ingredients;
         if (f) {
@@ -11150,7 +11288,7 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
       } else if (state.hintLevel >= 2) txt = h.step[L];
       else if (state.hintLevel === 1) {
         const f = findHintStep();
-        if (f) txt += L === 0 ? ` • 🔎 ขั้นแรกใช้ปุ่ม ${OP_SYM[f.op] || f.op}` : ` • 🔎 Step one uses ${OP_SYM[f.op] || f.op}`;
+        if (f) txt = (txt ? txt + ' • ' : '') + (L === 0 ? `🔎 ขั้นแรกใช้ปุ่ม ${OP_SYM[f.op] || f.op}` : `🔎 Step one uses ${OP_SYM[f.op] || f.op}`);
       }
       setMathHtml('CompareFractionHint', txt);
     }
@@ -12243,6 +12381,7 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
       return u[isTh ? 0 : 1];
     }
     function addMonsterXp(mon, amount) {
+      const _lv0 = mon.level;
       mon.xp += amount;
       while (mon.xp >= mon.maxXp) {
         if (mon.level >= monLvCap()) { mon.xp = Math.min(mon.xp, mon.maxXp - 1); break; }   // p73 cap
@@ -12252,6 +12391,7 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
         mon.maxXp = 45 + mon.level * 20;
         if (mon.hp != null && mon.hp > 0) mon.hp += monMaxHp(mon) - hpBefore;
       }
+      if (mon.level > _lv0) { try { monLevelFx(mon, _lv0); } catch (e) {} }
     }
     function gainHeroAndCompanionXp(amount) {
       state.playerXp += amount;
@@ -12307,7 +12447,7 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
       }
       mon.stage += 1;
       registerBestiaryChecked(mon.speciesId, mon.stage);
-      soundCtrl.playSfx('evolve');
+      try { playEvoCutscene(mon, mon.stage - 1); } catch (e) { soundCtrl.playSfx('evolve'); }
       trackQuestProgress('evolve', 1);
       renderHeroChibi();
       updateHudUI();
@@ -12319,8 +12459,8 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
       const mon = state.monsters.find(m => m.uid === uid);
       if (!mon) return;
       if (state.candies > 0) { state.candies -= 1; addMonsterXp(mon, Math.round(mon.maxXp * 0.34)); }
-      else if (state.gold >= 20) { state.gold -= 20; addMonsterXp(mon, Math.round(mon.maxXp * 0.2)); }
-      else return;
+      else if (state.gold >= feedCost(mon) && feedLeft(mon) > 0) { state.gold -= feedCost(mon); mon.feedDay.n += 1; addMonsterXp(mon, Math.round(mon.maxXp * 0.1)); }   // p79: pricier, 10 %, 5/day
+      else { if (state.candies <= 0 && feedLeft(mon) <= 0) showStageFeedback(state.lang === 'th' ? '🪙 วันนี้ป้อนด้วยเหรียญครบ 5 ครั้งแล้ว' : '🪙 Coin feeding limit reached today'); return; }
       soundCtrl.playSfx('levelup');
       updateHudUI();
       renderMonsterRoster();
@@ -12438,8 +12578,8 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
             : (state.evoStones > 0 && mon.level >= evoStoneLv(mon.stage) ? (isTh ? '🧬 ใช้หิน' : '🧬 Use Stone') : `🔒 Lv.${reqLv}${state.evoStones > 0 ? ` <small>(${isTh ? 'หิน' : 'stone'} Lv.${evoStoneLv(mon.stage)})</small>` : ''}`);
           evoBtn = `<button type="button" class="btn-portal-action ${evolvable ? 'btn-evolve-glow' : ''}" onclick="evolveMonster('${mon.uid}')" ${evolvable ? '' : 'disabled'}>${lbl}</button>`;
         }
-        const feedLbl = state.candies > 0 ? `🍬 +${Math.round(mon.maxXp * 0.34)}` : '🍬 🪙20';
-        const canFeed = state.candies > 0 || state.gold >= 20;
+        const feedLbl = state.candies > 0 ? `🍬 +${Math.round(mon.maxXp * 0.34)}` : `🪙${feedCost(mon)} <small>(${Math.max(0, feedLeft(mon))}/${FEED_DAILY})</small>`;
+        const canFeed = state.candies > 0 || (state.gold >= feedCost(mon) && feedLeft(mon) > 0);
         const roleBtns = [];
         if (!isAct) roleBtns.push(`<button type="button" class="btn-portal-action" style="background:#A7F3D0;" onclick="setActiveMonster('${mon.uid}')">${isTh ? 'หลัก' : 'Main'}</button>`);
         if (!isAct && state.playerLevel >= SUPPORT_UNLOCK_LV) roleBtns.push(`<button type="button" class="btn-portal-action" style="background:#BFDBFE;" onclick="setSupportMonster('${mon.uid}')">${isSup ? (isTh ? '➖ ออกจากทีม' : '➖ Leave team') : (isTh ? '➕ เข้าทีม' : '➕ Join team')}</button>`);
@@ -12962,6 +13102,7 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
     }
 
     function updateHudUI() {
+      try { updateRepelBtn(); } catch (e) {}
       teamHpSync();
       renderTeamPips();
       setTxt('playerLevelText', state.playerLevel);
@@ -13078,6 +13219,7 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
       else if (id === 'evo_stone') state.evoStones += 1;
       else if (id === 'heal_potion') state.playerHp = Math.min(state.maxPlayerHp, state.playerHp + 40);
       else if (id === 'hint_goggles') state.hintCharges += 1;
+      else if (id === 'repel') { state.repel = { sec: ((state.repel && state.repel.sec) || 0) + 180, on: true }; updateRepelBtn(); }
       updateHudUI();
       updateHintBadge();
       renderShop();
@@ -13790,7 +13932,7 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
           rt.x = ox; rt.y = oy; rt.vx = -rt.vx; rt.vy = -rt.vy;
         }
         if (Math.abs(rt.vx) > 0.05) rt.facing = rt.vx > 0 ? 1 : -1;
-        if (w.encounterCooldown === 0 && Math.hypot(w.px - rt.x, w.py - rt.y) < 52 && !safeZoneAt(w.px, w.py)) {
+        if (w.encounterCooldown === 0 && !repelOn() && Math.hypot(w.px - rt.x, w.py - rt.y) < 52 && !safeZoneAt(w.px, w.py)) {
           w.targetX = null; w.targetY = null;
           w.keys = { up: false, down: false, left: false, right: false };
           resetJoystick();
@@ -15194,14 +15336,15 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
       const good = team.find(m => elementMultiplier(m.speciesId, foe) > 1);
       let msg = '';
       const resist = state.battle && (state.battle.isBoss || state.battle.roamer != null);
-      if (fm > 1) msg = resist ? (isTh ? `▲ ได้เปรียบธาตุ ×1.2 • 🛡️ บอสต้านธาตุ` : `▲ Advantage ×1.2 • 🛡️ boss resists elements`) : (isTh ? `▲ ได้เปรียบธาตุ! ตีแรง ×1.5` : `▲ Element advantage! ×1.5 damage`);
-      else if (hurt > 1 && good) msg = isTh ? `⚠️ ศัตรู${ei.icon}ตีเราแรง • กด 🔄 ส่ง${ELEMENT_INFO[SPECIES_ELEMENT[good.speciesId]].icon}ออกไปดีกว่า` : `⚠️ ${ei.icon} hits you hard • switch to ${ELEMENT_INFO[SPECIES_ELEMENT[good.speciesId]].icon}`;
-      else if (hurt > 1) msg = isTh ? `⚠️ ศัตรู${ei.icon}ได้เปรียบธาตุ ระวังนะ!` : `⚠️ ${ei.icon} has the element advantage!`;
-      else if (good) msg = isTh ? `💡 ศัตรูธาตุ${ei.icon} • ${ELEMENT_INFO[SPECIES_ELEMENT[good.speciesId]].icon} ในทีมได้เปรียบ` : `💡 Enemy is ${ei.icon} • your ${ELEMENT_INFO[SPECIES_ELEMENT[good.speciesId]].icon} has the edge`;
+      const gIco = good ? ELEMENT_INFO[SPECIES_ELEMENT[good.speciesId]].icon : '';
+      if (fm > 1) msg = resist ? `▲ ×1.2 🛡️` : `▲ ${isTh ? 'ได้เปรียบ' : 'Advantage'} ×1.5`;
+      else if (hurt > 1 && good) msg = `▼ ${ei.icon} • 🔄 ${gIco}`;
+      else if (hurt > 1) msg = `▼ ${isTh ? 'เสียเปรียบ' : 'Weak vs'} ${ei.icon}`;
+      else if (good) msg = `💡 🔄 ${gIco} ▲`;
       const pill = document.getElementById('elemHintPill');
       if (msg && pill) {
         pill.textContent = msg; pill.classList.remove('show'); void pill.offsetWidth; pill.classList.add('show');
-        clearTimeout(elementHint._t); elementHint._t = setTimeout(() => pill.classList.remove('show'), 5200);
+        clearTimeout(elementHint._t); elementHint._t = setTimeout(() => pill.classList.remove('show'), 2600);
       }
     }
 
@@ -16165,7 +16308,7 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
     const PERSIST_KEYS = [
       'lang', 'characterGender', 'characterName', 'playerLevel', 'playerHp', 'maxPlayerHp',
       'playerXp', 'maxXp', 'gold', 'captureOrbs', 'evoStones', 'hintCharges', 'ultCharge',
-      'monsters', 'activeMonsterUid', 'bossesCleared', 'finalCleared', 'equipment', 'inventory', 'quests', 'dailyDate',
+      'monsters', 'activeMonsterUid', 'bossesCleared', 'finalCleared', 'repel', 'fightsSeen', 'equipment', 'inventory', 'quests', 'dailyDate',
       'controlMode', 'supportMonsterUid', 'supportMonsterUid2', 'candies', 'bestiary', 'bookClaims', 'gradeStart', 'seenLessons', 'respawnPoint', 'seenTutorial', 'seenTips',
       'stats', 'achv', 'roamerState', 'speedBest', 'towerBest', 'towerRecords', 'learn', 'adaptiveOn', 'trialPassed', 'daily', 'charms', 'candyDay', 'pvp'
     ];
@@ -16375,6 +16518,7 @@ const MA = {"walk_girl_back":{"u":"data:image/webp;base64,UklGRt43AQBXRUJQVlA4WA
       if (id !== 'viewWorld') resetJoystick();
       state.currentView = id;
       document.body.dataset.view = id;
+      if (id !== 'viewWorld') document.body.classList.remove('dock-hide');
       document.querySelectorAll('.screen-view').forEach(v => v.classList.remove('active-view'));
       document.getElementById(id)?.classList.add('active-view');
     }
