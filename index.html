@@ -3042,7 +3042,7 @@
     .four-doors-dock { transition: transform 0.28s ease, opacity 0.28s ease; }
     body.dock-hide .four-doors-dock { transform: scale(0.92); opacity: 0; pointer-events: none; }   /* fade, no translate: a translated dock made the page scrollable and touch drags got cancelled */
     /* p79 leaner battle UI */
-    body[data-view="viewBattle"] .hud-bar .hud-left-pills, body[data-view="viewBattle"] .hud-bar .cocoa-pill, body[data-view="viewBattle"] .hud-bar .sq-wood-btn:not(#soundToggleBtn) { visibility: hidden; }
+    body[data-view="viewBattle"] .hud-bar { display: none !important; }   /* p87: no top bar in fights */
     body:not(.newbie) .cauldron-vial-badge { display: none; }
     #t_inventoryHeader { display: none; }
     #viewBattle .stone-op-lbl { display: none; }
@@ -3207,9 +3207,6 @@
         <button type="button" id="settingsBtn" class="sq-wood-btn" onclick="openSettings()" title="Settings">
           <span style="font-size:16px;">⚙️</span>
         </button>
-        <button type="button" id="soundToggleBtn" class="sq-wood-btn" onclick="toggleSoundBgm()" title="BGM/SFX">
-          <span id="soundBtnText">🔇</span>
-        </button>
       </div>
     </header>
 
@@ -3296,7 +3293,7 @@
             <div class="ow-warp-group">
               <button type="button" class="ow-warp-btn" onclick="openModal('warp')" id="t_warpMenu">🗺️ วาร์ป</button>
               <button type="button" class="ow-warp-btn" id="btnPvp" onclick="openPvp()" title="Online duel">⚔️</button><button type="button" class="ow-warp-btn" id="btnRepel" onclick="toggleRepel()" title="Repel" style="display:none">🧂</button>
-              <button type="button" class="ow-warp-btn ow-fx-btn" id="btnWorldFx" onclick="if (!this._lp) toggleFxMode(); this._lp = false;" title="ภาพ: แตะ = สวย/ลื่น • กดค้าง = วัดความลื่น">✨</button>
+
             </div>
           </div>
 
@@ -3455,7 +3452,6 @@
             <div id="comboTick" class="combo-tick"></div>
             <div id="sealChance" class="seal-chance"></div>
             <div id="bossMoveTag" class="boss-move-tag"></div>
-            <button type="button" id="btnFxMode" class="fx-mode-btn" onclick="if (!this._lp) toggleFxMode(); this._lp = false;" title="Effects">✨</button>
 
             <!-- Chibi Hero + Active Companion vs Wild Monster / Boss -->
             <div class="arena-chibi-row">
@@ -4281,6 +4277,7 @@ const MA = {"boss_6c":{"u":"data:image/webp;base64,UklGRlSpAABXRUJQVlA4WAoAAAAQA
     }
     // ================= p86 — settings panel (master / music / sfx volume, sound mode, smoothness, language) + louder audio =================
     let AUDIO_BUS = null;
+    let MUSIC_BOOST = 12;   // p87: music was ~−28 dB under the sound effects
     function volPrefs() { const v = uiPrefs().vol || {}; return { all: v.all ?? 80, music: v.music ?? 80, sfx: v.sfx ?? 80 }; }
     function audioBusInstall(ctx) {
       if (!ctx || AUDIO_BUS) return;
@@ -4299,7 +4296,7 @@ const MA = {"boss_6c":{"u":"data:image/webp;base64,UklGRlSpAABXRUJQVlA4WAoAAAAQA
       if (!AUDIO_BUS) return;
       const v = volPrefs(), t = AUDIO_BUS.ctx.currentTime;
       AUDIO_BUS.master.gain.setTargetAtTime(v.all / 100 * 1.5, t, 0.03);   // louder than before at the default 80 %
-      AUDIO_BUS.music.gain.setTargetAtTime(v.music / 100 * 1.6, t, 0.03);
+      AUDIO_BUS.music.gain.setTargetAtTime(v.music / 100 * MUSIC_BOOST, t, 0.03);
       AUDIO_BUS.sfx.gain.setTargetAtTime(v.sfx / 100 * 1.25, t, 0.03);
     }
     function musicBus(ctx) { return (AUDIO_BUS && AUDIO_BUS.ctx === ctx) ? AUDIO_BUS.music : ctx.destination; }
