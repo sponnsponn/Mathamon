@@ -679,7 +679,7 @@
     .ow-pet-hud-card.dock-merged { display: none !important; }
     .portal-arch-card .notify-badge { top: -7px; right: -5px; }
     .dock-pet-ico { position: relative; width: 26px; height: 18px; }
-    .dock-pet-ico svg { position: absolute; left: 50%; top: 50%; width: 34px !important; height: 34px !important; transform: translate(-50%, -66%) scale(1.35); filter: drop-shadow(0 1px 0 rgba(0,0,0,0.3)); }
+    .dock-pet-ico > svg { position: absolute; left: 50%; top: 50%; width: 34px !important; height: 34px !important; transform: translate(-50%, -66%) scale(1.35); filter: drop-shadow(0 1px 0 rgba(0,0,0,0.3)); }
     .dock-pet-lv { position: absolute; top: -7px; left: -4px; background: #FDE047; color: #462816; border: 2px solid var(--outline);
       border-radius: 9px; font: 700 9.5px var(--font-display); padding: 0 5px; line-height: 14px; }
     /* Bottom 4-Portal Dock under Open World */
@@ -3085,7 +3085,7 @@
     /* p83 animated command pose */
     .hp-cmdanim .cmd-strip { transform: translateX(0); }
     #heroActorBox.hero-cast-anim .hp-cmdanim .cmd-strip { animation: cmdRun 0.55s steps(9, end) forwards; }
-    @keyframes cmdRun { from { transform: translateX(0); } to { transform: translateX(var(--cmdx)); } }
+    @keyframes cmdRun { from { x: 0px; } to { x: var(--cmdx); } }
     html.fx-lite #heroActorBox.hero-cast-anim .hp-cmdanim .cmd-strip { animation-duration: 0.4s; }
     /* p84 team pick: glowing books + join buttons, new member pop */
     .shelf-book.sb-pick { animation: sbPick 1s ease-in-out infinite; box-shadow: 0 4px 0 #3A2412, 0 0 0 3px #FDE047, 0 0 16px 4px rgba(253,224,71,0.75); }
@@ -3126,7 +3126,8 @@
     .set-note { font-size: 11.5px; opacity: 0.75; margin-top: 4px; }
     .set-done { width: 100%; margin-top: 12px; }
     /* p89 monster idle strips */
-    @keyframes monRun { from { transform: translateX(0); } to { transform: translateX(var(--mx)); } }
+    @keyframes monRun { from { x: 0px; } to { x: var(--mx); } }
+    svg.mon-anim, svg.hp-cmdanim { overflow: hidden !important; }   /* p91 */
   </style>
 </head>
 <body>
@@ -4365,7 +4366,7 @@ const MA = {"anim_boss_0":{"u":"data:image/webp;base64,UklGRlqhAQBXRUJQVlA4WAoAA
       const anim = `monRun ${a.dur}s steps(${a.alt ? n - 1 : n}) infinite${a.alt ? ' alternate' : ''}`;
       const delay = -(Math.random() * a.dur).toFixed(2);
       const tf = flip ? ` transform="translate(${a.fw} 0) scale(-1 1)"` : '';
-      return `<svg class="mon-anim" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" viewBox="0 0 ${a.fw} ${a.fh}" overflow="hidden"><g${tf}><image class="mon-strip" href="${animUrl(k)}" width="${a.w}" height="${a.h}" style="--mx:${mx}px;animation:${anim};animation-delay:${delay}s"/></g></svg>`;
+      return `<svg class="mon-anim" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" viewBox="0 0 ${a.fw} ${a.fh}" overflow="hidden" style="width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;overflow:hidden;transform:none;position:static"><g${tf}><image class="mon-strip" href="${animUrl(k)}" width="${a.w}" height="${a.h}" style="--mx:${mx}px;animation:${anim};animation-delay:${delay}s"/></g></svg>`;
     }
     // canvas (world): pick the frame from the clock
     const ANIM_IMGS = {};
@@ -4644,7 +4645,7 @@ const MA = {"anim_boss_0":{"u":"data:image/webp;base64,UklGRlqhAQBXRUJQVlA4WAoAA
       if (uid !== 'btl') return put(`hero_${g}_idle`, 'hp hp-idle');
       const cmdAnim = () => {   // p83: 10-frame command animation, played by CSS when #heroActorBox gets .hero-cast-anim
         const a = MA['cmd_' + g], k = 150 / a.h, w = a.fw * k;
-        return `<svg class="hp hp-command hp-cmdanim" x="${(80 - a.cx * w).toFixed(1)}" y="7" width="${w.toFixed(1)}" height="150" viewBox="0 0 ${a.fw} ${a.h}" overflow="hidden"><image class="cmd-strip" href="${a.u}" width="${a.w}" height="${a.h}" style="--cmdx:-${a.fw * (a.n - 1)}px"/></svg>`;
+        return `<svg class="hp hp-command hp-cmdanim" x="${(80 - a.cx * w).toFixed(1)}" y="7" width="${w.toFixed(1)}" height="150" viewBox="0 0 ${a.fw} ${a.h}" overflow="hidden" style="overflow:hidden"><image class="cmd-strip" href="${a.u}" width="${a.w}" height="${a.h}" style="--cmdx:-${a.fw * (a.n - 1)}px"/></svg>`;
       };
       return HERO_POSES.filter(p => maHas(`hero_${g}_${p}`)).map(p => (p === 'command' && maHas('cmd_' + g)) ? cmdAnim() : put(`hero_${g}_${p}`, `hp hp-${p}`)).join('');
     }
